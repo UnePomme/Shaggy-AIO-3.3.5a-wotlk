@@ -1,0 +1,6 @@
+<Bindings>
+	<!-- Recipe Radar (Jay Miller) -->
+   <Binding name="RECIPERADAR_TOGGLE" header="RECIPERADAR_HEADER">
+      RecipeRadar_Toggle()
+   </Binding>
+</Bindings>

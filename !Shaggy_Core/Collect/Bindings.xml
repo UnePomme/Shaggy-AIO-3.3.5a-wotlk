@@ -1,0 +1,36 @@
+<Bindings>
+	<!-- MogIt (Aelobin, Lombra) -->
+	<Binding name="MogIt" header="MogIt">
+		MogIt:ToggleFrame()
+	</Binding>
+	<Binding name="MogItPreview">
+		MogIt:TogglePreview()
+	</Binding>
+	<Binding name="MogIt_TooltipScrollUp" hidden="true">
+		MogIt.tooltip.model:SetFacing(MogIt.tooltip.model:GetFacing()+0.3);
+	</Binding>
+	<Binding name="MogIt_TooltipScrollDown" hidden="true">
+		MogIt.tooltip.model:SetFacing(MogIt.tooltip.model:GetFacing()-0.3);
+	</Binding>
+	<!-- Factionizer (Urbin) -->
+	<Binding name="SHOWCONFIG" header="FACTIONIZER" runOnUp="true">
+		if ( keystate == "down" ) then
+			FIZ_ToggleConfigWindow()
+		end
+	</Binding>
+	<Binding name="SHOWDETAILS" header="FACTIONIZER" runOnUp="true">
+		if ( keystate == "down" ) then
+			FIZ_ToggleDetailWindow()
+		end
+	</Binding>
+	<!-- Overachiever (Tuhljin) -->
+	<Binding name="OVERACHIEVER_TAB_SEARCH" header="OVERACHIEVER">
+		Overachiever.OpenTab("Overachiever_SearchFrame");
+	</Binding>
+	<Binding name="OVERACHIEVER_TAB_SUGGESTIONS">
+		Overachiever.OpenTab("Overachiever_SuggestionsFrame");
+	</Binding>
+	<Binding name="OVERACHIEVER_TAB_WATCH">
+		Overachiever.OpenTab("Overachiever_WatchFrame");
+	</Binding>
+</Bindings>
