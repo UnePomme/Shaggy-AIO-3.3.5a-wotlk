@@ -1,0 +1,1233 @@
+## Interface: 30300
+## Title: Shaggy_Core|cFF00FF00 v3.0.0|r
+## Notes: ChromieAIO all-in-one: every addon of the pack in one folder. Switch modules on or off in Shaggy_Hub (Esc menu or /shub).
+## Author: Many authors, see CREDITS.md | packaged by Shaggy
+## X-Credits: See CREDITS.md and each part's own CREDITS.md
+## Version: 3.0.0
+## OptionalDeps: !Shaggy_Core_Settings, Ace3, LibSharedMedia-3.0, AceGUI-3.0-SharedMediaWidgets, LibKeyBound-1.0, LibDBIcon-1.0, LibWindow-1.1, LibDogTag-3.0, LibDogTag-Unit-3.0, LibBabble-CreatureType-3.0, LibBetterBlizzOptions-1.0, SharedMedia, FlightMap, Blizzard_TimeManager, DropTheCheapestThing, SellOMatic, Ace2, RosterLib, DewdropLib, !Swatter, LibBabble-Zone-3.0, myAddOns, LibBabble-Boss-3.0, LibBabble-Inventory-3.0, LibBabble-Race-3.0, LibDataBroker-1.1, DataStore_Containers, TheUndermineJournal, TheUndermineJournalGE, LibAboutPanel, LibPeriodicTable-3.1, LibBabble-Faction-3.0, LibBabble-Class-3.0, LibCompress, LibHealComm-4.0, LibQuickHealth-2.0, LibTalentQuery-1.0, CallbackHandler-1.0, HereBeDragons, LibStub, LibUIDropDownMenu, LibChatAnims, LibDeflate, LibSerialize, LibGroupTalents-1.0, ElvUI, Atlas, LibQTip-1.0, LibGraph-2.0, PowerAuras
+## SavedVariables: ACP_Data, MoveAnything_CustomFrames, MoveAnything_CharacterSettings, MoveAnything_UseCharacterSettings, MADB, ButtonFacadeDB, Bartender4DB, OmniCCGlobalSettings, Quartz3DB, SimpleUnitFramesDB, BagnonGlobalSettings, BagnonForeverDB, JPackDB, Scrap_AutoSell, Scrap_Tutorials, XLootDB, EasyLootSettings, loothog_settings, loothog_rollStats, RecipeRadar_SkillDB, RecipeRadar_NameCache, gOutfitter_GlobalSettings, Postal3DB, sdm_version, sdm_listFilters, sdm_iconSize, sdm_mainContents, sdm_macros, TalentedDB, Prat3DB, WIM3_Data, WIM3_Cache, WIM3_Filters, WIM3_History, WIM3_ChatFilters, WIM3_Alias, TidyPlatesData, TidyPlatesHubTankCache, TidyPlatesHubDamageCache, ThreatPlatesDB, PB_DB, PallyPowerDB, PallyPower_Assignments, PallyPower_NormalAssignments, PallyPower_AuraAssignments, PallyPower_SavedPresets, ShaggyCoreDB, DiabolicUI_DB, Overachiever_Tabs_Settings, MogItDB, MogItWishlist, TransmogTipList, Attune_DB, FIZ_Data
+## SavedVariablesPerCharacter: ShaggyHubCharDB, BagnonFrameSettings, Scrap_List, EasyLootLootList, RecipeRadar_Options, RecipeRadar_Filters, gOutfitter_Settings, Prat3HighCPUPerCharDB, TidyPlatesOptions, TidyPlatesHubTankSavedVariables, TidyPlatesHubDamageSavedVariables, ShaggyGroupBuffsDB, ShaggyCoreCharDB, CollectMeSavedVars, AttuneLastViewed, TreeExpandStatus, AttuneCompletedQuests, FIZ_Suppressed, Overachiever_CharVars, Overachiever_CharVars_Consumed, HealBot_Config, _NPCScanOptionsCharacter, _details_database, AtlasLootCharDB, AtlasLootFilterDB
+
+
+# --- ChromieAIO: shared helpers (load first) ---
+Shaggy_SavedFix.lua
+Shaggy_NS.lua
+Shaggy_Parts.lua
+Modules\Shaggy_ModuleList.lua
+Shaggy_Modules.lua
+Shaggy_PathFix.lua
+
+# ===== Media =====
+
+Media\Libs\LibStub\LibStub.lua
+Media\Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Media\Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
+Media\Shaggy_Media.lua
+
+# ===== Hub =====
+
+# --- Addon Control Panel 3.3.5 (sylvanaar, Rophy, Saien) ---
+Hub\ACP\ACP.lua
+Hub\ACP\localization-enUS.lua
+Hub\ACP\localization-zhTW.lua
+Hub\ACP\localization-koKR.lua
+Hub\ACP\localization-deDE.lua
+Hub\ACP\localization-zhCN.lua
+Hub\ACP\localization-frFR.lua
+Hub\ACP\localization-esES.lua
+Hub\ACP\localization-ruRU.lua
+Hub\ACP\ACP.xml
+
+# --- Shaggy_Hub ---
+Hub\Shaggy_Hub.lua
+
+# ===== Move =====
+
+Modules\M_MoveAnything.lua
+Move\localization.en.lua
+Move\MoveAnything.lua
+Move\MoveAnything.xml
+Move\MoveAnythingBlizzardOptions.xml
+Move\MoveAnythingFrameEditor.lua
+Move\MoveAnythingVirtualMovers.xml
+Move\Shaggy_WindowDrag.lua
+
+# ===== UI =====
+
+# --- ButtonFacade 3.3.5 (StormFX, JJ Sheets) ---
+Modules\M_ButtonFacade.lua
+UI\ButtonFacade\Shaggy_Namespace.lua
+UI\ButtonFacade\Libs\LibStub\Libstub.lua
+UI\ButtonFacade\Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+UI\ButtonFacade\Libs\AceAddon-3.0\AceAddon-3.0.xml
+UI\ButtonFacade\Libs\AceConsole-3.0\AceConsole-3.0.xml
+UI\ButtonFacade\Libs\AceDB-3.0\AceDB-3.0.xml
+UI\ButtonFacade\Libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
+UI\ButtonFacade\Libs\AceGUI-3.0\AceGUI-3.0.xml
+UI\ButtonFacade\Libs\AceConfig-3.0\AceConfig-3.0.xml
+UI\ButtonFacade\Libs\LibButtonFacade\LibButtonFacade.xml
+UI\ButtonFacade\Locales.lua
+UI\ButtonFacade\Skins.lua
+UI\ButtonFacade\Core.lua
+
+# --- Bartender4 4.4.2-12 (Nevcairiel) ---
+Modules\M_Bartender4.lua
+UI\Bartender4\libs\LibStub\LibStub.lua
+UI\Bartender4\libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+UI\Bartender4\libs\LibDataBroker-1.1.lua
+UI\Bartender4\libs\AceAddon-3.0\AceAddon-3.0.xml
+UI\Bartender4\libs\AceDB-3.0\AceDB-3.0.xml
+UI\Bartender4\libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
+UI\Bartender4\libs\AceEvent-3.0\AceEvent-3.0.xml
+UI\Bartender4\libs\AceConsole-3.0\AceConsole-3.0.xml
+UI\Bartender4\libs\AceHook-3.0\AceHook-3.0.xml
+UI\Bartender4\libs\AceLocale-3.0\AceLocale-3.0.xml
+UI\Bartender4\libs\AceGUI-3.0\AceGUI-3.0.xml
+UI\Bartender4\libs\AceConfig-3.0\AceConfig-3.0.xml
+UI\Bartender4\libs\LibKeyBound-1.0\lib.xml
+UI\Bartender4\libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+UI\Bartender4\libs\LibWindow-1.1\LibWindow-1.1.lua
+UI\Bartender4\libs\SimpleSticky.lua
+UI\Bartender4\locale\locale.xml
+UI\Bartender4\Bartender4.lua
+UI\Bartender4\Bar.lua
+UI\Bartender4\ButtonBar.lua
+UI\Bartender4\StateBar.lua
+UI\Bartender4\ActionBar.lua
+UI\Bartender4\ActionButton.lua
+UI\Bartender4\PetButton.lua
+UI\Bartender4\ActionBars.lua
+UI\Bartender4\BagBar.lua
+UI\Bartender4\PetBar.lua
+UI\Bartender4\StanceBar.lua
+UI\Bartender4\MicroMenu.lua
+UI\Bartender4\RepXPBar.lua
+UI\Bartender4\VehicleBar.lua
+UI\Bartender4\MultiCastBar.lua
+UI\Bartender4\BlizzardArt.lua
+UI\Bartender4\DiabloArt.lua
+UI\Bartender4\DiabloUnits.lua
+UI\Bartender4\Shaggy_PerfBar.lua
+UI\Bartender4\Options\Options.xml
+
+# --- OmniCC 3.0.4 (Tuller) ---
+Modules\M_OmniCC.lua
+UI\OmniCC\embeds.xml
+UI\OmniCC\localization.xml
+UI\OmniCC\config.lua
+UI\OmniCC\cc.lua
+UI\OmniCC\effects.xml
+
+# --- Quartz 3.0.3.1 (Nevcairiel, Nymbia) ---
+Modules\M_Quartz.lua
+UI\Quartz\libs\LibStub\LibStub.lua
+UI\Quartz\libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+UI\Quartz\libs\AceAddon-3.0\AceAddon-3.0.xml
+UI\Quartz\libs\AceGUI-3.0\AceGUI-3.0.xml
+UI\Quartz\libs\AceConfig-3.0\AceConfig-3.0.xml
+UI\Quartz\libs\AceConsole-3.0\AceConsole-3.0.xml
+UI\Quartz\libs\AceDB-3.0\AceDB-3.0.xml
+UI\Quartz\libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
+UI\Quartz\libs\AceEvent-3.0\AceEvent-3.0.xml
+UI\Quartz\libs\AceTimer-3.0\AceTimer-3.0.xml
+UI\Quartz\libs\AceBucket-3.0\AceBucket-3.0.xml
+UI\Quartz\libs\AceLocale-3.0\AceLocale-3.0.xml
+UI\Quartz\libs\AceHook-3.0\AceHook-3.0.xml
+UI\Quartz\libs\LibSharedMedia-3.0\lib.xml
+UI\Quartz\libs\AceGUI-3.0-SharedMediaWidgets\widget.xml
+UI\Quartz\locale\locale.xml
+UI\Quartz\Quartz.lua
+UI\Quartz\Config.lua
+UI\Quartz\CastBarTemplate.lua
+UI\Quartz\modules\Player.lua
+UI\Quartz\modules\Target.lua
+UI\Quartz\modules\Focus.lua
+UI\Quartz\modules\Pet.lua
+UI\Quartz\modules\Latency.lua
+UI\Quartz\modules\Tradeskill.lua
+UI\Quartz\modules\GCD.lua
+UI\Quartz\modules\Buff.lua
+UI\Quartz\modules\Mirror.lua
+UI\Quartz\modules\Timer.lua
+UI\Quartz\modules\Swing.lua
+UI\Quartz\modules\Interrupt.lua
+UI\Quartz\modules\Range.lua
+UI\Quartz\modules\Flight.lua
+
+
+# --- SimpleUnitFrames v2.3.2 (Pneumatus) ---
+Modules\M_MinimapButtons.lua
+# --- Shaggy_MinimapButtons (new, by Shaggy): all minimap buttons behind one button ---
+UI\MinimapButtons\Shaggy_MinimapButtons.lua
+
+Modules\M_SimpleUnitFrames.lua
+UI\SimpleUnitFrames\Libs\LibStub\LibStub.lua
+UI\SimpleUnitFrames\Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+UI\SimpleUnitFrames\Libs\AceAddon-3.0\AceAddon-3.0.xml
+UI\SimpleUnitFrames\Libs\AceGUI-3.0\AceGUI-3.0.xml
+UI\SimpleUnitFrames\Libs\AceConfig-3.0\AceConfig-3.0.xml
+UI\SimpleUnitFrames\Libs\AceConsole-3.0\AceConsole-3.0.xml
+UI\SimpleUnitFrames\Libs\AceDB-3.0\AceDB-3.0.xml
+UI\SimpleUnitFrames\Libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
+UI\SimpleUnitFrames\Libs\AceEvent-3.0\AceEvent-3.0.xml
+UI\SimpleUnitFrames\Libs\AceHook-3.0\AceHook-3.0.xml
+UI\SimpleUnitFrames\Libs\AceLocale-3.0\AceLocale-3.0.xml
+UI\SimpleUnitFrames\Libs\LibBabble-CreatureType-3.0\lib.xml
+UI\SimpleUnitFrames\Libs\LibDogTag-3.0\lib.xml
+UI\SimpleUnitFrames\Libs\LibDogTag-Unit-3.0\lib.xml
+UI\SimpleUnitFrames\Libs\LibSharedMedia-3.0\lib.xml
+UI\SimpleUnitFrames\Libs\AceGUI-3.0-SharedMediaWidgets\widget.xml
+UI\SimpleUnitFrames\Locales\enUS.lua
+UI\SimpleUnitFrames\Locales\frFR.lua
+UI\SimpleUnitFrames\Locales\koKR.lua
+UI\SimpleUnitFrames\Locales\zhCN.lua
+UI\SimpleUnitFrames\Locales\zhTW.lua
+UI\SimpleUnitFrames\SimpleUnitFrames.lua
+UI\SimpleUnitFrames\Modules\ClassIcon.lua
+UI\SimpleUnitFrames\Modules\TextOverlay.lua
+UI\SimpleUnitFrames\Modules\CustomStyle.lua
+UI\SimpleUnitFrames\Modules\PortraitDamage.lua
+UI\SimpleUnitFrames\Modules\BarTexture.lua
+UI\SimpleUnitFrames\Frames\Player.lua
+UI\SimpleUnitFrames\Frames\PlayerAlternatePower.lua
+UI\SimpleUnitFrames\Frames\Pet.lua
+UI\SimpleUnitFrames\Frames\Target.lua
+UI\SimpleUnitFrames\Frames\TargetOfTarget.lua
+UI\SimpleUnitFrames\Frames\Party.lua
+UI\SimpleUnitFrames\Frames\PartyPet.lua
+UI\SimpleUnitFrames\Frames\Focus.lua
+UI\SimpleUnitFrames\Frames\FocusTarget.lua
+UI\SimpleUnitFrames\Frames\Boss.lua
+
+
+# --- DiabolicUI artwork (Lars Norberg), MIT: only its media folder is kept, read by the Diablo parts of Bartender4 and HealBot ---
+
+# ===== Bags =====
+
+# --- Bagnon v2.13.3 (Tuller) ---
+Modules\M_Bagnon.lua
+Bags\Bagnon\embeds.xml
+Bags\Bagnon\localization.xml
+
+# --- Bagnon_Forever v1.1.2 (Tuller) - loads before Bagnon, as before ---
+Bags\Bagnon_Forever\db.lua
+Bags\Bagnon_Forever\ui.xml
+
+Bags\Bagnon\main.lua
+Bags\Bagnon\utility.xml
+Bags\Bagnon\components.xml
+
+# --- Bagnon_Tooltips (Tuller) ---
+Bags\Bagnon_Tooltips\localization\localization.lua
+Bags\Bagnon_Tooltips\localization\localization.tw.lua
+Bags\Bagnon_Tooltips\localization\localization.cn.lua
+Bags\Bagnon_Tooltips\localization\localization.ru.lua
+Bags\Bagnon_Tooltips\localization\localization.de.lua
+Bags\Bagnon_Tooltips\tooltips.lua
+
+# --- JPack 0.7.8 r75 (Jason Green, yleaf, Yang Yi) ---
+Modules\M_JPack.lua
+Bags\JPack\localization\locales.xml
+Bags\JPack\JPack.lua
+Bags\JPack\JPackConfig.lua
+
+# --- JPack_Broker (adds a JPack button to Bagnon's bottom bar) ---
+Bags\JPack_Broker\LibStub.lua
+Bags\JPack_Broker\CallbackHandler-1.0.lua
+Bags\JPack_Broker\LibDataBroker-1.1.lua
+Bags\JPack_Broker\core.lua
+
+# ===== Loot =====
+
+Modules\M_xMerchant.lua
+Loot\xMerchant\localization.lua
+Loot\xMerchant\core.lua
+
+# --- Scrap (Jaliborc), GPLv3. its button and options load on demand from !Shaggy_Loot_ScrapMerchant / !Shaggy_Loot_ScrapOptions ---
+Modules\M_Scrap.lua
+Loot\Scrap\Proficiencies.lua
+Loot\Scrap\Scrap.lua
+
+# --- XLoot r367 (Xuerian), Ace2 ---
+Modules\M_XLoot.lua
+Loot\XLoot\embeds.xml
+Loot\XLoot\XLoot.lua
+Loot\XLoot\XLootSkin.lua
+Loot\XLoot\XLootOptions.lua
+Loot\XLoot\XLootUtilities.lua
+Loot\XLoot\XLootRowTools.lua
+Loot\XLoot\XLootTooltip.lua
+Loot\XLoot\locales\enUS.lua
+Loot\XLoot\locales\ruRU.lua
+Loot\XLoot\locales\koKR.lua
+Loot\XLoot\locales\zhTW.lua
+Loot\XLoot\locales\zhCN.lua
+Loot\XLoot\locales\deDE.lua
+Loot\XLoot\locales\frFR.lua
+Loot\XLoot\locales\esES.lua
+
+# --- EasyLoot 1.7.0.0 (Zaman) ---
+Modules\M_EasyLoot.lua
+Loot\EasyLoot\locale\localization.lua
+Loot\EasyLoot\EasyLoot.xml
+
+# --- LootHog 3.3.3 (Chompers, Suan, dinesh, Erytheia, IronEagleNZ) ---
+Modules\M_LootHog.lua
+Loot\LootHog\LootHog.xml
+
+# ===== Craft =====
+
+Modules\M_AHDepositFix.lua
+Craft\AHDepositFix\AHDepositFix.lua
+
+# --- Recipe Radar 1.32 (Jay Miller) ---
+Modules\M_RecipeRadar.lua
+Craft\RecipeRadar\Astrolabe\Load.xml
+Craft\RecipeRadar\Localization.lua
+Craft\RecipeRadar\Globals.lua
+Craft\RecipeRadar\FontStyles.xml
+Craft\RecipeRadar\FrameTemplates.xml
+Craft\RecipeRadar\Maps.xml
+Craft\RecipeRadar\MinimapButton.xml
+Craft\RecipeRadar\AvailabilityTooltip.xml
+Craft\RecipeRadar\RecipeRadar.xml
+Craft\RecipeRadar\OptionsFrame.xml
+
+# --- Profession Capper v1.0.0-beta16 (SamuelLira99) ---
+Modules\M_ProfessionCapper.lua
+Craft\Profession_Capper\constants.lua
+Craft\Profession_Capper\Professions\Enchanting.lua
+Craft\Profession_Capper\Professions\Tailoring.lua
+Craft\Profession_Capper\Professions\Jewelcrafting.lua
+Craft\Profession_Capper\Professions\Leatherworking.lua
+Craft\Profession_Capper\Professions\Blacksmithing.lua
+Craft\Profession_Capper\Professions\Engineering.lua
+Craft\Profession_Capper\Professions\Inscription.lua
+Craft\Profession_Capper\Professions\Alchemy.lua
+Craft\Profession_Capper\Professions\FirstAid.lua
+Craft\Profession_Capper\Professions\Cooking.lua
+Craft\Profession_Capper\Profession_Capper.xml
+
+# ===== QoL =====
+
+Modules\M_Zoom.lua
+QoL\Zoom\mod.lua
+Modules\M_AllStats.lua
+QoL\AllStats\AllStats.xml
+
+# --- Outfitter 5.0 (John Stephen) ---
+Modules\M_Outfitter.lua
+QoL\Outfitter\utf8data.lua
+QoL\Outfitter\utf8.lua
+QoL\Outfitter\LibStub.lua
+QoL\Outfitter\CallbackHandler-1.0.lua
+QoL\Outfitter\LibDataBroker-1.1.lua
+QoL\Outfitter\LibBabble-3.0.lua
+QoL\Outfitter\LibBabble-Zone-3.0.lua
+QoL\Outfitter\LibBabble-Inventory-3.0.lua
+QoL\Outfitter\LibTipHooker-1.1.lua
+QoL\Outfitter\LibStatLogic-1.1.lua
+QoL\Outfitter\OutfitterPrefix.lua
+QoL\Outfitter\MC2AddonLib.lua
+QoL\Outfitter\MC2DebugLib.lua
+QoL\Outfitter\MC2SchedulerLib.lua
+QoL\Outfitter\MC2EventLib.lua
+QoL\Outfitter\MC2UIElementsLib.lua
+QoL\Outfitter\OutfitterStrings.lua
+QoL\Outfitter\OutfitterStrings_de.lua
+QoL\Outfitter\OutfitterStrings_fr.lua
+QoL\Outfitter\OutfitterStrings_cn.lua
+QoL\Outfitter\OutfitterStrings_tw.lua
+QoL\Outfitter\OutfitterStrings_kr.lua
+QoL\Outfitter\OutfitterStrings_ru.lua
+QoL\Outfitter\OutfitterMenu.lua
+QoL\Outfitter\Outfitter.lua
+QoL\Outfitter\OutfitterOutfits.lua
+QoL\Outfitter\OutfitterInventory.lua
+QoL\Outfitter\OutfitterEquipment.lua
+QoL\Outfitter\OutfitterItemStats.lua
+QoL\Outfitter\OutfitterOptimize.lua
+QoL\Outfitter\OutfitterUITools.lua
+QoL\Outfitter\OutfitterScripting.lua
+QoL\Outfitter\OutfitterScriptDialog.lua
+QoL\Outfitter\OutfitterQuickSlots.lua
+QoL\Outfitter\OutfitterMinimapButton.lua
+QoL\Outfitter\OutfitterBar.lua
+QoL\Outfitter\OutfitterAbout.lua
+QoL\Outfitter\OutfitterLDB.lua
+QoL\Outfitter\Outfitter.xml
+QoL\Outfitter\OutfitterBar.xml
+
+# --- Postal 3.4.0 (Xinhuan) ---
+Modules\M_Postal.lua
+QoL\Postal\Libs\LibStub\LibStub.lua
+QoL\Postal\Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+QoL\Postal\Libs\AceAddon-3.0\AceAddon-3.0.xml
+QoL\Postal\Libs\AceEvent-3.0\AceEvent-3.0.xml
+QoL\Postal\Libs\AceDB-3.0\AceDB-3.0.xml
+QoL\Postal\Libs\AceHook-3.0\AceHook-3.0.xml
+QoL\Postal\Libs\AceLocale-3.0\AceLocale-3.0.xml
+QoL\Postal\Localization.lua
+QoL\Postal\Postal.lua
+QoL\Postal\Modules\Express.lua
+QoL\Postal\Modules\OpenAll.lua
+QoL\Postal\Modules\Wire.lua
+QoL\Postal\Modules\Select.lua
+QoL\Postal\Modules\TradeBlock.lua
+QoL\Postal\Modules\Rake.lua
+QoL\Postal\Modules\BlackBook.lua
+QoL\Postal\Modules\DoNotWant.lua
+QoL\Postal\Modules\CarbonCopy.lua
+
+# --- Super Duper Macro 1.8.3 (hypehuman) ---
+Modules\M_SuperDuperMacro.lua
+QoL\SuperDuperMacro\SuperDuperMacro.lua
+QoL\SuperDuperMacro\SuperDuperMacro.xml
+QoL\SuperDuperMacro\MacroInterpreter.lua
+
+# --- Talented v2.4.8 (Jerry, Kader edition) ---
+Modules\M_Talented.lua
+QoL\Talented\Libs\Libs.xml
+QoL\Talented\Locales\Locales.xml
+QoL\Talented\Talented.lua
+QoL\Talented\Options.lua
+QoL\Talented\Data.lua
+QoL\Talented\Exporters.lua
+QoL\Talented\Ui.lua
+QoL\Talented\Glyphs.lua
+
+# ===== Chat =====
+
+# --- Prat-3.0_Libraries (Ace3, LibSharedMedia, LibSink, LibBabble-Class, LDB, LibDBIcon, LibAlts) ---
+Modules\M_Prat.lua
+Chat\Libs\includes.xml
+
+# --- Prat 3.0 v3.4.4 (Sylvanaar) ---
+Chat\Prat\fonts\includes.xml
+Chat\Prat\addon\includes.xml
+Chat\Prat\services\includes.xml
+Chat\Prat\modules\includes.xml
+
+# --- Prat-3.0_HighCPUUsageModules (Bubbles, Scrollback, OriginalButtons, PlayerNameGlobalPatterns) ---
+Chat\Prat\modules\highcpu.xml
+
+# --- WIM 3.3.7 (Pazza) ---
+Modules\M_WIM.lua
+Chat\WIM\Libs\Includes.xml
+Chat\WIM\Sources\Namespace.lua
+Chat\WIM\Sources\Locale.lua
+Chat\WIM\Localization\Includes.xml
+Chat\WIM\WIM.lua
+Chat\WIM\Sources\Includes.xml
+Chat\WIM\Modules\Includes.xml
+Chat\WIM\ChangeLog.lua
+Chat\WIM\Skins\Default\skin.lua
+
+# ===== Plates =====
+
+# --- Tidy Plates 6.5.0 (Binbwen and Friends, Kader backport) ---
+Modules\M_TidyPlates.lua
+Plates\TidyPlates\TidyPlates.xml
+
+# --- Threat Plates 5.7 (Suicidal Katt, Kader backport) ---
+Plates\ThreatPlates\Libs\embeds.xml
+Plates\ThreatPlates\Locales\locales.xml
+Plates\ThreatPlates\Core.lua
+Plates\ThreatPlates\commands.lua
+Plates\ThreatPlates\Functions.lua
+Plates\ThreatPlates\Widgets.xml
+Plates\ThreatPlates\options.lua
+Plates\ThreatPlates\Styles.xml
+
+# --- Plate Buffs 1.18.2 (Cyprias, Kader backport) ---
+Modules\M_PlateBuffs.lua
+Plates\PlateBuffs\libs\embeds.xml
+Plates\PlateBuffs\locales\locales.xml
+Plates\PlateBuffs\func.lua
+Plates\PlateBuffs\core.lua
+Plates\PlateBuffs\frames.lua
+Plates\PlateBuffs\options.lua
+Plates\PlateBuffs\combatlog.lua
+
+# ===== Class =====
+
+# --- PallyPower v3.2.20 (Aznamir) ---
+Modules\M_PallyPower.lua
+Class\PallyPower\embeds.xml
+Class\PallyPower\locale\enUS.lua
+Class\PallyPower\locale\ruRU.lua
+Class\PallyPower\locale\deDE.lua
+Class\PallyPower\locale\frFR.lua
+Class\PallyPower\locale\koKR.lua
+Class\PallyPower\locale\esES.lua
+Class\PallyPower\locale\esMX.lua
+Class\PallyPower\locale\zhCN.lua
+Class\PallyPower\locale\zhTW.lua
+Class\PallyPower\PallyPower.lua
+Class\PallyPower\PallyPowerValues.lua
+Class\PallyPower\PallyPowerOptions.lua
+Class\PallyPower\PallyPower.xml
+
+
+# --- Shaggy_GroupBuffs (new, by Shaggy) ---
+Modules\M_GroupBuffs.lua
+Class\GroupBuffs\GroupBuffs.lua
+
+# ===== Former load-on-demand parts: compiled now, run only when first opened (Shaggy_Parts.lua) =====
+# --- Shaggy_Bags_Config ---
+Modules\M_Bagnon.lua
+Bags\Config\localization\localization.lua
+Bags\Config\localization\localization.cn.lua
+Bags\Config\localization\localization.de.lua
+Bags\Config\localization\localization.ru.lua
+Bags\Config\localization\localization.tw.lua
+Bags\Config\widgets\checkButton.lua
+Bags\Config\widgets\colorSelector.lua
+Bags\Config\widgets\dropdown.lua
+Bags\Config\widgets\optionsPanel.lua
+Bags\Config\widgets\slider.lua
+Bags\Config\panels\general.lua
+Bags\Config\panels\frameOptions.lua
+Bags\Config\panels\displayOptions.lua
+Bags\Config\panels\colorOptions.lua
+# --- Shaggy_Bags_GuildBank ---
+Bags\GuildBank\main.lua
+Bags\GuildBank\components\item.lua
+Bags\GuildBank\components\itemFrame.lua
+Bags\GuildBank\components\tab.lua
+Bags\GuildBank\components\tabFrame.lua
+Bags\GuildBank\components\frame.lua
+Bags\GuildBank\components\savedFrameSettings.lua
+Bags\GuildBank\components\moneyFrame.lua
+# --- Shaggy_UI_OmniCCConfig ---
+Modules\M_OmniCC.lua
+UI\OmniCCConfig\libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+UI\OmniCCConfig\libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
+UI\OmniCCConfig\localization\localization.lua
+UI\OmniCCConfig\localization\localization.tw.lua
+UI\OmniCCConfig\localization\localization.cn.lua
+UI\OmniCCConfig\localization\localization.ko.lua
+UI\OmniCCConfig\localization\localization.de.lua
+UI\OmniCCConfig\widgets\checkButton.lua
+UI\OmniCCConfig\widgets\optionsPanel.lua
+UI\OmniCCConfig\widgets\slider.lua
+UI\OmniCCConfig\widgets\dropdown.lua
+UI\OmniCCConfig\widgets\colorSelector.lua
+UI\OmniCCConfig\widgets\fontSelector.lua
+UI\OmniCCConfig\widgets\listEditor.lua
+UI\OmniCCConfig\panels\general.lua
+UI\OmniCCConfig\panels\font.lua
+UI\OmniCCConfig\panels\filter.lua
+# --- Shaggy_Loot_ScrapMerchant ---
+Modules\M_Scrap.lua
+Loot\ScrapMerchant\Localization.lua
+Loot\ScrapMerchant\Scrap_Merchant.lua
+# --- Shaggy_Loot_ScrapOptions ---
+Loot\ScrapOptions\Libs\LibStub\LibStub.lua
+Loot\ScrapOptions\Libs\EmbedHandler-1.0\EmbedHandler-1.0.lua
+Loot\ScrapOptions\Libs\CustomTutorials-1.0\CustomTutorials-1.0.lua
+Loot\ScrapOptions\Localization.lua
+Loot\ScrapOptions\Scrap_Options.lua
+
+
+# ##################### Collect (was !Shaggy_Core) #####################
+
+# --- ChromieAIO: runs the former load-on-demand parts when needed ---
+
+# --- MogIt 3.3.2 (Aelobin, Lombra, ZhengPeiru) ---
+Modules\M_MogIt.lua
+Collect\MogIt\Shaggy_Namespace.lua
+Collect\MogIt\Libs\Embeds.xml
+Collect\MogIt\Locale\Locale.xml
+Collect\MogIt\Core\Core.xml
+Collect\MogIt\Modules\Modules.xml
+# --- MogIt item data (was !Shaggy_Core_MogItData) ---
+# --- Cloth ---
+Collect\MogItData\Cloth\Bosses.lua
+Collect\MogItData\Cloth\Colours.lua
+Collect\MogItData\Cloth\Head.lua
+Collect\MogItData\Cloth\Shoulders.lua
+Collect\MogItData\Cloth\Chest.lua
+Collect\MogItData\Cloth\Wrists.lua
+Collect\MogItData\Cloth\Hands.lua
+Collect\MogItData\Cloth\Waist.lua
+Collect\MogItData\Cloth\Legs.lua
+Collect\MogItData\Cloth\Feet.lua
+# --- Leather ---
+Collect\MogItData\Leather\Bosses.lua
+Collect\MogItData\Leather\Colours.lua
+Collect\MogItData\Leather\Head.lua
+Collect\MogItData\Leather\Shoulders.lua
+Collect\MogItData\Leather\Chest.lua
+Collect\MogItData\Leather\Wrists.lua
+Collect\MogItData\Leather\Hands.lua
+Collect\MogItData\Leather\Waist.lua
+Collect\MogItData\Leather\Legs.lua
+Collect\MogItData\Leather\Feet.lua
+# --- Mail ---
+Collect\MogItData\Mail\Bosses.lua
+Collect\MogItData\Mail\Colours.lua
+Collect\MogItData\Mail\Head.lua
+Collect\MogItData\Mail\Shoulders.lua
+Collect\MogItData\Mail\Chest.lua
+Collect\MogItData\Mail\Wrists.lua
+Collect\MogItData\Mail\Hands.lua
+Collect\MogItData\Mail\Waist.lua
+Collect\MogItData\Mail\Legs.lua
+Collect\MogItData\Mail\Feet.lua
+# --- Plate ---
+Collect\MogItData\Plate\Bosses.lua
+Collect\MogItData\Plate\Colours.lua
+Collect\MogItData\Plate\Head.lua
+Collect\MogItData\Plate\Shoulders.lua
+Collect\MogItData\Plate\Chest.lua
+Collect\MogItData\Plate\Wrists.lua
+Collect\MogItData\Plate\Hands.lua
+Collect\MogItData\Plate\Waist.lua
+Collect\MogItData\Plate\Legs.lua
+Collect\MogItData\Plate\Feet.lua
+# --- OneHanded ---
+Collect\MogItData\OneHanded\Bosses.lua
+Collect\MogItData\OneHanded\Colours.lua
+Collect\MogItData\OneHanded\Dagger.lua
+Collect\MogItData\OneHanded\Fist Weapon.lua
+Collect\MogItData\OneHanded\Mace.lua
+Collect\MogItData\OneHanded\Sword.lua
+Collect\MogItData\OneHanded\Axe.lua
+# --- TwoHanded ---
+Collect\MogItData\TwoHanded\Bosses.lua
+Collect\MogItData\TwoHanded\Colours.lua
+Collect\MogItData\TwoHanded\Sword.lua
+Collect\MogItData\TwoHanded\Axe.lua
+Collect\MogItData\TwoHanded\Mace.lua
+Collect\MogItData\TwoHanded\Polearm.lua
+Collect\MogItData\TwoHanded\Staff.lua
+# --- Ranged ---
+Collect\MogItData\Ranged\Bosses.lua
+Collect\MogItData\Ranged\Colours.lua
+Collect\MogItData\Ranged\Bow.lua
+Collect\MogItData\Ranged\Crossbow.lua
+Collect\MogItData\Ranged\Gun.lua
+Collect\MogItData\Ranged\Wand.lua
+Collect\MogItData\Ranged\Thrown.lua
+# --- Other ---
+Collect\MogItData\Other\Bosses.lua
+Collect\MogItData\Other\Colours.lua
+Collect\MogItData\Other\Shield.lua
+Collect\MogItData\Other\Cloak.lua
+Collect\MogItData\Other\Held in Off-Hand.lua
+Collect\MogItData\Other\Misc.lua
+# --- Accessories ---
+Collect\MogItData\Accessories\Bosses.lua
+Collect\MogItData\Accessories\Colours.lua
+Collect\MogItData\Accessories\Tabards.lua
+Collect\MogItData\Accessories\Shirts.lua
+
+# --- transmogTip ---
+Modules\M_transmogTip.lua
+Collect\transmogTip\core.lua
+
+# --- CollectMe 1.1.14 (Merla, Tolerant, DesertDwarf) ---
+Modules\M_CollectMe.lua
+Collect\CollectMe\CollectMe.xml
+
+# --- Attune 255243001 (CixiDelmont, Yvely) ---
+Modules\M_Attune.lua
+Collect\Attune\embeds.xml
+Collect\Attune\Locales\Locales.xml
+Collect\Attune\Attune.lua
+Collect\Attune\AttuneData.lua
+
+# --- Factionizer 30300.4 (Urbin) ---
+Modules\M_Factionizer.lua
+Collect\Factionizer\Factionizer.xml
+
+# --- Overachiever 0.56 (Tuhljin) ---
+Modules\M_Overachiever.lua
+Collect\Overachiever\libs\LibBabble-Zone-3.0\LibStub\LibStub.lua
+Collect\Overachiever\libs\LibBabble-Zone-3.0\lib.xml
+Collect\Overachiever\libs\LibBabble-Inventory-3.0\lib.xml
+Collect\Overachiever\libs\TjOptions.lua
+Collect\Overachiever\libs\TjSharedMediaDropDown\lib.xml
+Collect\Overachiever\libs\TjDragIt.lua
+Collect\Overachiever\libs\TjBagWatch.lua
+Collect\Overachiever\localization.lua
+Collect\Overachiever\Overachiever.lua
+Collect\Overachiever\AchieveID.lua
+Collect\Overachiever\AchieveTip.lua
+Collect\Overachiever\GameTip.lua
+Collect\Overachiever\Options.lua
+
+# ===== Former load-on-demand parts: compiled now, run with the Blizzard window they belong to =====
+# --- Shaggy_Collect_OverachieverTabs ---
+Collect\OverachieverTabs\localization.lua
+Collect\OverachieverTabs\build.lua
+Collect\OverachieverTabs\Search.lua
+Collect\OverachieverTabs\Suggestions.lua
+Collect\OverachieverTabs\Watch.lua
+# --- Shaggy_Collect_OverachieverTrade ---
+Collect\OverachieverTrade\localization.lua
+Collect\OverachieverTrade\TradeSkills.lua
+Collect\Shaggy_PartTriggers.lua
+
+
+# ##################### Gold (was !Shaggy_Core) #####################
+
+# --- ChromieAIO: shared helpers (load first) ---
+
+# ===== Gold (own files) =====
+
+# ===== TradeSkillMaster core v2.8.3 =====
+#@no-lib-strip@
+Modules\M_TSM.lua
+Gold\TradeSkillMaster\Libs\LibStub\LibStub.lua
+Gold\TradeSkillMaster\Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Gold\TradeSkillMaster\Libs\AceAddon-3.0\AceAddon-3.0.xml
+Gold\TradeSkillMaster\Libs\AceGUI-3.0\AceGUI-3.0.xml
+Gold\TradeSkillMaster\Libs\AceConfig-3.0\AceConfig-3.0.xml
+Gold\TradeSkillMaster\Libs\AceEvent-3.0\AceEvent-3.0.xml
+Gold\TradeSkillMaster\Libs\AceHook-3.0\AceHook-3.0.xml
+Gold\TradeSkillMaster\Libs\AceDB-3.0\AceDB-3.0.xml
+Gold\TradeSkillMaster\Libs\AceDBOptions-3.0\AceDBOptions-3.0.xml
+Gold\TradeSkillMaster\Libs\AceLocale-3.0\AceLocale-3.0.xml
+Gold\TradeSkillMaster\Libs\AceConsole-3.0\AceConsole-3.0.xml
+Gold\TradeSkillMaster\Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Gold\TradeSkillMaster\Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Gold\TradeSkillMaster\Libs\LibParse\load.xml
+Gold\TradeSkillMaster\Libs\AceComm-3.0\AceComm-3.0.xml
+Gold\TradeSkillMaster\Libs\AceSerializer-3.0\AceSerializer-3.0.xml
+Gold\TradeSkillMaster\Libs\LibCompress\lib.xml
+Gold\TradeSkillMaster\Libs\LibGraph-2.0\LibGraph-2.0.lua
+Gold\TradeSkillMaster\Libs\AccurateTime\AccurateTime.lua
+Gold\TradeSkillMaster\Libs\LibChatAnims\LibChatAnims.xml
+#@end-no-lib-strip@
+
+Gold\TradeSkillMaster\Libs\LibExtraTip\Load.xml
+
+Gold\TradeSkillMaster\Locale\enUS.lua
+Gold\TradeSkillMaster\Locale\deDE.lua
+Gold\TradeSkillMaster\Locale\esES.lua
+Gold\TradeSkillMaster\Locale\esMX.lua
+Gold\TradeSkillMaster\Locale\frFR.lua
+Gold\TradeSkillMaster\Locale\koKR.lua
+Gold\TradeSkillMaster\Locale\ruRU.lua
+Gold\TradeSkillMaster\Locale\zhCN.lua
+Gold\TradeSkillMaster\Locale\zhTW.lua
+Gold\TradeSkillMaster\Locale\ptBR.lua
+
+Gold\TradeSkillMaster\TradeSkillMaster.lua
+
+Gold\TradeSkillMaster\Util\Delay.lua
+
+Gold\TradeSkillMaster\Core\Templates.xml
+Gold\TradeSkillMaster\Core\ErrorHandler.lua
+Gold\TradeSkillMaster\Core\Events.lua
+Gold\TradeSkillMaster\Core\EventLogger.lua
+Gold\TradeSkillMaster\Core\Options.lua
+Gold\TradeSkillMaster\Core\Groups.lua
+Gold\TradeSkillMaster\Core\Modules.lua
+Gold\TradeSkillMaster\Core\Mover.lua
+Gold\TradeSkillMaster\Core\Tooltips.lua
+Gold\TradeSkillMaster\Core\Sync.lua
+Gold\TradeSkillMaster\Core\Prices.lua
+Gold\TradeSkillMaster\Core\Threading.lua
+
+Gold\TradeSkillMaster\Util\Money.lua
+Gold\TradeSkillMaster\Util\Items.lua
+Gold\TradeSkillMaster\Util\Inventory.lua
+Gold\TradeSkillMaster\Util\Util.lua
+
+Gold\TradeSkillMaster\Data\Disenchanting.lua
+Gold\TradeSkillMaster\Data\ItemData.lua
+Gold\TradeSkillMaster\Data\Conversions.lua
+Gold\TradeSkillMaster\Data\Vendor.lua
+
+Gold\TradeSkillMaster\Auction\AuctionControl.lua
+Gold\TradeSkillMaster\Auction\AuctionScanning.lua
+Gold\TradeSkillMaster\Auction\AuctionQueryUtil.lua
+Gold\TradeSkillMaster\Auction\AuctionItem.lua
+Gold\TradeSkillMaster\Auction\AuctionUtil.lua
+Gold\TradeSkillMaster\Auction\AuctionFrame.lua
+Gold\TradeSkillMaster\Auction\AuctionResultsTable.lua
+
+Gold\TradeSkillMaster\GUI\BankUI.lua
+Gold\TradeSkillMaster\GUI\MainFrame.lua
+Gold\TradeSkillMaster\GUI\BuildPage.lua
+Gold\TradeSkillMaster\GUI\Design.lua
+Gold\TradeSkillMaster\GUI\GUI.lua
+Gold\TradeSkillMaster\GUI\ScrollingTable.lua
+Gold\TradeSkillMaster\GUI\GroupTree.lua
+
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMMainFrame.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMTabGroup.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMTreeGroup.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMInlineGroup.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMScrollFrame.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMSimpleGroup.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMWindow.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMLabel.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMCheckBox.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMSlider.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMButton.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMDropdown.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMDropdown-Pullout.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMDropdown-Items.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMMultiLabel.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMEditBox.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMGroupItemList.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMInteractiveLabel.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMColorPicker.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMMultiLineEditBox.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMImage.lua
+Gold\TradeSkillMaster\GUI\TSMWidgets\TSMGroupBox.lua
+
+Gold\TradeSkillMaster\Assistant\Assistant.lua
+Gold\TradeSkillMaster\Assistant\Questions.lua
+Gold\TradeSkillMaster\Assistant\Steps.lua
+
+# ===== TradeSkillMaster_Accounting v2.3 =====
+Gold\Accounting\Locale\enUS.lua
+Gold\Accounting\Locale\frFR.lua
+Gold\Accounting\Locale\deDE.lua
+Gold\Accounting\Locale\koKR.lua
+Gold\Accounting\Locale\esMX.lua
+Gold\Accounting\Locale\ruRU.lua
+Gold\Accounting\Locale\zhCN.lua
+Gold\Accounting\Locale\esES.lua
+Gold\Accounting\Locale\zhTW.lua
+Gold\Accounting\Locale\ptBR.lua
+
+Gold\Accounting\TradeSkillMaster_Accounting.lua
+Gold\Accounting\Modules\data.lua
+Gold\Accounting\Modules\gui.lua
+
+# ===== TradeSkillMaster_AuctionDB v2.3.10 =====
+Gold\AuctionDB\Locale\enUS.lua
+Gold\AuctionDB\Locale\deDE.lua
+Gold\AuctionDB\Locale\esES.lua
+Gold\AuctionDB\Locale\esMX.lua
+Gold\AuctionDB\Locale\frFR.lua
+Gold\AuctionDB\Locale\koKR.lua
+Gold\AuctionDB\Locale\ruRU.lua
+Gold\AuctionDB\Locale\zhCN.lua
+Gold\AuctionDB\Locale\zhTW.lua
+Gold\AuctionDB\Locale\ptBR.lua
+
+Gold\AuctionDB\TradeSkillMaster_AuctionDB.lua
+Gold\AuctionDB\AppData.lua
+Gold\AuctionDB\Modules\data.lua
+Gold\AuctionDB\Modules\Scanning.lua
+Gold\AuctionDB\Modules\GUI.lua
+Gold\AuctionDB\Modules\config.lua
+
+# ===== TradeSkillMaster_Auctioning v2.3.3 =====
+Gold\Auctioning\Locale\enUS.lua
+Gold\Auctioning\Locale\deDE.lua
+Gold\Auctioning\Locale\esES.lua
+Gold\Auctioning\Locale\esMX.lua
+Gold\Auctioning\Locale\frFR.lua
+Gold\Auctioning\Locale\koKR.lua
+Gold\Auctioning\Locale\ruRU.lua
+Gold\Auctioning\Locale\zhCN.lua
+Gold\Auctioning\Locale\zhTW.lua
+Gold\Auctioning\Locale\ptBR.lua
+
+Gold\Auctioning\TradeSkillMaster_Auctioning.lua
+Gold\Auctioning\modules\Log.lua
+Gold\Auctioning\modules\ScanUtil.lua
+Gold\Auctioning\modules\Manage.lua
+Gold\Auctioning\modules\CancelScan.lua
+Gold\Auctioning\modules\PostScan.lua
+Gold\Auctioning\modules\ResetScan.lua
+Gold\Auctioning\modules\GUI.lua
+Gold\Auctioning\modules\Util.lua
+Gold\Auctioning\modules\Options.lua
+
+# ===== TradeSkillMaster_Shopping v2.3.6 =====
+Gold\Shopping\Locale\enUS.lua
+Gold\Shopping\Locale\deDE.lua
+Gold\Shopping\Locale\esES.lua
+Gold\Shopping\Locale\esMX.lua
+Gold\Shopping\Locale\frFR.lua
+Gold\Shopping\Locale\koKR.lua
+Gold\Shopping\Locale\ruRU.lua
+Gold\Shopping\Locale\zhCN.lua
+Gold\Shopping\Locale\zhTW.lua
+Gold\Shopping\Locale\ptBR.lua
+
+Gold\Shopping\TradeSkillMaster_Shopping.lua
+Gold\Shopping\modules\Util.lua
+Gold\Shopping\modules\Search.lua
+Gold\Shopping\modules\Destroying.lua
+Gold\Shopping\modules\Options.lua
+
+Gold\Shopping\sidebar\Sidebar.lua
+Gold\Shopping\sidebar\Saved.lua
+Gold\Shopping\sidebar\Groups.lua
+Gold\Shopping\sidebar\ShoppingLog.lua
+Gold\Shopping\sidebar\QuickPosting.lua
+Gold\Shopping\sidebar\CustomFilter.lua
+Gold\Shopping\sidebar\Other.lua
+
+# ===== Alts =====
+
+# --- DataStore 3.3.001 (Thaoky) ---
+Modules\M_Altoholic.lua
+Gold\Alts\DataStore\embeds.xml
+Gold\Alts\DataStore\locale.xml
+Gold\Alts\DataStore\DataStore.lua
+Gold\Alts\DataStore\Options.xml
+
+# --- DataStore_Achievements 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Achievements\DataStore_Achievements.lua
+
+# --- DataStore_Auctions 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Auctions\locale.xml
+Gold\Alts\DataStore_Auctions\DataStore_Auctions.lua
+Gold\Alts\DataStore_Auctions\Options.xml
+
+# --- DataStore_Characters 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Characters\DataStore_Characters.lua
+
+# --- DataStore_Containers 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Containers\embeds.xml
+Gold\Alts\DataStore_Containers\DataStore_Containers.lua
+
+# --- DataStore_Crafts 3.3.002 (Thaoky) ---
+Gold\Alts\DataStore_Crafts\embeds.xml
+Gold\Alts\DataStore_Crafts\locale.xml
+Gold\Alts\DataStore_Crafts\DataStore_Crafts.lua
+Gold\Alts\DataStore_Crafts\Options.xml
+
+# --- DataStore_Currencies 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Currencies\DataStore_Currencies.lua
+
+# --- DataStore_Inventory 3.3.002 (Thaoky) ---
+Gold\Alts\DataStore_Inventory\embeds.xml
+Gold\Alts\DataStore_Inventory\locale.xml
+Gold\Alts\DataStore_Inventory\DataStore_Inventory.lua
+Gold\Alts\DataStore_Inventory\Options.xml
+
+# --- DataStore_Mails 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Mails\locale.xml
+Gold\Alts\DataStore_Mails\DataStore_Mails.lua
+Gold\Alts\DataStore_Mails\Options.xml
+
+# --- DataStore_Pets 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Pets\DataStore_Pets.lua
+Gold\Alts\DataStore_Pets\Data\MountList.lua
+Gold\Alts\DataStore_Pets\Data\MountToSpellID.lua
+Gold\Alts\DataStore_Pets\Data\CompanionList.lua
+Gold\Alts\DataStore_Pets\Data\CompanionToSpellID.lua
+
+# --- DataStore_Quests 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Quests\locale.xml
+Gold\Alts\DataStore_Quests\DataStore_Quests.lua
+Gold\Alts\DataStore_Quests\Options.xml
+
+# --- DataStore_Reputations 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Reputations\embeds.xml
+Gold\Alts\DataStore_Reputations\DataStore_Reputations.lua
+
+# --- DataStore_Skills 3.3.002 (Thaoky) ---
+Gold\Alts\DataStore_Skills\embeds.xml
+Gold\Alts\DataStore_Skills\locale.xml
+Gold\Alts\DataStore_Skills\DataStore_Skills.lua
+
+# --- DataStore_Spells 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Spells\DataStore_Spells.lua
+
+# --- DataStore_Stats 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Stats\DataStore_Stats.lua
+
+# --- DataStore_Talents 3.3.001 (Thaoky) ---
+Gold\Alts\DataStore_Talents\DataStore_Talents.lua
+
+# --- Altoholic 3.3.002b (Thaoky) ---
+Gold\Alts\Altoholic\embeds.xml
+Gold\Alts\Altoholic\embedded.xml
+Gold\Alts\Altoholic\locale.xml
+Gold\Alts\Altoholic\AltoholicTemplates.xml
+Gold\Alts\Altoholic\Altoholic.xml
+Gold\Alts\Altoholic\Frames\TabSummary.xml
+Gold\Alts\Altoholic\Frames\TabCharacters.xml
+Gold\Alts\Altoholic\Frames\TabGuildBank.xml
+Gold\Alts\Altoholic\Frames\Equipment.xml
+Gold\Alts\Altoholic\Frames\TabSearch.xml
+Gold\Alts\Altoholic\Frames\TabOptions.xml
+Gold\Alts\Altoholic\Frames\AccountSharing.xml
+Gold\Alts\Altoholic\Frames\AccountSummary.xml
+Gold\Alts\Altoholic\Frames\Activity.xml
+Gold\Alts\Altoholic\Frames\AuctionHouse.xml
+Gold\Alts\Altoholic\Frames\BagUsage.xml
+Gold\Alts\Altoholic\Frames\Calendar.xml
+Gold\Alts\Altoholic\Frames\Containers.xml
+Gold\Alts\Altoholic\Frames\Currencies.xml
+Gold\Alts\Altoholic\Frames\GuildBank.xml
+Gold\Alts\Altoholic\Frames\GuildMembers.xml
+Gold\Alts\Altoholic\Frames\GuildBankTabs.xml
+Gold\Alts\Altoholic\Frames\GuildProfessions.xml
+Gold\Alts\Altoholic\Frames\Mails.xml
+Gold\Alts\Altoholic\Frames\Pets.xml
+Gold\Alts\Altoholic\Frames\Reputations.xml
+Gold\Alts\Altoholic\Frames\Recipes.xml
+Gold\Alts\Altoholic\Frames\Quests.xml
+Gold\Alts\Altoholic\Frames\Skills.xml
+Gold\Alts\Altoholic\Frames\Search.xml
+Gold\Alts\Altoholic\Frames\Talents.xml
+
+# --- Altoholic Achievements tab (Thaoky) - was load-on-demand ---
+Gold\Alts\Achievements\TabAchievements.xml
+Gold\Alts\Achievements\Achievements.xml
+
+
+# ##################### Heal (was !Shaggy_Core) #####################
+
+# --- HealBot Continued 3.3.5.4 (Strife) ---
+Modules\M_HealBot.lua
+Heal\HealBot\embeds.xml
+Heal\HealBot\Locale\HealBot_Localization.en.lua
+Heal\HealBot\Locale\HealBot_Localization.de.lua
+Heal\HealBot\Locale\HealBot_Localization.es.lua
+Heal\HealBot\Locale\HealBot_Localization.fr.lua
+Heal\HealBot\Locale\HealBot_Localization.kr.lua
+Heal\HealBot\Locale\HealBot_Localization.cn.lua
+Heal\HealBot\Locale\HealBot_Localization.tw.lua
+Heal\HealBot\Locale\HealBot_Localization.ru.lua
+Heal\HealBot\HealBot_Comms.xml
+Heal\HealBot\HealBot.xml
+Heal\HealBot\HealBot_Action.xml
+Heal\HealBot\HealBot_Options.xml
+Heal\HealBot\Shaggy_DiabloSkin.lua
+Heal\HealBot\libs\UTF8\utf8.lua
+
+
+# ##################### Quests (was !Shaggy_Core) #####################
+
+# Loader module
+# --- MobInfo2 v3.75 (Skeeve & Dizzarian) ---
+Modules\M_MobInfo2.lua
+Quests\MobInfo2\Localization\localization.en.lua
+Quests\MobInfo2\Localization\localization.de.lua
+Quests\MobInfo2\Localization\localization.fr.lua
+Quests\MobInfo2\Localization\localization.tw.lua
+Quests\MobInfo2\Localization\localization.es.lua
+Quests\MobInfo2\MobInfo2.lua
+Quests\MobInfo2\MI2_Events.lua
+Quests\MobInfo2\MI2_ItemData.lua
+Quests\MobInfo2\MI2_Health.lua
+Quests\MobInfo2\MI2_Slash.lua
+Quests\MobInfo2\MI2_Search.lua
+Quests\MobInfo2\MI2_Config.lua
+Quests\MobInfo2\MI2_Tooltip.lua
+Quests\MobInfo2\Frames\MobInfo2.xml
+Quests\MobInfo2\Frames\MI2_Config.xml
+Quests\MobInfo2\Frames\MI2_Tooltip.xml
+
+# --- Cromulent v1.5.2 (phyber) ---
+Modules\M_Cromulent.lua
+Quests\Cromulent\embeds.xml
+Quests\Cromulent\Locales\locales.xml
+Quests\Cromulent\Cromulent.lua
+
+# --- _NPCScan 3.3.5.5 (Saiket), GPLv3 ---
+Modules\M_NPCScan.lua
+Quests\_NPCScan\Shaggy_Namespace.lua
+Quests\_NPCScan\Libs\LibStub\LibStub.lua
+Quests\_NPCScan\Libs\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Quests\_NPCScan\Embeds.xml
+Quests\_NPCScan\Locales.xml
+Quests\_NPCScan\_NPCScan.lua
+Quests\_NPCScan\_NPCScan.Button.lua
+Quests\_NPCScan\_NPCScan.Overlays.lua
+Quests\_NPCScan\_NPCScan.TamableIDs.lua
+Quests\_NPCScan\_NPCScan.Config.lua
+Quests\_NPCScan\_NPCScan.Config.Search.lua
+
+
+# ##################### Raid (was !Shaggy_Core) #####################
+
+# --- ChromieAIO: shared helpers (load first) ---
+
+# ===== Raid (own files) =====
+
+# --- Details r236 (Tercio) ---
+Modules\M_Details.lua
+Raid\Details\framework\backportedframes.xml
+Raid\Details\framework\backportedframes.lua
+Raid\Details\Libs\libs.xml
+Raid\Details\locales\Details-enUS.lua
+Raid\Details\locales\Details-ptBR.lua
+Raid\Details\locales\Details-esES.lua
+Raid\Details\locales\Details-esMX.lua
+Raid\Details\boot.lua
+Raid\Details\indent.lua
+Raid\Details\core\util.lua
+Raid\Details\functions\profiles.lua
+Raid\Details\functions\hooks.lua
+Raid\Details\functions\skins.lua
+Raid\Details\functions\boss.lua
+Raid\Details\functions\spells.lua
+Raid\Details\functions\events.lua
+Raid\Details\functions\classes.lua
+Raid\Details\functions\buff.lua
+Raid\Details\functions\link.lua
+Raid\Details\functions\spellcache.lua
+Raid\Details\functions\attributes.lua
+Raid\Details\functions\savedata.lua
+Raid\Details\functions\slash.lua
+Raid\Details\functions\playerclass.lua
+Raid\Details\functions\timedata.lua
+Raid\Details\functions\report.lua
+Raid\Details\functions\rowanimation.lua
+Raid\Details\core\timemachine.lua
+Raid\Details\framework\framework.lua
+Raid\Details\framework\colors.lua
+Raid\Details\framework\label.lua
+Raid\Details\framework\slider.lua
+Raid\Details\framework\itscroll.xml
+Raid\Details\framework\picture.lua
+Raid\Details\framework\help.lua
+Raid\Details\framework\cooltip.xml
+Raid\Details\framework\textentry.xml
+Raid\Details\framework\panel.xml
+Raid\Details\framework\normal_bar.xml
+Raid\Details\framework\split_bar.xml
+Raid\Details\framework\button.xml
+Raid\Details\framework\dropdown.xml
+Raid\Details\framework\pictureedit.lua
+Raid\Details\gumps\anime.lua
+Raid\Details\gumps\anime.xml
+Raid\Details\gumps\janela_copy.lua
+Raid\Details\gumps\janela_options.lua
+Raid\Details\gumps\janela_info.lua
+Raid\Details\gumps\janela_report.lua
+Raid\Details\gumps\janela_principal.lua
+Raid\Details\gumps\janela_custom.lua
+Raid\Details\gumps\janela_welcome.lua
+Raid\Details\gumps\janela_news.lua
+Raid\Details\gumps\fw_mods.lua
+Raid\Details\gumps\switch.lua
+Raid\Details\gumps\toolbar_button.xml
+Raid\Details\classes\class_error.lua
+Raid\Details\classes\class_combat.lua
+Raid\Details\classes\class_damage.lua
+Raid\Details\classes\class_damage_spell.lua
+Raid\Details\classes\class_heal.lua
+Raid\Details\classes\class_heal_spell.lua
+Raid\Details\classes\class_energy.lua
+Raid\Details\classes\class_energy_spell.lua
+Raid\Details\classes\class_others.lua
+Raid\Details\classes\class_others_spell.lua
+Raid\Details\classes\class_instance_include.lua
+Raid\Details\classes\class_instance.lua
+Raid\Details\classes\class_target.lua
+Raid\Details\classes\class_custom.lua
+Raid\Details\classes\custom_damage_done.lua
+Raid\Details\classes\custom_healing_done.lua
+Raid\Details\classes\custom_damage_taken.lua
+Raid\Details\core\control.lua
+Raid\Details\classes\container_combatants.lua
+Raid\Details\classes\container_spells.lua
+Raid\Details\classes\container_history.lua
+Raid\Details\classes\container_pets.lua
+Raid\Details\core\parser.lua
+Raid\Details\core\plugins.lua
+Raid\Details\core\plugins_toolbar.lua
+Raid\Details\core\plugins_statusbar.lua
+Raid\Details\core\plugins_raid.lua
+Raid\Details\core\plugins_solo.lua
+Raid\Details\core\gears.lua
+Raid\Details\core\windows.lua
+Raid\Details\core\meta.lua
+Raid\Details\core\network.lua
+Raid\Details\core\IconIntroAnimation.xml
+Raid\Details\core\IconIntroAnimation.lua
+Raid\Details\functions\loaddata.lua
+Raid\Details\startup.lua
+
+# --- Details Tiny Threat (Details! team) - after Details, which it plugs into ---
+Raid\TinyThreat\embeds.xml
+Raid\TinyThreat\enUS.lua
+Raid\TinyThreat\ptBR.lua
+Raid\TinyThreat\Details_TinyThreat.lua
+
+# --- Decursive 2.5.1-6 (Archarodim) ---
+Modules\M_Decursive.lua
+Raid\Decursive\LibStub\LibStub.lua
+Raid\Decursive\embeds.xml
+Raid\Decursive\Dcr_DIAG.lua
+Raid\Decursive\Dcr_DIAG.xml
+Raid\Decursive\Localization\load.xml
+Raid\Decursive\DCR_init.lua
+Raid\Decursive\Dcr_LDB.lua
+Raid\Decursive\Dcr_utils.lua
+Raid\Decursive\Dcr_opt.lua
+Raid\Decursive\Dcr_Events.lua
+Raid\Decursive\Dcr_Raid.lua
+Raid\Decursive\Decursive.lua
+Raid\Decursive\Decursive.xml
+Raid\Decursive\Dcr_lists.lua
+Raid\Decursive\Dcr_lists.xml
+Raid\Decursive\Dcr_DebuffsFrame.lua
+Raid\Decursive\Dcr_DebuffsFrame.xml
+Raid\Decursive\Dcr_LiveList.lua
+Raid\Decursive\Dcr_LiveList.xml
+
+# --- GTFO 2.5.3 (Zensunim) ---
+Modules\M_GTFO.lua
+Raid\GTFO\Localization\enUS.lua
+Raid\GTFO\GTFO.lua
+Raid\GTFO\GTFO_Spells_Generic.lua
+Raid\GTFO\GTFO_Spells_Classic.lua
+Raid\GTFO\GTFO_Spells_BC.lua
+Raid\GTFO\GTFO_Spells_LK.lua
+Raid\GTFO\GTFO_Spells_CAT.lua
+Raid\GTFO\GTFO_Fail_Generic.lua
+Raid\GTFO\GTFO_Fail_LK.lua
+Raid\GTFO\GTFO_Fail_CAT.lua
+Raid\GTFO\GTFO_Mobs.lua
+Raid\GTFO\GTFO_PowerAuras.lua
+Raid\GTFO\GTFO.xml
+
+# --- GearScoreLite 1.84 (Mirrikat45 & Leo) ---
+Modules\M_GearScoreLite.lua
+Raid\GearScoreLite\informationLite.lua
+Raid\GearScoreLite\GearScoreLite.lua
+Raid\GearScoreLite\GearScoreDKP.lua
+Raid\GearScoreLite\GearScoreTips.lua
+Raid\GearScoreLite\GearScoreUpdates.lua
+
+# --- AtlasLoot Enhanced v5.11.04 (Hegarol), GPL v2 ---
+Modules\M_AtlasLoot.lua
+Raid\AtlasLoot\embeds.xml
+Raid\AtlasLoot\Locales\Locales.xml
+Raid\AtlasLoot\TableRegister\TableRegister.xml
+Raid\AtlasLoot\AtlasLayout\AtlasLayout.xml
+Raid\AtlasLoot\Add_Ons\Addons.xml
+Raid\AtlasLoot\Menus\Menus.xml
+Raid\AtlasLoot\Core\AtlasLoot.xml
+Raid\AtlasLoot\DefaultFrame\AtlaslootDefaultFrame.xml
+Raid\AtlasLoot\modules.xml
+Raid\AtlasLoot\Atlas\Shaggy_AtlasMapsData.lua
+Raid\AtlasLoot\Shaggy_AtlasLootMap.lua
+Raid\AtlasLoot\Shaggy_AtlasWindow.lua
+# --- AtlasLoot loot tables (was !Shaggy_Core_LootData) ---
+# --- OriginalWoW ---
+Raid\AtlasLootData\OriginalWoW\originalwow.lua
+Raid\AtlasLootData\OriginalWoW\localization.lua
+# --- BurningCrusade ---
+Raid\AtlasLootData\BurningCrusade\burningcrusade.lua
+Raid\AtlasLootData\BurningCrusade\localization.lua
+# --- WrathoftheLichKing ---
+Raid\AtlasLootData\WrathoftheLichKing\wrathofthelichking.lua
+Raid\AtlasLootData\WrathoftheLichKing\localization.lua
+# --- Crafting ---
+Raid\AtlasLootData\Crafting\crafting.lua
+Raid\AtlasLootData\Crafting\localization.lua
+# --- WorldEvents ---
+Raid\AtlasLootData\WorldEvents\worldevents.lua
+Raid\AtlasLootData\WorldEvents\localization.lua
+
+
+Modules\M__end.lua

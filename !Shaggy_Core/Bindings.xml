@@ -1,0 +1,433 @@
+<Bindings>
+<Binding name="Toggle MA window" header="MOVEANYTHING">
+		MovAny:ToggleGUI()
+	</Binding>
+	<Binding name="Move frame - Safe">
+		MovAny:SafeMoveFrameAtCursor()
+	</Binding>
+	<Binding name="Hide frame - Safe">
+		MovAny:SafeHideFrameAtCursor()
+	</Binding>
+	<Binding name="Reset frame - Safe">
+		MovAny:SafeResetFrameAtCursor()
+	</Binding>
+	<Binding name="Move frame - Exact">
+		MovAny:MoveFrameAtCursor()
+	</Binding>
+	<Binding name="Hide frame - Exact">
+		MovAny:HideFrameAtCursor()
+	</Binding>
+	<Binding name="Reset frame - Exact">
+		MovAny:ResetFrameAtCursor()
+	</Binding>
+	<Binding name="Update positions">
+		MovAny:SyncAllFrames()
+	</Binding>
+	<Binding name="Show frame info">
+		MovAny:DebugFrameAtCursor()
+	</Binding>
+<Binding name="OUTFITTER_OUTFIT1" header="OUTFITTER_TITLE">
+		Outfitter:WearBoundOutfit(1)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT2">
+		Outfitter:WearBoundOutfit(2)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT3">
+		Outfitter:WearBoundOutfit(3)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT4">
+		Outfitter:WearBoundOutfit(4)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT5">
+		Outfitter:WearBoundOutfit(5)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT6">
+		Outfitter:WearBoundOutfit(6)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT7">
+		Outfitter:WearBoundOutfit(7)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT8">
+		Outfitter:WearBoundOutfit(8)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT9">
+		Outfitter:WearBoundOutfit(9)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT10">
+		Outfitter:WearBoundOutfit(10)
+	</Binding>
+	<Binding name="OUTFITTER_OUTFIT">
+		Outfitter:OpenUI()
+	</Binding>
+	<Binding name="OUTFITTER_ENABLEAUTOMATION">
+		Outfitter:EnableAutoChanges()
+	</Binding>
+	<Binding name="OUTFITTER_DISABLEAUTOMATION">
+		Outfitter:DisableAutoChanges()
+	</Binding>
+<!-- Recipe Radar (Jay Miller) -->
+   <Binding name="RECIPERADAR_TOGGLE" header="RECIPERADAR_HEADER">
+      RecipeRadar_Toggle()
+   </Binding>
+<!-- LootHog -->
+	<Binding name="LOOTHOGTOGGLE" header="LOOTHOG">
+		loothog_toggle_visible();
+	</Binding>
+<Binding name="BAGNON_TOGGLE" description="BINDING_NAME_BAGNON_TOGGLE" header="BAGNON">
+		Bagnon:ToggleFrame('inventory')
+	</Binding>
+	<Binding name="BANKNON_TOGGLE" description="BINDING_NAME_BANKNON_TOGGLE">
+		Bagnon:ToggleFrame('bank')
+	</Binding>
+	<Binding name="BAGNON_KEYS_TOGGLE" description="BINDING_NAME_BAGNON_KEYS_TOGGLE">
+		Bagnon:ToggleFrame('keys')
+	</Binding>
+<!-- Bartender4 (Nevcairiel) -->
+	<Binding name="BTTOGGLEACTIONBARLOCK" header="Bartender4" >
+		if InCombatLockdown() then
+			print("Cannot change the button lock during combat.")
+			return
+		end
+		Bartender4.db.profile.buttonlock = not Bartender4.db.profile.buttonlock
+		Bartender4.Bar:ForAll("ForAll", "SetAttribute", "buttonlock", Bartender4.db.profile.buttonlock)
+	</Binding>
+	<Binding name="CLICK BT4Button1:LeftButton" />
+	<Binding name="CLICK BT4Button2:LeftButton" />
+	<Binding name="CLICK BT4Button3:LeftButton" />
+	<Binding name="CLICK BT4Button4:LeftButton" />
+	<Binding name="CLICK BT4Button5:LeftButton" />
+	<Binding name="CLICK BT4Button6:LeftButton" />
+	<Binding name="CLICK BT4Button7:LeftButton" />
+	<Binding name="CLICK BT4Button8:LeftButton" />
+	<Binding name="CLICK BT4Button9:LeftButton" />
+	<Binding name="CLICK BT4Button10:LeftButton" />
+	<Binding name="CLICK BT4Button11:LeftButton" />
+	<Binding name="CLICK BT4Button12:LeftButton" />
+	<Binding name="CLICK BT4Button13:LeftButton" header="BT4BLANK2" />
+	<Binding name="CLICK BT4Button14:LeftButton" />
+	<Binding name="CLICK BT4Button15:LeftButton" />
+	<Binding name="CLICK BT4Button16:LeftButton" />
+	<Binding name="CLICK BT4Button17:LeftButton" />
+	<Binding name="CLICK BT4Button18:LeftButton" />
+	<Binding name="CLICK BT4Button19:LeftButton" />
+	<Binding name="CLICK BT4Button20:LeftButton" />
+	<Binding name="CLICK BT4Button21:LeftButton" />
+	<Binding name="CLICK BT4Button22:LeftButton" />
+	<Binding name="CLICK BT4Button23:LeftButton" />
+	<Binding name="CLICK BT4Button24:LeftButton" />
+	<Binding name="CLICK BT4Button25:LeftButton" header="BT4BLANK3" />
+	<Binding name="CLICK BT4Button26:LeftButton" />
+	<Binding name="CLICK BT4Button27:LeftButton" />
+	<Binding name="CLICK BT4Button28:LeftButton" />
+	<Binding name="CLICK BT4Button29:LeftButton" />
+	<Binding name="CLICK BT4Button30:LeftButton" />
+	<Binding name="CLICK BT4Button31:LeftButton" />
+	<Binding name="CLICK BT4Button32:LeftButton" />
+	<Binding name="CLICK BT4Button33:LeftButton" />
+	<Binding name="CLICK BT4Button34:LeftButton" />
+	<Binding name="CLICK BT4Button35:LeftButton" />
+	<Binding name="CLICK BT4Button36:LeftButton" />
+	<Binding name="CLICK BT4Button37:LeftButton" header="BT4BLANK4" />
+	<Binding name="CLICK BT4Button38:LeftButton" />
+	<Binding name="CLICK BT4Button39:LeftButton" />
+	<Binding name="CLICK BT4Button40:LeftButton" />
+	<Binding name="CLICK BT4Button41:LeftButton" />
+	<Binding name="CLICK BT4Button42:LeftButton" />
+	<Binding name="CLICK BT4Button43:LeftButton" />
+	<Binding name="CLICK BT4Button44:LeftButton" />
+	<Binding name="CLICK BT4Button45:LeftButton" />
+	<Binding name="CLICK BT4Button46:LeftButton" />
+	<Binding name="CLICK BT4Button47:LeftButton" />
+	<Binding name="CLICK BT4Button48:LeftButton" />
+	<Binding name="CLICK BT4Button49:LeftButton" header="BT4BLANK5" />
+	<Binding name="CLICK BT4Button50:LeftButton" />
+	<Binding name="CLICK BT4Button51:LeftButton" />
+	<Binding name="CLICK BT4Button52:LeftButton" />
+	<Binding name="CLICK BT4Button53:LeftButton" />
+	<Binding name="CLICK BT4Button54:LeftButton" />
+	<Binding name="CLICK BT4Button55:LeftButton" />
+	<Binding name="CLICK BT4Button56:LeftButton" />
+	<Binding name="CLICK BT4Button57:LeftButton" />
+	<Binding name="CLICK BT4Button58:LeftButton" />
+	<Binding name="CLICK BT4Button59:LeftButton" />
+	<Binding name="CLICK BT4Button60:LeftButton" />
+	<Binding name="CLICK BT4Button61:LeftButton" header="BT4BLANK6" />
+	<Binding name="CLICK BT4Button62:LeftButton" />
+	<Binding name="CLICK BT4Button63:LeftButton" />
+	<Binding name="CLICK BT4Button64:LeftButton" />
+	<Binding name="CLICK BT4Button65:LeftButton" />
+	<Binding name="CLICK BT4Button66:LeftButton" />
+	<Binding name="CLICK BT4Button67:LeftButton" />
+	<Binding name="CLICK BT4Button68:LeftButton" />
+	<Binding name="CLICK BT4Button69:LeftButton" />
+	<Binding name="CLICK BT4Button70:LeftButton" />
+	<Binding name="CLICK BT4Button71:LeftButton" />
+	<Binding name="CLICK BT4Button72:LeftButton" />
+	<Binding name="CLICK BT4Button73:LeftButton" header="BT4BLANK7" />
+	<Binding name="CLICK BT4Button74:LeftButton" />
+	<Binding name="CLICK BT4Button75:LeftButton" />
+	<Binding name="CLICK BT4Button76:LeftButton" />
+	<Binding name="CLICK BT4Button77:LeftButton" />
+	<Binding name="CLICK BT4Button78:LeftButton" />
+	<Binding name="CLICK BT4Button79:LeftButton" />
+	<Binding name="CLICK BT4Button80:LeftButton" />
+	<Binding name="CLICK BT4Button81:LeftButton" />
+	<Binding name="CLICK BT4Button82:LeftButton" />
+	<Binding name="CLICK BT4Button83:LeftButton" />
+	<Binding name="CLICK BT4Button84:LeftButton" />
+	<Binding name="CLICK BT4Button85:LeftButton" header="BT4BLANK8" />
+	<Binding name="CLICK BT4Button86:LeftButton" />
+	<Binding name="CLICK BT4Button87:LeftButton" />
+	<Binding name="CLICK BT4Button88:LeftButton" />
+	<Binding name="CLICK BT4Button89:LeftButton" />
+	<Binding name="CLICK BT4Button90:LeftButton" />
+	<Binding name="CLICK BT4Button91:LeftButton" />
+	<Binding name="CLICK BT4Button92:LeftButton" />
+	<Binding name="CLICK BT4Button93:LeftButton" />
+	<Binding name="CLICK BT4Button94:LeftButton" />
+	<Binding name="CLICK BT4Button95:LeftButton" />
+	<Binding name="CLICK BT4Button96:LeftButton" />
+	<Binding name="CLICK BT4Button97:LeftButton" header="BT4BLANK9" />
+	<Binding name="CLICK BT4Button98:LeftButton" />
+	<Binding name="CLICK BT4Button99:LeftButton" />
+	<Binding name="CLICK BT4Button100:LeftButton" />
+	<Binding name="CLICK BT4Button101:LeftButton" />
+	<Binding name="CLICK BT4Button102:LeftButton" />
+	<Binding name="CLICK BT4Button103:LeftButton" />
+	<Binding name="CLICK BT4Button104:LeftButton" />
+	<Binding name="CLICK BT4Button105:LeftButton" />
+	<Binding name="CLICK BT4Button106:LeftButton" />
+	<Binding name="CLICK BT4Button107:LeftButton" />
+	<Binding name="CLICK BT4Button108:LeftButton" />
+	<Binding name="CLICK BT4Button109:LeftButton" header="BT4BLANK10" />
+	<Binding name="CLICK BT4Button110:LeftButton" />
+	<Binding name="CLICK BT4Button111:LeftButton" />
+	<Binding name="CLICK BT4Button112:LeftButton" />
+	<Binding name="CLICK BT4Button113:LeftButton" />
+	<Binding name="CLICK BT4Button114:LeftButton" />
+	<Binding name="CLICK BT4Button115:LeftButton" />
+	<Binding name="CLICK BT4Button116:LeftButton" />
+	<Binding name="CLICK BT4Button117:LeftButton" />
+	<Binding name="CLICK BT4Button118:LeftButton" />
+	<Binding name="CLICK BT4Button119:LeftButton" />
+	<Binding name="CLICK BT4Button120:LeftButton" />
+	<Binding name="CLICK BT4PetButton1:LeftButton" header="BT4PET" />
+	<Binding name="CLICK BT4PetButton2:LeftButton" />
+	<Binding name="CLICK BT4PetButton3:LeftButton" />
+	<Binding name="CLICK BT4PetButton4:LeftButton" />
+	<Binding name="CLICK BT4PetButton5:LeftButton" />
+	<Binding name="CLICK BT4PetButton6:LeftButton" />
+	<Binding name="CLICK BT4PetButton7:LeftButton" />
+	<Binding name="CLICK BT4PetButton8:LeftButton" />
+	<Binding name="CLICK BT4PetButton9:LeftButton" />
+	<Binding name="CLICK BT4PetButton10:LeftButton" />
+	<Binding name="CLICK BT4StanceButton1:LeftButton" header="BT4STANCE" />
+	<Binding name="CLICK BT4StanceButton2:LeftButton" />
+	<Binding name="CLICK BT4StanceButton3:LeftButton" />
+	<Binding name="CLICK BT4StanceButton4:LeftButton" />
+	<Binding name="CLICK BT4StanceButton5:LeftButton" />
+	<Binding name="CLICK BT4StanceButton6:LeftButton" />
+	<Binding name="CLICK BT4StanceButton7:LeftButton" />
+	<Binding name="CLICK BT4StanceButton8:LeftButton" />
+	<Binding name="CLICK BT4StanceButton9:LeftButton" />
+	<Binding name="CLICK BT4StanceButton10:LeftButton" />
+<!-- ChannelNames -->
+	<Binding name="officer" header="Prat">
+		ChatFrame_OpenChat("/o");
+	</Binding>
+	<Binding name="guild" >
+		ChatFrame_OpenChat("/g");
+	</Binding>
+ 	<Binding name="party" >
+		ChatFrame_OpenChat("/p");
+	</Binding>
+	<Binding name="raid" >
+		ChatFrame_OpenChat("/raid");
+	</Binding>
+	<Binding name="raidwarn" >
+		ChatFrame_OpenChat("/rw");
+	</Binding>
+	<Binding name="battleground" >
+		ChatFrame_OpenChat("/bg");
+	</Binding>
+	<Binding name="say" >
+		ChatFrame_OpenChat("/say");
+	</Binding>
+	<Binding name="yell" >
+		ChatFrame_OpenChat("/yell");
+	</Binding>
+	<Binding name="whisper" >
+		ChatFrame_OpenChat("/w");
+	</Binding>
+	<Binding name="one">
+		ChatFrame_OpenChat("/1");
+	</Binding>
+	<Binding name="two">
+		ChatFrame_OpenChat("/2");
+	</Binding>
+	<Binding name="three">
+		ChatFrame_OpenChat("/3");
+	</Binding>
+	<Binding name="four">
+		ChatFrame_OpenChat("/4");
+	</Binding>
+	<Binding name="five">
+		ChatFrame_OpenChat("/5");
+	</Binding>
+	<Binding name="six">
+		ChatFrame_OpenChat("/6");
+	</Binding>
+	<Binding name="seven">
+		ChatFrame_OpenChat("/7");
+	</Binding>
+	<Binding name="eight">
+		ChatFrame_OpenChat("/8");
+	</Binding>
+  	<Binding name="nine">
+		ChatFrame_OpenChat("/9");
+	</Binding>
+  	<Binding name="SmartGroup">
+		ChatFrame_OpenChat("/gr");
+	</Binding>	
+	<Binding name="NextTab">
+		 Prat.Addon:GetModule("KeyBindings"):CycleChatTabs()
+	</Binding>		
+	<!-- TellTarget -->
+	<Binding name="TellTarget">
+		 Prat.Addon:GetModule("TellTarget"):SendTellToTarget(SELECTED_CHAT_FRAME, "");
+	</Binding>
+	<!-- CopyChat -->
+	<Binding name="Copy Selected Chat Frame">
+		Prat.Addon:GetModule("CopyChat"):CopyChat();
+	</Binding>
+	<!-- WIM (Pazza) -->
+	<Binding name="WIMSHOWALL" header="WIM">
+			WIM.ShowAllWindows();
+	</Binding>
+	<Binding name="WIMHIDEALL">
+			WIM.HideAllWindows();
+	</Binding>
+	<Binding name="WIMUNREAD">
+			WIM.ShowAllUnreadWindows();
+	</Binding>
+	<Binding name="WIMVISIBLE">
+			WIM.ToggleContainer(WIM.db.winAnimation);
+	</Binding>
+	<Binding name="WIMHISTORY">
+			WIM.ShowHistoryViewer();	
+	</Binding>
+	<Binding name="WIMOPTIONS">
+			WIM.ShowOptions();	
+	</Binding>
+<!-- MogIt (Aelobin, Lombra) -->
+	<Binding name="MogIt" header="MogIt">
+		MogIt:ToggleFrame()
+	</Binding>
+	<Binding name="MogItPreview">
+		MogIt:TogglePreview()
+	</Binding>
+	<Binding name="MogIt_TooltipScrollUp" hidden="true">
+		MogIt.tooltip.model:SetFacing(MogIt.tooltip.model:GetFacing()+0.3);
+	</Binding>
+	<Binding name="MogIt_TooltipScrollDown" hidden="true">
+		MogIt.tooltip.model:SetFacing(MogIt.tooltip.model:GetFacing()-0.3);
+	</Binding>
+	<!-- Factionizer (Urbin) -->
+	<Binding name="SHOWCONFIG" header="FACTIONIZER" runOnUp="true">
+		if ( keystate == "down" ) then
+			FIZ_ToggleConfigWindow()
+		end
+	</Binding>
+	<Binding name="SHOWDETAILS" header="FACTIONIZER" runOnUp="true">
+		if ( keystate == "down" ) then
+			FIZ_ToggleDetailWindow()
+		end
+	</Binding>
+	<!-- Overachiever (Tuhljin) -->
+	<Binding name="OVERACHIEVER_TAB_SEARCH" header="OVERACHIEVER">
+		Overachiever.OpenTab("Overachiever_SearchFrame");
+	</Binding>
+	<Binding name="OVERACHIEVER_TAB_SUGGESTIONS">
+		Overachiever.OpenTab("Overachiever_SuggestionsFrame");
+	</Binding>
+	<Binding name="OVERACHIEVER_TAB_WATCH">
+		Overachiever.OpenTab("Overachiever_WatchFrame");
+	</Binding>
+<Binding name="ALTOHOLIC_TOGGLE" description="Altoholic Desc" header="ALTOHOLIC">
+		Altoholic:ToggleUI()
+	</Binding>
+<Binding name="MI2CONFIG" header="MI2HEADER">
+		MI2_SlashParse( "config" )
+	</Binding>
+	<!-- _NPCScan (Saiket) -->
+	<Binding name="CLICK _NPCScanButton:LeftButton" header="_NPCSCAN">
+		-- Filler
+	</Binding>
+
+	<ModifiedClick action="_NPCSCAN_BUTTONDRAG" default="CTRL"/>
+<!-- Details! (Tercio) -->
+	<Binding name="DETAILS_RESET_SEGMENTS" description="Clear all segments." header="Details">
+		_details.table_history:reset()
+	</Binding>
+	<Binding name="DETAILS_SCROLL_DOWN" description="Scroll down the window which you have the mouse over." header="Details">
+		DetailsKeyBindScrollDown()
+	</Binding>
+	<Binding name="DETAILS_SCROLL_UP" description="Scroll up the window which you have the mouse over." header="Details">
+		DetailsKeyBindScrollUp()
+	</Binding>
+	<!-- Decursive (Archarodim) -->
+<!--
+    This file is part of Decursive.
+    
+    Decursive (v 2.5.1-6-gd3885c5) add-on for World of Warcraft UI
+    Copyright (C) 2006-2007-2008-2009 John Wellesz (archarodim AT teaser.fr) ( http://www.2072productions.com/to/decursive.php )
+
+    Starting from 2009-10-31 and until said otherwise by its author, Decursive
+    is no longer free software, all rights are reserved to its author (John Wellesz).
+
+    The only official and allowed distribution means are www.2072productions.com, www.wowace.com and curse.com.
+    To distribute Decursive through other means a special authorization is required.
+    
+
+    Decursive is inspired from the original "Decursive v1.9.4" by Quu.
+    The original "Decursive 1.9.4" is in public domain ( www.quutar.com )
+
+    Decursive is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY.
+-->
+
+        
+        <Binding name="DCRSHOW" header="DECURSIVE">
+                        Dcr:HideBar(false);
+        </Binding>
+        <Binding name="DCRMUFSHOWHIDE">
+                        Dcr:ShowHideDebuffsFrame ();
+        </Binding>
+        <Binding name="DCRSHOWOPTION">
+                        Dcr.Waterfall:Open("Decursive");
+        </Binding>
+        <Binding name="DCRPRSHOW">
+                        Dcr:ShowHidePriorityListUI();
+        </Binding>
+        <Binding name="DCRPRADD">
+                        Dcr:AddTargetToPriorityList();
+        </Binding>
+        <Binding name="DCRPRCLEAR">
+                        Dcr:ClearPriorityList();
+        </Binding>
+        <!--<Binding name="DCRPRLIST">
+                        Dcr:PrintPriorityList();
+        </Binding>-->
+        <Binding name="DCRSKSHOW">
+            Dcr:ShowHideSkipListUI();
+        </Binding>
+        <Binding name="DCRSKADD">
+                        Dcr:AddTargetToSkipList();
+        </Binding>
+        <Binding name="DCRSKCLEAR">
+                        Dcr:ClearSkipList();
+        </Binding>
+        <!--<Binding name="DCRSKLIST">
+            Dcr:PrintSkipList();
+        </Binding>-->
+</Bindings>
