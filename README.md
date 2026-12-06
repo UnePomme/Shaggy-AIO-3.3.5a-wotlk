@@ -508,54 +508,6 @@ TidyPlates_ThreatPlates
 Size: 2.18 MB
 Description: Provides a nameplate skin designed for threat
 ---------------------------
-Titan
-Size: 1.74 MB
-Description: Provides a configurable windows-like toolbar at the top or bottom of your screen
----------------------------
-TitanAmmo
-Size: 0.03 MB
-Description: Used in Titan
----------------------------
-TitanBag
-Size: 0.03 MB
-Description: Used in Titan
----------------------------
-TitanClock
-Size: 0.03 MB
-Description: Used in Titan
----------------------------
-TitanCoords
-Size: 0.02 MB
-Description: Used in Titan
----------------------------
-TitanGoldTracker
-Size: 0.05 MB
-Description: Used in Titan
----------------------------
-TitanLootType
-Size: 0.02 MB
-Description: Used in Titan
----------------------------
-TitanPerformance
-Size: 0.04 MB
-Description: Used in Titan
----------------------------
-TitanRegen
-Size: 0.01 MB
-Description: Used in Titan
----------------------------
-TitanRepair
-Size: 0.06 MB
-Description: Used in Titan
----------------------------
-TitanVolume
-Size: 0.04 MB
-Description: Used in Titan
----------------------------
-TitanXP
-Size: 0.02 MB
-Description: Used in Titan
----------------------------
 TomTom
 Size: 1.27 MB
 Description: Provides on-screen arrow navigation to waypoints, dead body... etc
