@@ -1,0 +1,3 @@
+-- ChromieAIO: this addon only holds the module on/off lists (ShaggyCoreModules, ShaggyCoreModulesChar).
+-- !Shaggy_Core reads them while it loads, which it can only do if they come from an addon that loaded first.
+-- Change them in Shaggy_Hub (Esc menu or /shub).
