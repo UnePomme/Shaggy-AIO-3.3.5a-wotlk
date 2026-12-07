@@ -1,9 +1,6 @@
 # Shaggy-AIO-3.3.5a-wotlk
-Contains most all the addons from my ChromieRepo, along with some newly developed ones. Everything has been updated to work with 3.3.5a wotlk. This is a high perfomance version (has high memory cost). It's recommended to use the 64x wow client. All credits to the original developers have been made easily available within the addon menu.
+Contains most all the addons from my ChromieRepo, along with some newly developed ones. Everything has been updated to work with 3.3.5a wotlk. It's recommended to use the 64x wow client. All credits to the original developers have been made easily available within the addon menu.
 (World of Warcraft 3.3.5a/30300)
-
-## Note: Shaggy_Quests is large and still in development, I recommend turning it off if you are testing Shaggy_Core. Main development is dedicated to Shaggy_Core at the moment.
-
 
 ## Addons contained in this pack
 
