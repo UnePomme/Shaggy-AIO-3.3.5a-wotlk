@@ -1,9 +1,9 @@
 ## Interface: 30300
-## Title: Shaggy_DBM Voicepack VEM|cFF00FF00 v3.0.56|r
+## Title: Shaggy_DBM Voicepack VEM|cFF00FF00 v3.0.59|r
 ## DefaultState: enabled
 ## RequiredDeps: DBM-Core
 ## Author: Iceoven
-## Version: 3.0.56
+## Version: 3.0.59
 ## LoadOnDemand: 1
 ## X-VPVEM-Version: 49d3d7e
 ## X-DBM-Voice: 1

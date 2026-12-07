@@ -48,4 +48,10 @@ All original work belongs to the authors below.
 - Merged MobInfo2 into this addon (`MobInfo2/`, version tag `-shaggy2`).
 - Merged Cromulent into this addon (`Cromulent/`, version tag `-shaggy3`).
 - Added `LICENSE.md` (upstream Questie licensing notes) and `gpl-3.0.txt`.
-- No other code changes.
+- Speed changes (3.0.3x): the raw quest/NPC/item/object databases moved to the load-on-demand addon
+  `!Shaggy_Quests_DB` and the lookup translations to `!Shaggy_Quests_Locales` (only loaded for non-English text);
+  start-up steps run in time-limited slices instead of one per frame (`QuestieInit.lua`, `AvailableQuests.lua`,
+  `QuestieMap.lua`, `QuestieValidateGameCache.lua`); `Shaggy_QuestieTiming.lua` prints "Questie ready in ...".
+- The `.toc` Version is the pack version; Questie's own version is `X-Questie-Version`, read by `QuestieLib.lua`
+  so a pack update doesn't rebuild the database.
+- TomTom moved into this addon (see above).

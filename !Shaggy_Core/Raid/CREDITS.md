@@ -23,11 +23,18 @@ All of the real work belongs to their authors. Each one keeps its own folder, fi
 - Version 1.84 by **Mirrikat45** and **Leo** (QDKP2 reader).
 - Changes: its load checks wait for `!Shaggy_Core`.
 
-## AtlasLoot Enhanced (`AtlasLoot/`) and its data (`!Shaggy_Core_LootData`)
+## AtlasLoot Enhanced (now in the load-on-demand addon `!Shaggy_AtlasLoot`)
 - Version v5.11.04 by **Hegarol** and the AtlasLoot team; credits Daviesh, Lag, Cellelach, Asurn, Pernicus and many others. GPL v2.
 - Changes: image paths point to `!Shaggy_Core\Raid\AtlasLoot\Images\`; the five load-on-demand data packs are combined into one
   load-on-demand addon, `!Shaggy_Core_LootData` (one subfolder per pack), and AtlasLoot loads it by that name; its About page reads its details from the `!Shaggy_Core_LootData` toc.
   The Titan Panel AtlasLoot button in `!Shaggy_Core` now waits for `!Shaggy_Core`.
+- Since 3.0.4x: AtlasLoot's code (`Raid\AtlasLoot\...`) and loot tables (`Raid\AtlasLootData\...`) live in the load-on-demand
+  addon `!Shaggy_AtlasLoot`; its images stay in `!Shaggy_Core\Raid\AtlasLoot\Images\`. `Shaggy_AtlasLootLoad.lua` (new code by Shaggy)
+  starts it a few seconds after login, or straight away from the world map or `/al`, `/atlasloot`, `/atlas`.
+
+## Deadly Boss Mods loader (`Shaggy_DBMLoad.lua`)
+- New code by **Shaggy**. Decides when the separate `DBM-*` folders load (in an instance or group, on `/dbm`, `/pull`,
+  `/break`, `/rpull`, or a couple of seconds after login). DBM itself is by its own authors - see `DBM-Core/SHAGGY-NOTES.md`.
 
 ## Libraries
 Each addon keeps the libraries it shipped with (Ace3, LibSharedMedia-3.0, LibGraph-2.0, NickTag-1.0, LibQTip-1.0, LibDataBroker, LibDBIcon and others), each by its own authors.

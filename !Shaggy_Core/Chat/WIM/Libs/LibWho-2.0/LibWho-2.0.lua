@@ -898,9 +898,14 @@ end
 function lib:ProcessWhoResults()
 	local num
 	self.Total, num = GetNumWhoResults()
-	for i=1, num do
+	-- ShaggyAIO fix: start from an empty list (old results stayed behind) and skip rows the server sends without a name
+	-- (a /who of a zone could return those and LibWho errored with "table index is nil")
+	self.Result = {}
+	for i=1, num or 0 do
 		local charname, guildname, level, race, class, zone, nonlocalclass = GetWhoInfo(i)
-		self.Result[i] = {Name=charname, Guild=guildname, Level=level, Race=race, Class=class, Zone=zone, NoLocaleClass=nonlocalclass }
+		if charname and charname ~= "" then
+			self.Result[#self.Result + 1] = {Name=charname, Guild=guildname, Level=level, Race=race, Class=class, Zone=zone, NoLocaleClass=nonlocalclass }
+		end
 	end
 	
 	self:ReturnWho()

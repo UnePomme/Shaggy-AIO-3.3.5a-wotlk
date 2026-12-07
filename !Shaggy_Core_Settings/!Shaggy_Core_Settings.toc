@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: Shaggy_Core |cff999999settings|r|cFF00FF00 v3.0.56|r
+## Title: Shaggy_Core |cff999999settings|r|cFF00FF00 v3.0.59|r
 ## Notes: Keeps which ShaggyAIO modules are switched on, and part of the pack's saved settings. Loads before !Shaggy_Core - keep it enabled.
 ## Author: Shaggy
-## Version: 3.0.56
+## Version: 3.0.59
 ## SavedVariables: ShaggyCoreModules, Overachiever_Settings, Overachiever_CharVars_Default, TradeSkillMasterAppDB, TradeSkillMasterDB, TradeSkillMaster_AccountingDB, TradeSkillMaster_AuctionDBDB, TradeSkillMaster_AuctioningDB, TradeSkillMaster_ShoppingDB, DataStoreDB, DataStore_AchievementsDB, DataStore_AuctionsDB, DataStore_CharactersDB, DataStore_ContainersDB, DataStore_CraftsDB, DataStore_CurrenciesDB, DataStore_InventoryDB, DataStore_MailsDB, DataStore_PetsDB, DataStore_QuestsDB, DataStore_ReputationsDB, DataStore_SkillsDB, DataStore_SpellsDB, DataStore_StatsDB, DataStore_TalentsDB, DataStore_TalentsRefDB, AltoholicDB, Healbot_Config_Skins, HealBot_Globals, MobInfoConfig, MobInfoDB, MobHealthDB, MobHealthPlayerDB, MI2_ItemNameTable, MI2_CharTable, MI2_ZoneTable, _NPCScanOptions, _details_global, DecursiveDB, GTFOData, GS_Settings, GS_Guilds, GS_Guids, GS_MyTip, AtlasLootOptions, AtlasLootDB, AtlasLootWishList
 ## SavedVariablesPerCharacter: ShaggyCoreModulesChar
 

@@ -1,5 +1,5 @@
 ## Interface: 30300
-## Title: Shaggy_DBM Options GUI|cFF00FF00 v3.0.56|r
+## Title: Shaggy_DBM Options GUI|cFF00FF00 v3.0.59|r
 ## Notes: GUI for Deadly Boss Mods
 ## Notes-deDE: Grafische Benutzeroberfläche für Deadly Boss Mods
 ## Notes-zhCN: Deadly Boss Mods的设置界面
@@ -13,7 +13,7 @@
 ## LoadOnDemand: 1
 ## DefaultState: enabled
 ## Author: MysticalOS, QartemisT
-## Version: 3.0.56
+## Version: 3.0.59
 ## X-DBM-Version: 10.0.22
 
 localization.en.lua

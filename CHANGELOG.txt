@@ -1,8 +1,21 @@
 ShaggyAIO changelog
-====================
+===================
 Notes for version tracking only. This file is not part of the addon.
 The version lives in !Shaggy_Core.toc (Title and ## Version lines) and in !Shaggy_Core_Settings.toc.
 Each new edit bumps the last number (3.0.1, 3.0.2, ...). Newest entries go at the top.
+
+
+3.0.59 - 2026-12-07
+------------------
+- WIM's LibWho-2.0 (Chat\WIM\Libs\LibWho-2.0\LibWho-2.0.lua): "/who <zone>" errored with "table index is nil" (line 510)
+  when the server sent a result row without a name. Each /who now starts a fresh result list and skips nameless rows.
+  Needs a full restart (toc changed).
+
+
+3.0.58 - 2026-12-07
+------------------
+- HealBot Diablo skin: the Diablo border on each bar now goes around the health bar AND the mana bar under it
+  (it only framed the health bar). Needs a full restart (toc changed).
 
 
 3.0.57 - 2026-12-07

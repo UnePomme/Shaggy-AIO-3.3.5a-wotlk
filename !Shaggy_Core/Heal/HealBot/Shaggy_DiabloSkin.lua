@@ -86,11 +86,21 @@ local function FrameButton(b, on)
 	if on then
 		if not b.shaggyDiablo then
 			local f = CreateFrame("Frame", nil, b)
-			f:SetPoint("TOPLEFT", -4, 4)
-			f:SetPoint("BOTTOMRIGHT", 4, -4)
 			f:SetBackdrop(BAR_BACKDROP)
 			f:EnableMouse(false)
 			b.shaggyDiablo = f
+		end
+		-- the border goes around the health bar AND the mana bar under it (HealBot's "Bar3", outside the button)
+		local f = b.shaggyDiablo
+		local S = Healbot_Config_Skins
+		local mana = b.GetName and b:GetName() and _G[b:GetName() .. "Bar3"]
+		local manaSize = S and S.bar2size and S.bar2size[S.Current_Skin] or 0
+		f:ClearAllPoints()
+		f:SetPoint("TOPLEFT", b, "TOPLEFT", -4, 4)
+		if mana and manaSize > 0 then
+			f:SetPoint("BOTTOMRIGHT", mana, "BOTTOMRIGHT", 4, -4)
+		else
+			f:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 4, -4)
 		end
 		b.shaggyDiablo:SetFrameLevel(b:GetFrameLevel() + 4)
 		b.shaggyDiablo:SetBackdropBorderColor(1, 1, 1, 1)

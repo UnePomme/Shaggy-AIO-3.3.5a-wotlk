@@ -19,3 +19,6 @@ Embedded libraries (Ace3, LibDataBroker, LibDBIcon, LibExtraTip, LibParse, LibCo
 - Version numbers written in where they were read from the old `.toc` files (`TradeSkillMaster.lua`, `Core/Modules.lua`) — otherwise module registration would error.
 - Removed two Shopping files the original `.toc` listed but that don't exist (`sidebar\Sniper.lua`, `sidebar\Crafting.lua`).
 - Saved settings for core and all 4 modules carried over.
+- Loads after login instead of during the loading screen (3.0.3x): its code is stored and run by `Gold/Shaggy_TSMLoad.lua`
+  (new code by Shaggy) a couple of seconds after login, or when you open the auction house, mail, bank, a merchant,
+  a trade skill, or type `/tsm`.

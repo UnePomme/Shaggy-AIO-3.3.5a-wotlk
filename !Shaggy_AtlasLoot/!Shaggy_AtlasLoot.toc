@@ -1,9 +1,9 @@
 ## Interface: 30300
-## Title: Shaggy_AtlasLoot|cFF00FF00 v3.0.56|r
+## Title: Shaggy_AtlasLoot|cFF00FF00 v3.0.59|r
 ## Notes: AtlasLoot Enhanced and the Atlas maps. Started by !Shaggy_Core a few seconds after login, or when you open the world map or type /al or /atlas (part of ShaggyAIO)
 ## Author: AtlasLoot Enhanced by Hegarol and the AtlasLoot team | packaged by Shaggy
 ## X-Credits: See !Shaggy_Core\Raid\CREDITS.md
-## Version: 3.0.56
+## Version: 3.0.59
 ## X-AtlasLoot-Version: 5.11.04-shaggy
 ## Dependencies: !Shaggy_Core
 ## LoadOnDemand: 1

@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: Shaggy_DBM Battle for Mount Hyjal|cFF00FF00 v3.0.56|r
-## Version: 3.0.56
+## Title: Shaggy_DBM Battle for Mount Hyjal|cFF00FF00 v3.0.59|r
+## Version: 3.0.59
 ## LoadOnDemand: 1
 ## RequiredDeps: DBM-Core
 ## SavedVariables: DBMHyjal_AllSavedVars

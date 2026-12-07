@@ -38,7 +38,7 @@ Each addon keeps the libraries it shipped with (Ace3, LibSharedMedia-3.0, LibDog
 ## Diablo Orbs and Diablo NPC Bar (`Bartender4/DiabloUnits.lua`)
 - New Bartender4 modules by **Shaggy**: health and power globes, and a wide Diablo-style target bar with boss/elite borders.
   The orb drawing follows DiabolicUI's orb handler. Artwork from DiabolicUI by **Lars Norberg** (Goldpaw), MIT License,
-  read from `DiabolicUI/media/`.
+  read from `DiabolicUI/media/`. The NPC bar stays visible while riding a vehicle and has Bartender's Visibility tab (3.0.55).
 
 ## DiabolicUI artwork (`DiabolicUI/media/`)
 - From DiabolicUI 1.0 by **Lars Norberg** (Goldpaw), MIT License (`DiabolicUI/LICENSE.txt`). Only the artwork, fonts and
