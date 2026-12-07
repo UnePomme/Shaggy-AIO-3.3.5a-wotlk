@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Data\\Vendor.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -103,4 +103,4 @@ function Vendor:ScanMerchant(first)
 		TSMAPI:CreateTimeDelay("scanMerchantDelay", 1, function() Vendor:ScanMerchant() end)
 	end
 end
-end, ...)
+]=]) end

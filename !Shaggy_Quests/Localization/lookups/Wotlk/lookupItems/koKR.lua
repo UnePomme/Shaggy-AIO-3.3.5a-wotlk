@@ -1,7 +1,6 @@
-if GetLocale() ~= "koKR" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a koKR client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").itemLookup, "koKR", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -36750,3 +36749,4 @@ l10n.itemLookup["koKR"] = {
 [54860] = "X-53 관광 로켓",
 [56806] = "꼬마 토르",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupItems\\koKR.lua")

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Core\\ErrorHandler.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -414,4 +414,4 @@ function TSMAPI:RegisterForTracing(obj, name)
 	-- wait one frame to ensure all functions are declared
 	TSMAPI:CreateTimeDelay(0, function() RegisterForTracing(obj, name) end)
 end
-end, ...)
+]=]) end

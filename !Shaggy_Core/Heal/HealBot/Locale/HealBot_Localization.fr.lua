@@ -12,7 +12,7 @@ Shaggy_Module("HealBot", function(...)
 -- û = \195\187
 -- espace avant ':' (?) = \194\160
 
-if (GetLocale() == "frFR") then
+if (GetLocale() == "frFR") then assert(loadstring([=[
 
 -------------------
 -- Compatibility --
@@ -932,6 +932,7 @@ HEALBOT_COMBATPROT_INFO             = "Protection en combat permet \195\160 Heal
 HEALBOT_COMBATPROT_PARTYNO          = "barres r\195\169serv\195\169es pour le groupe"
 HEALBOT_COMBATPROT_RAIDNO           = "barres r\195\169serv\195\169es pour le raid"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.fr.lua"))()
 end
 
 end, ...)

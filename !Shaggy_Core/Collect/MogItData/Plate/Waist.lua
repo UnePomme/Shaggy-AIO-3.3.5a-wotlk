@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Plate/Waist.lua", [=[
 local i=MogIt.base.AddSlot("Waist","!Shaggy_Collect_MogItPlate")
 --
 i(8081,6981,"Light Plate Belt",57,0,52,nil,nil,1,nil,nil,nil,nil,nil,nil)
@@ -348,4 +349,4 @@ i(51879,64786,"Flesh-Shaper's Gurney Strap",264,4,80,nil,nil,3,nil,nil,1,36627,6
 i(51985,52055,"Stalwart Belt",60,3,58,nil,nil,3,nil,nil,1,nil,nil,nil)
 i(53121,64661,"Surrogate Belt",258,4,80,nil,nil,3,nil,nil,1,39863,609,3)
 i(54565,64661,"Surrogate Belt",271,4,80,nil,nil,3,nil,nil,1,39863,609,5)
-end, ...)
+]=]) end

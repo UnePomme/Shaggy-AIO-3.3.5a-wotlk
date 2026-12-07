@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Auction\\AuctionUtil.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -115,4 +115,4 @@ function TSMAPI:GetAuctionPercentColor(percent)
 	
 	return "|cffffffff"
 end
-end, ...)
+]=]) end

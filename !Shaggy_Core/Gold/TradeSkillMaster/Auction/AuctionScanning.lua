@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Auction\\AuctionScanning.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -92,6 +92,7 @@ function IsDuplicatePage()
 		end
 	end
 
+	private.dupUniform = (numLinks == 0) -- ChromieAIO: every auction on the page is the same item (see ScanAuctions)
 	if numLinks > 1 and private.pageTemp.shown == GetNumAuctionItems("list") then
 		return false
 	end
@@ -132,9 +133,14 @@ function TSMAPI.AuctionScan:RunQuery(query, callbackHandler, resolveSellers, max
 	end
 
 	-- sort by buyout
-	SortAuctionItems("list", "buyout")
-	if IsAuctionSortReversed("list", "buyout") then
+	if query.shaggyFull then
+		-- ChromieAIO: a full AuctionDB scan reads every page anyway, so don't make the server sort the whole AH
+		SortAuctionClearSort("list")
+	else
 		SortAuctionItems("list", "buyout")
+		if IsAuctionSortReversed("list", "buyout") then
+			SortAuctionItems("list", "buyout")
+		end
 	end
 
 	-- setup the query
@@ -182,6 +188,9 @@ function TSMAPI.AuctionScan:ScanLastPage(callbackHandler)
 	private.isScanning = true
 	private.callbackHandler = callbackHandler
 	private.scanType = "lastPage"
+	-- ChromieAIO: was left over from the previous search, so a sniper scan started after (say) a disenchant
+	-- search could stop on its first page as if it had hit that search's price limit
+	private.maxPrice = math.huge
 
 	--starts scanning
 	private:SendQuery()
@@ -240,7 +249,11 @@ function private:ScanAuctions()
 	local dataIsBad, auctions = private:ScanAuctionPage(private.resolveSellers)
 
 	-- check that we have good data
-	if dataIsBad or IsDuplicatePage() then
+	-- ChromieAIO: a page that matches the previous one is normally stale data, but when someone posted dozens of
+	-- identical auctions it is real; once a re-query brings back the same page of one item, take it
+	local isDup = IsDuplicatePage()
+	if isDup and private.dupUniform and private.query.retries >= 1 then isDup = false end
+	if dataIsBad or isDup then
 		if private.query.retries < MAX_RETRIES then
 			if private.query.hardRetry then
 				-- Hard retry
@@ -287,12 +300,20 @@ function private:ScanAuctions()
 	PopulatePageTemp()
 
 	-- now that we know our query is good, time to verify and then store our data
+	-- ChromieAIO: TSM sorts the AH by buyout and stops a scan at the first auction above the max price.
+	-- When the server does not keep that order, stopping there skipped every cheaper auction on later pages
+	-- (the disenchant search came back empty). Read the whole page, and only stop early while the prices
+	-- seen so far really are in order.
+	local hitMax
 	for _, v in ipairs(auctions) do
 		if private:AddAuctionRecord(v.index) then
-			-- we've hit the max price so we're done scanning
-			private:StopScanning()
-			return DoCallback("SCAN_COMPLETE", private.data)
+			hitMax = true
 		end
+	end
+	if hitMax and not private.query.unsorted then
+		-- we've hit the max price so we're done scanning
+		private:StopScanning()
+		return DoCallback("SCAN_COMPLETE", private.data)
 	end
 
 	if private.scanType == "lastPage" then
@@ -311,6 +332,23 @@ end
 function private:AddAuctionRecord(index)
 	-- local name, texture, count, _, _, _, _, minBid, minIncrement, buyout, bid, highBidder, highBidder_full, seller, seller_full = GetAuctionItemInfo("list", index)
 	local name, texture, count, _, _, _, minBid, minIncrement, buyout, bid, highBidder, seller = GetAuctionItemInfo("list", index)
+	if private.query and private.query.shaggyFull then
+		-- ChromieAIO: a full AuctionDB scan only uses the item, the stack size and the buyout of each auction,
+		-- and only per base item, so skip the seller/time-left lookups and the per-suffix copies
+		local link = GetAuctionItemLink("list", index)
+		local itemString = TSMAPI:GetItemString(link)
+		if not itemString then return end
+		local baseItemString = TSMAPI:GetBaseItemString(itemString)
+		local item = private.data[baseItemString]
+		if not item then
+			item = TSMAPI.AuctionScan:NewAuctionItem()
+			item:SetItemLink(link)
+			item:SetTexture(texture)
+			private.data[baseItemString] = item
+		end
+		item:AddAuctionRecord(count, minBid, minIncrement, buyout, bid, nil, "?", nil)
+		return
+	end
 	seller = TSM:GetAuctionPlayer(seller, null)
 	highBidder = TSM:GetAuctionPlayer(highBidder, null)
 	local timeLeft = GetAuctionItemTimeLeft("list", index)
@@ -337,6 +375,13 @@ function private:AddAuctionRecord(index)
 		end
 		private.data[baseItemString]:AddAuctionRecord(count, minBid, minIncrement, buyout, bid, highBidder, seller or "?", timeLeft)
 		private.data[baseItemString].isBaseItem = true
+	end
+
+	-- ChromieAIO: notice when the list is not in buyout order (see the page loop above)
+	if buyout and buyout > 0 and private.query then
+		local unit = buyout / count
+		if private.query.lastUnit and unit < private.query.lastUnit then private.query.unsorted = true end
+		private.query.lastUnit = unit
 	end
 
 	if select(8, TSMAPI:GetSafeItemInfo(link)) == count then
@@ -627,4 +672,4 @@ function TSMAPI.AuctionScan:StopFindScan()
 	TSMAPI:CancelFrame("auctionFindQueryDelay")
 	TSMAPI:CancelFrame("auctionFindScanDelay")
 end
-end, ...)
+]=]) end

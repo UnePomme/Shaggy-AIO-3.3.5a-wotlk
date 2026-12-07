@@ -1,4 +1,5 @@
-Shaggy_Module("Altoholic", function(...)
+-- ChromieAIO: PeriodicTable data, kept as text until DataStore first looks something up (Gold\Alts\Shaggy_PTDefer.lua)
+if Shaggy_ModuleIsOn("Altoholic") then Shaggy_DeferSource("!Shaggy_Core_PTData", "Gold/Alts/DataStore_Reputations/libs/LibPeriodicTable-3.1-Reputation/LibPeriodicTable-3.1-Reputation.lua", [=[
 -- (c) 2007 Nymbia.  see LGPLv2.1.txt for full details.
 --DO NOT MAKE CHANGES TO THIS FILE BEFORE READING THE WIKI PAGE REGARDING CHANGING THESE FILES
 if not LibStub("LibPeriodicTable-3.1", true) then error("PT3 must be loaded before data") end
@@ -86,4 +87,4 @@ LibStub("LibPeriodicTable-3.1"):AddData("Reputation", gsub("$Rev: 95 $", "(%d+)"
 	["Reputation.Turnin.Zandalar Tribe"]="19802:v500,19708:v125,19713:v125,19711:v125,19710:v125,19712:v125,19707:v125,19714:v125,19709:v125,19715:v125,19706:v25,19701:v25,19700:v25,19699:v25,19704:v25,19705:v25,19702:v25,19703:v25,19698:v25,19858:v50",
 })
 
-end, ...)
+]=]) end

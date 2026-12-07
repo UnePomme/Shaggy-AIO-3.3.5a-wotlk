@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Auctioning\\modules\\PostScan.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Auctioning                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctioning          --
@@ -526,4 +526,4 @@ function Post:DoneScanning()
 	isScanning = false
 	return totalToPost
 end
-end, ...)
+]=]) end

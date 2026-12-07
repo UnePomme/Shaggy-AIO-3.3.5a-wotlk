@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Accounting\\Modules\\data.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Accounting                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_accounting          --
@@ -1267,4 +1267,4 @@ function Data:LogGold()
 		tinsert(goldLog, { startMinute = currentMinute, endMinute = currentMinute, copper = currentGold })
 	end
 end
-end, ...)
+]=]) end

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\GUI\\BuildPage.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -432,4 +432,4 @@ function TSMAPI:BuildPage(oContainer, oPageTable, noPause)
 		recursive(oContainer, oPageTable)
 	end
 end
-end, ...)
+]=]) end

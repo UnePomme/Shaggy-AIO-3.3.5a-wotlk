@@ -33,7 +33,34 @@ function MI2_InitializeTooltip()
 		local val = getglobal( "MI2TT_Val"..idx )
 		text.val = val
 	end
+	-- ChromieAIO: the anchor only shows while the MobInfo tooltip is attached to it (see MI2_UpdateAnchorShown)
+	MI2_TooltipFrame:HookScript( "OnShow", function() MI2_UpdateAnchorShown() end )
+	MI2_TooltipFrame:HookScript( "OnHide", function() MI2_UpdateAnchorShown() end )
+	-- the tooltip is moved to the mouse after it is shown, so check again whenever it moves
+	hooksecurefunc( MI2_TooltipFrame, "SetPoint", function() MI2_UpdateAnchorShown() end )
 	MI2_UpdateAnchor()
+end
+
+
+-----------------------------------------------------------------------------
+-- MI2_UpdateAnchorShown()
+--
+-- ChromieAIO: show the "MI" anchor button only while the MobInfo tooltip is shown on it (or while the
+-- options window is open, so it can still be dragged to a new place)
+--
+function MI2_UpdateAnchorShown()
+	local options = MI2_OptionsFrame and MI2_OptionsFrame:IsVisible()
+	local tooltip = MI2_TooltipFrame:IsShown() and MobInfoConfig.HideAnchor == 0 and MobInfoConfig.UseGameTT == 0
+	-- ...and only when the tooltip really hangs off the button (not when it follows the mouse)
+	if tooltip then
+		local _, rel = MI2_TooltipFrame:GetPoint(1)
+		tooltip = (rel == MI2_TooltipAnchor)
+	end
+	if options or tooltip then
+		MI2_TooltipAnchor:Show()
+	else
+		MI2_TooltipAnchor:Hide()
+	end
 end
 
 
@@ -44,12 +71,7 @@ end
 -- open and how the show anchor flag is set.
 --
 function MI2_UpdateAnchor()
-	local showAnchor = MI2_OptionsFrame:IsVisible() == 1 or (MobInfoConfig.HideAnchor == 0 and MobInfoConfig.UseGameTT == 0) 
-	if showAnchor then
-		MI2_TooltipAnchor:Show()
-	else
-		MI2_TooltipAnchor:Hide()
-	end
+	MI2_UpdateAnchorShown()
 
 	-- set tooltip anchoring position
 	MI2_TooltipFrame:ClearAllPoints()
@@ -254,8 +276,21 @@ end -- MI2_TooltipOnUpdate
 -----------------------------------------------------------------------------
 -- MI2_TooltipMouseoverUnit()
 --
+-- ShaggyAIO: no MobInfo tooltip while the mouse is over a HealBot bar (HealBot shows its own)
+local function MI2_OverHealBot()
+	local f = GetMouseFocus()
+	local n = 0
+	while f and n < 6 do
+		local name = f.GetName and f:GetName()
+		if name and name:find("^HealBot") then return true end
+		f = f.GetParent and f:GetParent()
+		n = n + 1
+	end
+end
+
 function MI2_TooltipMouseoverUnit()
 	if MobInfoConfig.ShowMobInfo == 0 then  return  end
+	if MI2_OverHealBot() then  return  end
 	if MobInfoConfig.KeypressMode == 1 and not IsAltKeyDown() then  return  end
 	--if  UnitIsPlayer("mouseover") or UnitIsFriend("player","mouseover") or not UnitCanAttack("player","mouseover") then  return  end
 	-- ChromieAIO: players get the MobInfo tooltip too (health, mana, class); it used to stop here for them

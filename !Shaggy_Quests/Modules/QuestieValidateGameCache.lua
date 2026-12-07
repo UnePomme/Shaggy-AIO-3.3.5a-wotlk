@@ -156,6 +156,11 @@ local function OnPlayerEnteringWorld(_, _, isInitialLogin, isReloadingUi)
     eventFrame:UnregisterAllEvents()
     eventFrame:SetScript("OnEvent", OnQuestLogUpdate)
     eventFrame:RegisterEvent("QUEST_LOG_UPDATE")
+    -- ShaggyAIO: after a /reload the quest log is already there, but no QUEST_LOG_UPDATE may come for a while,
+    -- so Questie sat out its 3 second time-out. Check once straight away (it keeps waiting if it isn't good yet).
+    if numberOfQuestLogUpdatesToSkip == 0 then
+        OnQuestLogUpdate()
+    end
 end
 
 -- MUST be started very early to count number of events firing.

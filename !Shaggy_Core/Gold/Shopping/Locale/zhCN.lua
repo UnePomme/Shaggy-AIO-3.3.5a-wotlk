@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Shopping/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Shopping", "zhCN")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["Action"] = "功能"
 L["Added '%s' to your favorite searches."] = "添加'%s'到你最喜欢的搜索"
@@ -156,4 +156,5 @@ L["What to set the default undercut to when posting items with Shopping."] = "�
 L["When in destroy mode, you simply enter a target item (ink/pigment, enchanting mat, gem, etc) into the search box to search for everything you can destroy to get that item."] = "在分解模式,当你在搜索框中输入一个物品名称 (墨水/染料, 附魔材料, 宝石, 等等)时,会出现能分解出这种物品的全部物品。"
 L["When in normal mode, you may run simple and filtered searches of the auction house."] = "在正常模式下,你可以在拍卖行进行简单筛选的搜索。"
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Shopping\\Locale\\zhCN.lua"))(L)
 end, ...)

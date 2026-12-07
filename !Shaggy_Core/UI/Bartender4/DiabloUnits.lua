@@ -30,6 +30,7 @@ end
 local FontNumber = Font("ShaggyDiabloNumber", 13)
 local FontName   = Font("ShaggyDiabloName", 16)
 local FontSmall  = Font("ShaggyDiabloSmall", 11)
+local FontPower  = Font("ShaggyDiabloPower", 9)   -- fits the 10-pixel power bar
 
 local function Short(v)
 	if v >= 1e6 then return ("%.1fm"):format(v / 1e6) end
@@ -402,6 +403,9 @@ local npcDefaults = { profile = Bartender4:Merge({
 	power = true,
 	percent = false,
 	hideBlizzard = false,
+	debuffs = true,      -- debuff icons under the bar
+	myDebuffs = false,   -- only the ones you cast
+	buffs = false,       -- buff icons too (after the debuffs)
 }, Bartender4.Bar.defaults) }
 
 local NPCMod = Bartender4:NewModule("DiabloNPC")
@@ -429,11 +433,85 @@ local function StatusBar(parent, w, h)
 	s.spark = s:CreateTexture(nil, "OVERLAY")
 	s.spark:SetTexture(BARS .. "DiabolicUI_StatusBar_128x128_Spark_Warcraft")
 	s.spark:SetBlendMode("ADD")
-	s.spark:SetWidth(h * 2) s.spark:SetHeight(h * 2.5)
+	-- kept to the bar's own height (it used to stick out above and below the bar)
+	s.spark:SetWidth(h) s.spark:SetHeight(h)
 	s.text = s:CreateFontString(nil, "OVERLAY")
 	s.text:SetFontObject(FontNumber)
 	s.text:SetPoint("RIGHT", -6, 0)
 	return s
+end
+
+-- aura icons under the target bar: debuffs (coloured border by type), then buffs if switched on
+local AURA_SIZE, AURA_GAP, AURA_PER_ROW, AURA_MAX = 28, 4, 10, 20
+
+local function AuraButton(holder, i)
+	local b = CreateFrame("Frame", nil, holder)
+	b:SetWidth(AURA_SIZE) b:SetHeight(AURA_SIZE)
+	b:EnableMouse(true)
+	b.border = b:CreateTexture(nil, "BACKGROUND")
+	b.border:SetPoint("TOPLEFT", -1, 1) b.border:SetPoint("BOTTOMRIGHT", 1, -1)
+	b.border:SetTexture(0, 0, 0, 1)
+	b.icon = b:CreateTexture(nil, "ARTWORK")
+	b.icon:SetAllPoints()
+	b.icon:SetTexCoord(.08, .92, .08, .92)
+	b.cd = CreateFrame("Cooldown", nil, b, "CooldownFrameTemplate")
+	b.cd:SetAllPoints()
+	b.cd:SetReverse(true)
+	b.count = b:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+	b.count:SetPoint("BOTTOMRIGHT", 2, -1)
+	b:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
+		GameTooltip:SetUnitAura("target", self.index, self.filter)
+		GameTooltip:Show()
+	end)
+	b:SetScript("OnLeave", GameTooltip_Hide)
+	b:Hide()
+	holder[i] = b
+	return b
+end
+
+local function UpdateAuras(bar, c)
+	local holder = bar.auras
+	local list = {}
+	local function scan(filter, harmful)
+		for i = 1, 40 do
+			if #list >= AURA_MAX then return end
+			local name, _, icon, count, dtype, duration, expires = UnitAura("target", i, filter)
+			if not name then return end
+			list[#list + 1] = { index = i, filter = filter, icon = icon, count = count, dtype = dtype,
+				duration = duration, expires = expires, harmful = harmful }
+		end
+	end
+	if c.debuffs then scan(c.myDebuffs and "HARMFUL|PLAYER" or "HARMFUL", true) end
+	if c.buffs then scan("HELPFUL", false) end
+
+	local n = #list
+	for i, a in ipairs(list) do
+		local b = holder[i] or AuraButton(holder, i)
+		b.index, b.filter = a.index, a.filter
+		b.icon:SetTexture(a.icon)
+		b.count:SetText((a.count and a.count > 1) and a.count or "")
+		if a.harmful then
+			local col = DebuffTypeColor[a.dtype or "none"] or DebuffTypeColor.none
+			b.border:SetTexture(col.r, col.g, col.b, 1)
+		else
+			b.border:SetTexture(0, 0, 0, 1)
+		end
+		if a.duration and a.duration > 0 and a.expires then
+			b.cd:SetCooldown(a.expires - a.duration, a.duration)
+			b.cd:Show()
+		else
+			b.cd:Hide()
+		end
+		-- centred rows of up to AURA_PER_ROW
+		local row = floor((i - 1) / AURA_PER_ROW)
+		local inRow = math.min(AURA_PER_ROW, n - row * AURA_PER_ROW)
+		local col = (i - 1) % AURA_PER_ROW
+		b:ClearAllPoints()
+		b:SetPoint("TOP", holder, "TOP", (col - (inRow - 1) / 2) * (AURA_SIZE + AURA_GAP), -row * (AURA_SIZE + AURA_GAP))
+		b:Show()
+	end
+	for i = n + 1, #holder do holder[i]:Hide() end
 end
 
 local function SetBar(s, v, m)
@@ -472,6 +550,7 @@ function NPCMod:OnEnable()
 		bar.health.text:SetTextColor(240/255, 240/255, 240/255, .9)
 		bar.power = StatusBar(u, 274, 10)
 		bar.power:SetPoint("TOP", 0, -28)
+		bar.power.text:SetFontObject(FontPower)
 		bar.power.text:SetTextColor(229/255, 178/255, 25/255, .9)
 
 		local over = CreateFrame("Frame", nil, u)
@@ -495,6 +574,11 @@ function NPCMod:OnEnable()
 		bar.rank:SetFontObject(FontSmall)
 		bar.rank:SetTextColor(.8, .7, .5)
 
+		-- debuff (and optional buff) icons, under the level / rank line
+		bar.auras = CreateFrame("Frame", nil, u)
+		bar.auras:SetWidth(346) bar.auras:SetHeight(AURA_SIZE)
+		bar.auras:SetPoint("TOP", bar.rank, "BOTTOM", 0, -6)
+
 		u:SetScript("OnEnter", function(self)
 			bar.highlight:Show()
 			GameTooltip_SetDefaultAnchor(GameTooltip, self)
@@ -513,7 +597,7 @@ function NPCMod:OnEnable()
 	for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "UNIT_HEALTH", "UNIT_MAXHEALTH", "UNIT_MANA", "UNIT_MAXMANA",
 		"UNIT_RAGE", "UNIT_MAXRAGE", "UNIT_ENERGY", "UNIT_MAXENERGY", "UNIT_FOCUS", "UNIT_MAXFOCUS",
 		"UNIT_RUNIC_POWER", "UNIT_MAXRUNIC_POWER", "UNIT_DISPLAYPOWER", "UNIT_NAME_UPDATE",
-		"UNIT_CLASSIFICATION_CHANGED", "UNIT_THREAT_SITUATION_UPDATE", "UNIT_FACTION" }) do
+		"UNIT_CLASSIFICATION_CHANGED", "UNIT_THREAT_SITUATION_UPDATE", "UNIT_FACTION", "UNIT_AURA" }) do
 		self.events:RegisterEvent(e)
 	end
 	self.bar:Enable()
@@ -554,7 +638,8 @@ function NPCMod:Update()
 	bar.health:SetStatusBarColor(r, g, b)
 	SetBar(bar.health, hp, hpMax)
 	if c.percent then
-		bar.health.text:SetText(hpMax > 0 and floor(hp / hpMax * 100 + .5) .. "%" or "")
+		-- numbers and percent together: 12.3k / 14.5k  85%
+		bar.health.text:SetText(Short(hp) .. " / " .. Short(hpMax) .. (hpMax > 0 and ("   " .. floor(hp / hpMax * 100 + .5) .. "%") or ""))
 	else
 		bar.health.text:SetText(Short(hp) .. " / " .. Short(hpMax))
 	end
@@ -597,6 +682,7 @@ function NPCMod:Update()
 	bar.rank:SetText(text)
 	bar.rank:ClearAllPoints()
 	bar.rank:SetPoint("TOP", bar.unit, "TOP", 0, (boss and -72 or -56) + (double and 0 or 12))
+	UpdateAuras(bar, c)
 end
 
 function NPCMod:ApplyConfig()
@@ -638,8 +724,14 @@ function NPCMod:SetupOptions()
 					enabled = enabled,
 					power = { type = "toggle", order = 10, name = "Power bar", desc = "Show the target's mana/rage/energy under its health",
 						get = get("power"), set = set("power") },
-					percent = { type = "toggle", order = 11, name = "Health as percent", desc = "Show 85% instead of 12.3k / 14.5k",
+					percent = { type = "toggle", order = 11, name = "Health percent", desc = "Add the percent to the health numbers: 12.3k / 14.5k  85%",
 						get = get("percent"), set = set("percent") },
+					debuffs = { type = "toggle", order = 13, name = "Show debuffs", desc = "Debuff icons under the bar (border coloured by type: magic, curse, poison, disease)",
+						get = get("debuffs"), set = set("debuffs") },
+					myDebuffs = { type = "toggle", order = 14, name = "Only my debuffs", desc = "Only show the debuffs you cast",
+						get = get("myDebuffs"), set = set("myDebuffs"), disabled = function() return not self.db.profile.debuffs end },
+					buffs = { type = "toggle", order = 15, name = "Show buffs", desc = "Also show the target's buffs (after the debuffs)",
+						get = get("buffs"), set = set("buffs") },
 					hideBlizzard = { type = "toggle", order = 12, name = "Hide Blizzard target frame",
 						desc = "Hides the default target portrait (takes a /reload to bring it back)",
 						get = get("hideBlizzard"), set = set("hideBlizzard") },
@@ -647,6 +739,8 @@ function NPCMod:SetupOptions()
 						name = "Boss and elite targets get the winged borders; the border glows with your threat. Unlock Bartender (/bt unlock) to move it." },
 				},
 			},
+			-- the standard Bartender "Positioning" tab: anchor, exact X / Y, centre buttons, reset
+			position = Bartender4.Bar.prototype:GetOptionObject().table.position,
 		}
 		self.disabledoptions = { general = { type = "group", name = "General Settings", cmdInline = true, order = 1, args = { enabled = enabled } } }
 		self.options = { order = 104, type = "group", name = "Diablo NPC Bar", desc = "Diablo-style target bar (DiabolicUI artwork)", childGroups = "tab" }
@@ -956,6 +1050,8 @@ function MenuMod:SetupOptions()
 				},
 			},
 			buttons = buttons,
+			-- the standard Bartender "Positioning" tab: anchor, exact X / Y, centre buttons, reset
+			position = Bartender4.Bar.prototype:GetOptionObject().table.position,
 		}
 		self.disabledoptions = { general = { type = "group", name = "General Settings", cmdInline = true, order = 1, args = { enabled = enabled } } }
 		self.options = { order = 105, type = "group", name = "Diablo Menu", desc = "Diablo-style menu buttons (DiabolicUI artwork)", childGroups = "tab" }

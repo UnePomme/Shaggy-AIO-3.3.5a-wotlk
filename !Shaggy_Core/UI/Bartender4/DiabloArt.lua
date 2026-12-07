@@ -57,6 +57,7 @@ local defaults = { profile = Bartender4:Merge({
 	skull = false,
 	snap = true,
 	gameMenu = false,
+	gameMenuScale = 1,
 }, Bartender4.Bar.defaults) }
 
 -- register module
@@ -193,10 +194,13 @@ function DiabloArt:ApplyConfig()
 		-- and all 12 slots, the right copy all 12 slots and the right end
 		local piece = (margin + bw) / 1024
 		self.capL:SetTexCoord(0, piece, 0, 1)
-		self.capL:SetWidth((margin + bw) * k)
+		-- each copy reaches exactly to the middle of the bar (plus 1px of overlap): scaling the art's 12 slots
+		-- by k came out a pixel or two short of 12 real buttons, which left a thin gap in the middle
+		local half = margin * k + w / 2 + 1
+		self.capL:SetWidth(half)
 		self.capL:SetPoint("BOTTOMLEFT", self.holder, "BOTTOMLEFT", -margin * k, -drop)
 		self.capR:SetTexCoord(margin / 1024, 1, 0, 1)
-		self.capR:SetWidth((margin + bw) * k)
+		self.capR:SetWidth(half)
 		self.capR:SetPoint("BOTTOMRIGHT", self.holder, "BOTTOMRIGHT", margin * k, -drop)
 		self.mid:Hide()
 	else
@@ -215,12 +219,12 @@ function DiabloArt:ApplyConfig()
 			local margin = (1024 - bw) / 2
 			local piece = (margin + bw) / 1024
 			self.xpback:SetTexCoord(0, piece, 0, 1)
-			self.xpback:SetWidth((margin + bw) * k)
+			self.xpback:SetWidth(margin * k + w / 2 + 1)
 			self.xpback:SetPoint("LEFT", self.holder, "BOTTOMLEFT", -margin * k, y)
 			self.xpback2:SetTexture(MEDIA .. L.xpback)
 			self.xpback2:SetTexCoord(margin / 1024, 1, 0, 1)
 			self.xpback2:SetHeight(32 * k)
-			self.xpback2:SetWidth((margin + bw) * k)
+			self.xpback2:SetWidth(margin * k + w / 2 + 1)
 			self.xpback2:ClearAllPoints()
 			self.xpback2:SetPoint("RIGHT", self.holder, "BOTTOMRIGHT", margin * k, y)
 			self.xpback2:Show()
@@ -426,6 +430,18 @@ local function GMSkinButton(b)
 	b:HookScript("OnHide", function(self) self.shaggyDown = nil end)
 end
 
+-- keep the menu in the middle of the screen at any size. Blizzard's panel manager places it after it is
+-- shown (hanging from the top of the screen, so a bigger or smaller scale and our taller layout pushed it off
+-- centre), so this also runs whenever anything moves the frame (see SkinGameMenu)
+local gmCentering
+local function GMCenter()
+	if gmCentering or not GameMenuFrame then return end
+	gmCentering = true
+	GameMenuFrame:ClearAllPoints()
+	GameMenuFrame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+	gmCentering = nil
+end
+
 local function GMLayout()
 	local f = GameMenuFrame
 	-- every button on the menu (Blizzard's and any an addon added), top to bottom as they were placed
@@ -458,6 +474,8 @@ local function GMLayout()
 	end
 	f:SetWidth(GM_BTN_W + 56)
 	f:SetHeight(-y + 24)
+	f:SetScale(DiabloArtMod.db and DiabloArtMod.db.profile.gameMenuScale or 1)
+	GMCenter()
 end
 
 function DiabloArtMod:SkinGameMenu()
@@ -483,6 +501,9 @@ function DiabloArtMod:SkinGameMenu()
 	title:SetPoint("TOP", 0, -22)
 	title:SetText(MAINMENU_BUTTON or "Game Menu")
 	f:HookScript("OnShow", GMLayout)
+	hooksecurefunc(f, "SetPoint", function()
+		if DiabloArtMod.db and DiabloArtMod.db.profile.gameMenu then GMCenter() end
+	end)
 	if f:IsShown() then GMLayout() end
 end
 
@@ -553,6 +574,17 @@ function DiabloArtMod:SetupOptions()
 			set = function(info, val)
 				self.db.profile.gameMenu = val
 				if val then DiabloArtMod:SkinGameMenu() else DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99Bartender4|r: type /reload to get the normal Escape menu back.") end
+			end,
+		})
+		self.optionobject:AddElement("general", "gameMenuScale", {
+			type = "range", order = 48, name = "Escape menu size",
+			desc = "Size of the Diablo Escape menu.",
+			min = .5, max = 1.5, step = .01, bigStep = .05, isPercent = true,
+			disabled = function() return not self.db.profile.gameMenu end,
+			get = get("gameMenuScale"),
+			set = function(info, val)
+				self.db.profile.gameMenuScale = val
+				if GameMenuFrame and DiabloArtMod.db.profile.gameMenu and gmSkinned then GMLayout() end
 			end,
 		})
 		self.optionobject:AddElement("general", "fit", {

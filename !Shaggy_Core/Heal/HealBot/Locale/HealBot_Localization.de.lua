@@ -12,7 +12,7 @@ Shaggy_Module("HealBot", function(...)
 -- ü = \195\188
 
 
-if (GetLocale() == "deDE") then
+if (GetLocale() == "deDE") then assert(loadstring([=[
 
 -------------------
 -- Compatibility --
@@ -914,5 +914,6 @@ HEALBOT_COMBATPROT_PARTYNO              = "Balken f\195\188r Gruppe reserviert"
 HEALBOT_COMBATPROT_RAIDNO               = "Balken f\195\188r Raid reserviert"
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.de.lua"))()
 end
 end, ...)

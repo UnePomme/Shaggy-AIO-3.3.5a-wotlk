@@ -69,10 +69,6 @@
    <Binding name="RECIPERADAR_TOGGLE" header="RECIPERADAR_HEADER">
       RecipeRadar_Toggle()
    </Binding>
-<!-- LootHog -->
-	<Binding name="LOOTHOGTOGGLE" header="LOOTHOG">
-		loothog_toggle_visible();
-	</Binding>
 <Binding name="BAGNON_TOGGLE" description="BINDING_NAME_BAGNON_TOGGLE" header="BAGNON">
 		Bagnon:ToggleFrame('inventory')
 	</Binding>

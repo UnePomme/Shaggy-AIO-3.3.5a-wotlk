@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Auctioning\\modules\\Log.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Auctioning                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctioning          --
@@ -85,4 +85,4 @@ end
 function Log:Clear()
 	wipe(records)
 end
-end, ...)
+]=]) end

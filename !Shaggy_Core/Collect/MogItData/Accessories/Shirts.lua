@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Accessories/Shirts.lua", [=[
 local i=MogIt.base.AddSlot("Shirt","!Shaggy_Collect_MogItAccessories")
 --
 i(38,9891,"Recruit's Shirt",1,1,nil,nil,nil,1,nil,nil,4,nil,734,nil)
@@ -96,4 +97,4 @@ i(45673,58543,"Thunder Bluff Doublet",1,1,nil,2,nil,1,nil,nil,4,nil,492,nil)
 i(45674,58544,"Undercity Doublet",1,1,nil,2,nil,1,nil,nil,4,nil,492,nil)
 i(49278,9995,"Goblin Rocket Pack",1,1,0,nil,nil,3,nil,nil,nil,nil,nil,nil)
 i(52019,64872,"Precious's Ribbon",1,2,nil,nil,nil,3,nil,nil,1,nil,604,nil)
-end, ...)
+]=]) end

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Head.lua", [=[
 local i=MogIt.base.AddSlot("Head","!Shaggy_Collect_MogItMail")
 --
 i(1282,15324,"Sparkmetal Coif",33,2,20,nil,nil,3,nil,nil,3,55,34,nil)
@@ -423,4 +424,4 @@ i(51505,65221,"Wrathful Gladiator's Linked Helm",270,4,80,nil,64,3,nil,nil,2,nil
 i(51511,65221,"Wrathful Gladiator's Mail Helm",270,4,80,nil,64,3,nil,nil,2,nil,nil,nil)
 i(51877,65132,"Taldron's Short-Sighted Helm",264,4,80,nil,nil,3,nil,nil,1,36627,604,5)
 i(51906,65040,"Ice-Reinforced Vrykul Helm",264,4,80,nil,nil,3,nil,nil,1,nil,604,5)
-end, ...)
+]=]) end

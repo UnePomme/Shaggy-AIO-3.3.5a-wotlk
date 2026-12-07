@@ -1226,8 +1226,8 @@ function AtlasLoot_IsLootTableAvailable(dataID)
 			return true;
 		else
 			if moduleName then
-                if not IsAddOnLoaded(moduleName) then
-                    loaded, reason=LoadAddOn(moduleName);
+                if not Shaggy_PartLoaded(moduleName) then
+                    loaded, reason=Shaggy_LoadPart(moduleName);
                     if not loaded then
                         if (reason == "MISSING") or (reason == "DISABLED") then
                             DEFAULT_CHAT_FRAME:AddMessage(GREEN..AL["AtlasLoot"]..": "..ORANGE..AtlasLoot_TableNames[dataID][1]..WHITE..AL[" is unavailable, the following load on demand module is required: "]..ORANGE..moduleName);
@@ -1261,18 +1261,17 @@ AtlasLoot_GetLODModule(dataSource)
 Returns the name of the module that needs to be loaded
 dataSource: Location of the loot table
 ]]
+-- ChromieAIO: each loot data module is a deferred part of !Shaggy_Core (Raid\AtlasLootData, see Shaggy_Parts.lua),
+-- kept as text until a table from it is first opened, so the ~7 MB of tables no longer load at login
+local LOD_PARTS = {
+	AtlasLootOriginalWoW = "!Shaggy_Core_AtlasLoot_OriginalWoW",
+	AtlasLootBurningCrusade = "!Shaggy_Core_AtlasLoot_BurningCrusade",
+	AtlasLootCrafting = "!Shaggy_Core_AtlasLoot_Crafting",
+	AtlasLootWorldEvents = "!Shaggy_Core_AtlasLoot_WorldEvents",
+	AtlasLootWotLK = "!Shaggy_Core_AtlasLoot_WotLK",
+};
 function AtlasLoot_GetLODModule(dataSource)
-	if (dataSource=="AtlasLootOriginalWoW") then
-		return "!Shaggy_Core";
-	elseif (dataSource=="AtlasLootBurningCrusade") then
-		return "!Shaggy_Core";
-	elseif (dataSource=="AtlasLootCrafting") then
-		return "!Shaggy_Core";
-	elseif (dataSource=="AtlasLootWorldEvents") then
-		return "!Shaggy_Core";
-	elseif (dataSource=="AtlasLootWotLK") then
-		return "!Shaggy_Core";
-	end
+	return LOD_PARTS[dataSource];
 end
 
 --[[
@@ -1280,32 +1279,12 @@ AtlasLoot_LoadAllModules()
 Used to load all available LoD modules
 ]]
 function AtlasLoot_LoadAllModules()
-	local orig, bc, wotlk, craft, world;
-    orig, _ = LoadAddOn("!Shaggy_Core");
-    bc, _ = LoadAddOn("!Shaggy_Core");
-    craft, _ = LoadAddOn("!Shaggy_Core");
-    world, _ = LoadAddOn("!Shaggy_Core");
-    wotlk, _ = LoadAddOn("!Shaggy_Core");
-    local flag=0;
-	if not orig then
-		LoadAddOn("!Shaggy_Core");
-		flag=1;
-	end
-	if not bc then
-		LoadAddOn("!Shaggy_Core");
-		flag=1;
-	end
-    if not craft then
-		LoadAddOn("!Shaggy_Core");
-		flag=1;
-	end
-    if not world then
-		LoadAddOn("!Shaggy_Core");
-		flag=1;
-	end
-    if not wotlk then
-		LoadAddOn("!Shaggy_Core");
-		flag=1;
+	local flag = 0;
+	for _, part in pairs(LOD_PARTS) do
+		if not Shaggy_PartLoaded(part) then
+			Shaggy_LoadPart(part);
+			flag = 1;
+		end
 	end
 	if flag == 1 then
 		if ATLASLOOT_DEBUGMESSAGES then

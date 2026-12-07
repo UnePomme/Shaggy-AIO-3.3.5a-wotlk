@@ -372,6 +372,15 @@ function QuestieInit:LoadDatabase(key)
 end
 
 function QuestieInit:LoadBaseDB()
+    -- ShaggyAIO: the raw data lives in the load-on-demand addon !Shaggy_Quests_DB (only needed to rebuild)
+    if QuestieDB.npcData == "" then
+        EnableAddOn("!Shaggy_Quests_DB")
+        local ok, why = LoadAddOn("!Shaggy_Quests_DB")
+        if not ok then
+            Questie:Error("Could not load !Shaggy_Quests_DB (" .. tostring(why) .. "). Make sure that folder is in Interface\\AddOns.")
+        end
+        coYield()
+    end
     QuestieInit:LoadDatabase("npcData")
     QuestieInit:LoadDatabase("objectData")
     QuestieInit:LoadDatabase("questData")
@@ -387,7 +396,8 @@ end
 
 -- called by the PLAYER_LOGIN event handler
 function QuestieInit:Init()
-    ThreadLib.ThreadError(_QuestieInit.StartStageCoroutine, Questie.db.profile.initDelay or 0, l10n("Error during initialization!"))
+    -- ShaggyAIO: run the start-up steps every frame. The 3.3.5 port waited 0.03 s (initDelay) between ~40 steps.
+    ThreadLib.ThreadError(_QuestieInit.StartStageCoroutine, 0, l10n("Error during initialization!"))
 
     if Questie.db.profile.trackerEnabled then
         -- This needs to be called ASAP otherwise tracked Achievements in the Blizzard WatchFrame shows upon login

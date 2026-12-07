@@ -1,7 +1,6 @@
-if GetLocale() ~= "zhTW" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a zhTW client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").npcNameLookup, "zhTW", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -26457,3 +26456,4 @@ l10n.npcNameLookup["zhTW"] = {
 [40870] = {"晶紅龍",nil},
 [42078] = {"迷你雷神","毀滅者"},
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupNpcs\\zhTW.lua")

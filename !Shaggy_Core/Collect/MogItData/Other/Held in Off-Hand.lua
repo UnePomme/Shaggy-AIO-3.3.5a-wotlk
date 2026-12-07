@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Other/Held in Off-Hand.lua", [=[
 local i=MogIt.base.AddSlot("Held in Off-Hand","!Shaggy_Collect_MogItOther")
 --
 i(1131,9557,"Totem of Infliction",25,2,18,1,nil,3,nil,5,3,101,34,nil)
@@ -410,4 +411,4 @@ i(51407,39505,"Wrathful Gladiator's Compendium",270,4,80,nil,nil,3,nil,5,2,nil,n
 i(51408,39505,"Wrathful Gladiator's Grimoire",270,4,80,nil,nil,3,nil,5,2,nil,nil,nil)
 i(51409,39505,"Wrathful Gladiator's Reprieve",270,4,80,nil,nil,3,nil,5,2,nil,nil,nil)
 i(51922,19786,"Scourgelord's Baton",264,4,80,nil,nil,3,nil,5,1,36855,604,5)
-end, ...)
+]=]) end

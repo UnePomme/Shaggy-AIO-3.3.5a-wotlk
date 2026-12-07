@@ -12,7 +12,7 @@ what was changed. All of the real work belongs to them.
 | `Move/` | MoveAnything + window drag |
 | `UI/` | Bartender4 (+ Diablo Art Bar, Diablo Orbs, Diablo NPC Bar), ButtonFacade, OmniCC, Quartz, SimpleUnitFrames, DiabolicUI |
 | `Bags/` | Bagnon, JPack |
-| `Loot/` | xMerchant, Scrap, XLoot, EasyLoot, LootHog |
+| `Loot/` | xMerchant, Scrap, XLoot, EasyLoot |
 | `Craft/` | Recipe Radar, Profession Capper, AH deposit fix |
 | `QoL/` | Zoom, AllStats, Outfitter, Postal, Super Duper Macro, Talented |
 | `Chat/` | Prat, WIM |

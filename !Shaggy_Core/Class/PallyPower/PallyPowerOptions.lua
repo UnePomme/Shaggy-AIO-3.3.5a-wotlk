@@ -203,6 +203,17 @@ PallyPower.options = {
 						[true] = L["ENABLED"]
 					},
 				},
+				nocbuttons = {
+					name = "Hide Class Buttons",
+					type = "toggle",
+					desc = "Never show the class (and player) buttons, not even when hovering the Auto Buff button. The Auto Buff, Seal and Aura buttons stay.",
+					get = "ToggleNoClassButtons",
+					set = "ToggleNoClassButtons",
+					map = {
+						[false]=L["DISABLED"],
+						[true] = L["ENABLED"]
+					},
+				},
 				handle = {
 					name = L["HIDEDH"],
 					type = "toggle",
@@ -479,6 +490,13 @@ function PallyPower:ToggleClassButtons(value)
 	if type(value) == "nil" then return self.opt.hideClassButtons end
 	self.opt.hideClassButtons = value;
 	PallyPower:UpdateLayout();	
+end
+
+-- ChromieAIO: hide the class buttons completely (Auto-Hide only hides them until the Auto Buff button is hovered)
+function PallyPower:ToggleNoClassButtons(value)
+	if type(value) == "nil" then return self.opt.display.noClassButtons end
+	self.opt.display.noClassButtons = value;
+	PallyPower:UpdateLayout();
 end
 
 function PallyPower:ToggleAutoButton(value)

@@ -305,7 +305,8 @@ function _G._details:Start()
 			if (lower_instance) then
 				lower_instance = _details:GetInstance(lower_instance)
 				if (lower_instance) then
-					lower_instance:InstanceAlert(Loc["STRING_VERSION_UPDATE"], {[[Interface\GossipFrame\AvailableQuestIcon]], 16, 16, false}, 60, {_details.OpenNewsWindow})
+					-- ChromieAIO: no "new version: what's changed?" bar (the pack updates Details itself)
+					--lower_instance:InstanceAlert(Loc["STRING_VERSION_UPDATE"], {[[Interface\GossipFrame\AvailableQuestIcon]], 16, 16, false}, 60, {_details.OpenNewsWindow})
 				end
 			end
 			
@@ -447,16 +448,19 @@ function _G._details:Start()
 		_details.schedule_chat_enter = _details:ScheduleTimer("EnterChatChannel", 30)
 	end
 
-	--> open profiler 
-	_details:OpenProfiler()
+	--> open profiler
+	-- ChromieAIO: no "pick a profile" window for a new character - it starts on its own profile with the
+	-- pack's Details settings (switch profiles any time in Details' options, Profiles section)
+	--_details:OpenProfiler()
 	
 	--> start announcers
 	_details:StartAnnouncers()
 	
 	--> open welcome
-	if (self.is_first_run) then
-		_details:OpenWelcomeWindow()
-	end
+	-- ChromieAIO: no first-install setup wizard - the pack ships Details already set up
+	--if (self.is_first_run) then
+	--	_details:OpenWelcomeWindow()
+	--end
 	
 	_details:BrokerTick()
 

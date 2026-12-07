@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Leather/Chest.lua", [=[
 local i=MogIt.base.AddSlot("Chest","!Shaggy_Collect_MogItLeather")
 --
 i(60,16891,"Layered Tunic",5,1,2,1,nil,3,nil,nil,3,6,30,nil)
@@ -558,4 +559,4 @@ i(51923,64423,"Chestguard of the Frigid Noose",264,4,80,nil,nil,3,nil,nil,1,3685
 i(51958,48755,"Pristine Glowbear Pelt",167,3,72,nil,nil,2,nil,nil,1,nil,490,nil)
 i(53114,64408,"Gloaming Sark",258,4,80,nil,nil,3,nil,nil,1,39863,609,3)
 i(54561,64408,"Gloaming Sark",271,4,80,nil,nil,3,nil,nil,1,39863,609,5)
-end, ...)
+]=]) end

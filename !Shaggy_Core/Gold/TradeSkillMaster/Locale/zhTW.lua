@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkill-Master/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster", "zhTW")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["Act on Scan Results"] = ""
 L["A custom price of %s for %s evaluates to %s."] = "%s的自定義價格( for %s)為%s。"
@@ -621,4 +621,5 @@ L["You currently don't have any groups setup. Type '/tsm' and click on the 'Trad
 L["You have closed the bankui. Use '/tsm bankui' to view again."] = "您已經關閉了銀行介面。輸入'/tsm bankui'再次查看。"
 -- L["You have successfully completed this guide. If you require further assistance, visit out our website:"] = ""
 
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\TradeSkillMaster\\Locale\\zhTW.lua"))(L)
 end, ...)

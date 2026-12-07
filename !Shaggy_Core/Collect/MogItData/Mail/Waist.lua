@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Waist.lua", [=[
 local i=MogIt.base.AddSlot("Waist","!Shaggy_Collect_MogItMail")
 --
 i(832,6833,"Silver Defias Belt",15,2,10,nil,nil,2,nil,nil,1,nil,nil,nil)
@@ -406,4 +407,4 @@ i(51977,52166,"Earthbound Girdle",60,3,58,nil,nil,3,nil,nil,1,nil,nil,nil)
 i(51978,52166,"Earthbound Girdle",25,3,25,nil,nil,3,nil,nil,1,nil,nil,nil)
 i(53488,65035,"Split Shape Belt",271,4,80,nil,nil,3,nil,nil,1,39863,609,4)
 i(54587,65035,"Split Shape Belt",284,4,80,nil,nil,3,nil,nil,1,39863,609,6)
-end, ...)
+]=]) end

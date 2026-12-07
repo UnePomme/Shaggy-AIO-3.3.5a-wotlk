@@ -1,6 +1,6 @@
 Shaggy_Module("TidyPlates", function(...)
 local L = LibStub("AceLocale-3.0"):NewLocale("TidyPlatesThreat", "zhCN", false)
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 ----------------------
 --[[ commands.lua ]]--
@@ -466,4 +466,5 @@ L["Presences"] = "灵气"
 L["Shapeshifts"] = "形态"
 L["Auras"] = "光环"
 L["Stances"] = "姿态"
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Plates\\ThreatPlates\\Locales\\zhCN.lua"))(L)
 end, ...)

@@ -1,7 +1,7 @@
 Shaggy_Module("Factionizer", function(...)
 -- Deutsch (German)
 -------------------
-if (GetLocale() == "deDE") then
+if (GetLocale() == "deDE") then assert(loadstring([=[
 FIZ_TXT = {}
 
 -- Ae	\195\132	ae	\195\164
@@ -208,6 +208,7 @@ FIZ_TXT.elements.name.FIZ_SupressOriginalGainBox	= FIZ_TXT.suppressOriginalGain
 FIZ_TXT.elements.tip.FIZ_SupressOriginalGainBox		= "Diese Option aktivieren, um die Standard-Ruf-Nachrichten im Chat zu unterdr\195\188cken.\r\nDies ist sinnvoll, wenn die erweiterten Nachrichten aktiviert wurden, damit die Rufmeldungen nicht zweimal angezeigt werden."
 FIZ_TXT.elements.name.FIZ_ShowPreviewRepBox		= FIZ_TXT.showPreviewRep
 FIZ_TXT.elements.tip.FIZ_ShowPreviewRepBox		= "Diese Option aktivieren, um den Ruf, der durch Abgeben von abgeschlossenen Quests und gesammelten Gegenst\195\164nden gewonnen werden kann, als grauen Balken \195\188ber dem normalen Rufbalken im Ruffenster anzuzeigen."
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Factionizer\\localization.de.lua"))()
 end
 
 end, ...)

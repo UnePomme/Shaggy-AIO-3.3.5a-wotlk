@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Shopping/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Shopping", "deDE")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["Action"] = ""
 -- L["Added '%s' to your favorite searches."] = ""
@@ -154,4 +154,5 @@ L["Options"] = "Einstellungen"
 L["When in destroy mode, you simply enter a target item (ink/pigment, enchanting mat, gem, etc) into the search box to search for everything you can destroy to get that item."] = "Im Zerstörenmodus, gibst du einfach einen Zielgegenstand (Tinte/Pigment, Verzaubermaterial, Edelstein, etc) in das Suchfeld ein um alle Gegenstände zu erhalten, die bei Zerstörung den Zielgegenstand enthalten." -- Needs review
 L["When in normal mode, you may run simple and filtered searches of the auction house."] = "Im Normalmodus, kannst du einfache oder gefilterte Suchen des Auktionshauses durchführen." -- Needs review
 
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Shopping\\Locale\\deDE.lua"))(L)
 end, ...)

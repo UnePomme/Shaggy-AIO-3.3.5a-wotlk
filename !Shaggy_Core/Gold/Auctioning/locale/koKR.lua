@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Auctioning/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Auctioning", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["2 to 12 hrs"] = "2 ~ 12 시간" -- Needs review
 L["30min to 2hrs"] = "30 분 ~ 2 시간" -- Needs review
@@ -268,4 +268,5 @@ L["Your auction has not been undercut."] = "에누리 발생 안 함." -- Needs 
 L["Your Buyout"] = "당신의 즉구가" -- Needs review
 L["You've been undercut."] = "에누리 발생."
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Auctioning\\locale\\koKR.lua"))(L)
 end, ...)

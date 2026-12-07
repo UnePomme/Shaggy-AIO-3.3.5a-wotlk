@@ -1,7 +1,6 @@
-if GetLocale() ~= "ruRU" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a ruRU client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").npcNameLookup, "ruRU", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -26457,3 +26456,4 @@ l10n.npcNameLookup["ruRU"] = {
 [40870] = {"Рубиновый дракон",nil},
 [42078] = {"Игрушечный Тор","Разрушитель"},
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupNpcs\\ruRU.lua")

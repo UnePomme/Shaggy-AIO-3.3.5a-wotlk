@@ -1,4 +1,5 @@
-Shaggy_Module("AtlasLoot", function(...)
+-- ChromieAIO: AtlasLoot loot tables, kept as text and only compiled when a table from this part is first needed (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("AtlasLoot") then Shaggy_DeferSource("!Shaggy_Core_AtlasLoot_WorldEvents", "Raid/AtlasLootData/WorldEvents/worldevents.lua", [=[
 local AL = LibStub("AceLocale-3.0"):GetLocale("AtlasLoot");
 local BabbleFaction = AtlasLoot_GetLocaleLibBabble("LibBabble-Faction-3.0")
 local BabbleZone = AtlasLoot_GetLocaleLibBabble("LibBabble-Zone-3.0")
@@ -1399,4 +1400,4 @@ local BabbleZone = AtlasLoot_GetLocaleLibBabble("LibBabble-Zone-3.0")
 		Prev = "ScourgeInvasionEvent2";
 		Back = "WORLDEVENTMENU";
 	};
-end, ...)
+]=]) end

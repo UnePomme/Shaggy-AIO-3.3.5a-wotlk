@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Util\\Inventory.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --          http://www.curse.com/addons/wow/tradeskillmaster_warehousing          --
@@ -213,4 +213,4 @@ do
 	TSM.RegisterEvent(private, "PLAYER_ENTERING_WORLD", EventHandler)
 	TSM.RegisterEvent(private, "PLAYERBANKSLOTS_CHANGED", EventHandler)
 end
-end, ...)
+]=]) end

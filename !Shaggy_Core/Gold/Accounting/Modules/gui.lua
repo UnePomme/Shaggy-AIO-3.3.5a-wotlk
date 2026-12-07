@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Accounting\\Modules\\gui.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Accounting                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_accounting          --
@@ -1361,4 +1361,4 @@ function GUI:CreateFiltersWidgetsMoney(container, dataType, types)
 	TSMAPI:BuildPage(container, page)
 end
 
-end, ...)
+]=]) end

@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "zhCN")
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1411,4 +1411,5 @@ Lang["O_3"] = "神殿位于一条走廊的尽头，这条走廊从法则之环�
 Lang["O_189311"] = "|cFFFFFFFF血之魔典|r\n|cFF808080开始新任务|r\n\n书在地下室的地板上,\n旁边是通灵领主阿玛里恩 (78.3, 52.3).\n\n完成任务后，赶快离开\n因为怪物会刷新并攻击你"
 Lang["Flesh-bound Tome"] = "血之魔典"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\zhCN.lua"))(Lang)
 end, ...)

@@ -1,7 +1,6 @@
-if GetLocale() ~= "esMX" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a esMX client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").itemLookup, "esMX", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -36750,3 +36749,4 @@ l10n.itemLookup["esMX"] = {
 [54860] = "Cohete de paseo X-53",
 [56806] = "Mini thor",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupItems\\esMX.lua")

@@ -1,16 +1,18 @@
 ## Interface: 30300
-## Title: Shaggy_Core|cFF00FF00 v3.0.0|r
-## Notes: ChromieAIO all-in-one: every addon of the pack in one folder. Switch modules on or off in Shaggy_Hub (Esc menu or /shub).
+## Title: Shaggy_Core|cFF00FF00 v3.0.41|r
+## Notes: ShaggyAIO all-in-one: every addon of the pack in one folder. Switch modules on or off in Shaggy_Hub (Esc menu or /shub).
 ## Author: Many authors, see CREDITS.md | packaged by Shaggy
 ## X-Credits: See CREDITS.md and each part's own CREDITS.md
-## Version: 3.0.0
+## Version: 3.0.41
 ## OptionalDeps: !Shaggy_Core_Settings, Ace3, LibSharedMedia-3.0, AceGUI-3.0-SharedMediaWidgets, LibKeyBound-1.0, LibDBIcon-1.0, LibWindow-1.1, LibDogTag-3.0, LibDogTag-Unit-3.0, LibBabble-CreatureType-3.0, LibBetterBlizzOptions-1.0, SharedMedia, FlightMap, Blizzard_TimeManager, DropTheCheapestThing, SellOMatic, Ace2, RosterLib, DewdropLib, !Swatter, LibBabble-Zone-3.0, myAddOns, LibBabble-Boss-3.0, LibBabble-Inventory-3.0, LibBabble-Race-3.0, LibDataBroker-1.1, DataStore_Containers, TheUndermineJournal, TheUndermineJournalGE, LibAboutPanel, LibPeriodicTable-3.1, LibBabble-Faction-3.0, LibBabble-Class-3.0, LibCompress, LibHealComm-4.0, LibQuickHealth-2.0, LibTalentQuery-1.0, CallbackHandler-1.0, HereBeDragons, LibStub, LibUIDropDownMenu, LibChatAnims, LibDeflate, LibSerialize, LibGroupTalents-1.0, ElvUI, Atlas, LibQTip-1.0, LibGraph-2.0, PowerAuras
-## SavedVariables: ACP_Data, MoveAnything_CustomFrames, MoveAnything_CharacterSettings, MoveAnything_UseCharacterSettings, MADB, ButtonFacadeDB, Bartender4DB, OmniCCGlobalSettings, Quartz3DB, SimpleUnitFramesDB, BagnonGlobalSettings, BagnonForeverDB, JPackDB, Scrap_AutoSell, Scrap_Tutorials, XLootDB, EasyLootSettings, loothog_settings, loothog_rollStats, RecipeRadar_SkillDB, RecipeRadar_NameCache, gOutfitter_GlobalSettings, Postal3DB, sdm_version, sdm_listFilters, sdm_iconSize, sdm_mainContents, sdm_macros, TalentedDB, Prat3DB, WIM3_Data, WIM3_Cache, WIM3_Filters, WIM3_History, WIM3_ChatFilters, WIM3_Alias, TidyPlatesData, TidyPlatesHubTankCache, TidyPlatesHubDamageCache, ThreatPlatesDB, PB_DB, PallyPowerDB, PallyPower_Assignments, PallyPower_NormalAssignments, PallyPower_AuraAssignments, PallyPower_SavedPresets, ShaggyCoreDB, DiabolicUI_DB, Overachiever_Tabs_Settings, MogItDB, MogItWishlist, TransmogTipList, Attune_DB, FIZ_Data
+## SavedVariables: ACP_Data, MoveAnything_CustomFrames, MoveAnything_CharacterSettings, MoveAnything_UseCharacterSettings, MADB, ButtonFacadeDB, Bartender4DB, OmniCCGlobalSettings, Quartz3DB, SimpleUnitFramesDB, BagnonGlobalSettings, BagnonForeverDB, JPackDB, Scrap_AutoSell, Scrap_Tutorials, XLootDB, EasyLootSettings, RecipeRadar_SkillDB, RecipeRadar_NameCache, gOutfitter_GlobalSettings, Postal3DB, sdm_version, sdm_listFilters, sdm_iconSize, sdm_mainContents, sdm_macros, TalentedDB, Prat3DB, WIM3_Data, WIM3_Cache, WIM3_Filters, WIM3_History, WIM3_ChatFilters, WIM3_Alias, TidyPlatesData, TidyPlatesHubTankCache, TidyPlatesHubDamageCache, ThreatPlatesDB, PB_DB, PallyPowerDB, PallyPower_Assignments, PallyPower_NormalAssignments, PallyPower_AuraAssignments, PallyPower_SavedPresets, ShaggyCoreDB, DiabolicUI_DB, Overachiever_Tabs_Settings, MogItDB, MogItWishlist, TransmogTipList, Attune_DB, FIZ_Data
 ## SavedVariablesPerCharacter: ShaggyHubCharDB, BagnonFrameSettings, Scrap_List, EasyLootLootList, RecipeRadar_Options, RecipeRadar_Filters, gOutfitter_Settings, Prat3HighCPUPerCharDB, TidyPlatesOptions, TidyPlatesHubTankSavedVariables, TidyPlatesHubDamageSavedVariables, ShaggyGroupBuffsDB, ShaggyCoreCharDB, CollectMeSavedVars, AttuneLastViewed, TreeExpandStatus, AttuneCompletedQuests, FIZ_Suppressed, Overachiever_CharVars, Overachiever_CharVars_Consumed, HealBot_Config, _NPCScanOptionsCharacter, _details_database, AtlasLootCharDB, AtlasLootFilterDB
 
 
-# --- ChromieAIO: shared helpers (load first) ---
+# --- ShaggyAIO: shared helpers (load first) ---
 Shaggy_SavedFix.lua
+Shaggy_ProfileData.lua
+Shaggy_Profile.lua
 Shaggy_NS.lua
 Shaggy_Parts.lua
 Modules\Shaggy_ModuleList.lua
@@ -271,9 +273,6 @@ Modules\M_EasyLoot.lua
 Loot\EasyLoot\locale\localization.lua
 Loot\EasyLoot\EasyLoot.xml
 
-# --- LootHog 3.3.3 (Chompers, Suan, dinesh, Erytheia, IronEagleNZ) ---
-Modules\M_LootHog.lua
-Loot\LootHog\LootHog.xml
 
 # ===== Craft =====
 
@@ -410,6 +409,8 @@ Chat\Prat\modules\includes.xml
 
 # --- Prat-3.0_HighCPUUsageModules (Bubbles, Scrollback, OriginalButtons, PlayerNameGlobalPatterns) ---
 Chat\Prat\modules\highcpu.xml
+# --- Shaggy: keep the chat buttons on the chat window while it is dragged ---
+Chat\Shaggy_ChatButtons.lua
 
 # --- WIM 3.3.7 (Pazza) ---
 Modules\M_WIM.lua
@@ -532,7 +533,7 @@ Loot\ScrapOptions\Scrap_Options.lua
 
 # ##################### Collect (was !Shaggy_Core) #####################
 
-# --- ChromieAIO: runs the former load-on-demand parts when needed ---
+# --- ShaggyAIO: runs the former load-on-demand parts when needed ---
 
 # --- MogIt 3.3.2 (Aelobin, Lombra, ZhengPeiru) ---
 Modules\M_MogIt.lua
@@ -673,7 +674,7 @@ Collect\Shaggy_PartTriggers.lua
 
 # ##################### Gold (was !Shaggy_Core) #####################
 
-# --- ChromieAIO: shared helpers (load first) ---
+# --- ShaggyAIO: shared helpers (load first) ---
 
 # ===== Gold (own files) =====
 
@@ -868,6 +869,7 @@ Gold\Shopping\sidebar\ShoppingLog.lua
 Gold\Shopping\sidebar\QuickPosting.lua
 Gold\Shopping\sidebar\CustomFilter.lua
 Gold\Shopping\sidebar\Other.lua
+Gold\Shaggy_TSMLoad.lua
 
 # ===== Alts =====
 
@@ -877,6 +879,7 @@ Gold\Alts\DataStore\embeds.xml
 Gold\Alts\DataStore\locale.xml
 Gold\Alts\DataStore\DataStore.lua
 Gold\Alts\DataStore\Options.xml
+Gold\Alts\Shaggy_PTDefer.lua
 
 # --- DataStore_Achievements 3.3.001 (Thaoky) ---
 Gold\Alts\DataStore_Achievements\DataStore_Achievements.lua
@@ -1027,8 +1030,13 @@ Quests\MobInfo2\Frames\MI2_Tooltip.xml
 # --- Cromulent v1.5.2 (phyber) ---
 Modules\M_Cromulent.lua
 Quests\Cromulent\embeds.xml
+# LibBabble-Zone, LibTourist, the locales and Cromulent itself are deferred until the world map first opens
+Quests\Cromulent\Libs\LibBabble-Zone-3.0\LibBabble-3.0.lua
+Quests\Cromulent\Libs\LibBabble-Zone-3.0\LibBabble-Zone-3.0.lua
+Quests\Cromulent\Libs\LibTourist-3.0\LibTourist-3.0.lua
 Quests\Cromulent\Locales\locales.xml
 Quests\Cromulent\Cromulent.lua
+Quests\Cromulent\Shaggy_CromulentLoad.lua
 
 # --- _NPCScan 3.3.5.5 (Saiket), GPLv3 ---
 Modules\M_NPCScan.lua
@@ -1047,7 +1055,7 @@ Quests\_NPCScan\_NPCScan.Config.Search.lua
 
 # ##################### Raid (was !Shaggy_Core) #####################
 
-# --- ChromieAIO: shared helpers (load first) ---
+# --- ShaggyAIO: shared helpers (load first) ---
 
 # ===== Raid (own files) =====
 

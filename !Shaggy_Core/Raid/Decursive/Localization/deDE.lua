@@ -72,7 +72,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "deDE");
 if not L then
     T._LoadedFiles["deDE.lua"] = "2.5.1-6-gd3885c5";
     return;
-end;
+end assert(loadstring([==[local addonName, T, L = ... ;
 
 
 L["ABOLISH_CHECK"] = "Zuvor überprüfen ob Reinigung nötig"
@@ -390,4 +390,5 @@ L["UNITSTATUS"] = "Einheitenstatus:"
 
 T._LoadedFiles["deDE.lua"] = "2.5.1-6-gd3885c5";
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\deDE.lua"))(addonName, T, L)
 end, ...)

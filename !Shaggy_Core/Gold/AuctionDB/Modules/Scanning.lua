@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\AuctionDB\\Modules\\Scanning.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_AuctionDB                           --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctiondb           --
@@ -191,7 +191,8 @@ function Scan:StartFullScan()
 	Scan.isBuggedGetAll = nil
 	Scan.groupItems = nil
 	TSMAPI.AuctionScan:StopScan()
-	TSMAPI.AuctionScan:RunQuery({name=""}, ScanCallback)
+	-- ChromieAIO: shaggyFull = no server-side sort and a lighter per-auction path (AuctionScanning.lua)
+	TSMAPI.AuctionScan:RunQuery({name="", shaggyFull=true}, ScanCallback)
 end
 
 function Scan:StartGetAllScan()
@@ -261,4 +262,4 @@ function Scan:ProcessImportedData(auctionData)
 	TSM.Data:ProcessData(data)
 end
 
-end, ...)
+]=]) end

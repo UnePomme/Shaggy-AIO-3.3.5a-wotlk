@@ -1,7 +1,6 @@
-
-if GetLocale() ~= "zhCN" then
-    return
-end
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a zhCN client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").objectLookup, "zhCN", [=[
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -1717,3 +1716,4 @@ l10n.objectLookup["zhCN"] = {
 [211021] = "淡水牡蛎",
 [211023] = "生铁大锅",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupObjects\\zhCN.lua")

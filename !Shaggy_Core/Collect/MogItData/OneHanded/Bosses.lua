@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "OneHanded/Bosses.lua", [=[
 local n=MogIt.base.AddNPC
 n(3652,"Trigore the Lasher")
 n(3670,"Lord Pythas")
@@ -297,4 +298,4 @@ n(71543,"Immerseus")
 n(71859,"Earthbreaker Haromm")
 n(71865,"Garrosh Hellscream")
 n(72276,"Amalgam of Corruption")
-end, ...)
+]=]) end

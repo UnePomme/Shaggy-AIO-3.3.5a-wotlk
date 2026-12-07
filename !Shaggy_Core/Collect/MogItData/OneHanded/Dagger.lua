@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "OneHanded/Dagger.lua", [=[
 local i=MogIt.base.AddSlot("Dagger","!Shaggy_Collect_MogItOneHanded")
 --
 i(776,6452,"Vendetta",31,3,26,nil,nil,2,1,3,1,nil,761,1)
@@ -595,4 +596,4 @@ i(51868,64657,"Flesh-Carving Scalpel",264,4,80,nil,nil,3,1,3,1,36678,604,5)
 i(51910,64676,"Midnight Sun",264,4,80,nil,nil,3,2,3,1,nil,604,5)
 i(51939,64645,"Tel'thas,  Dagger of the Blood King",271,4,80,nil,nil,3,2,3,1,36597,604,5)
 i(51942,65104,"Stormfury,  Black Blade of the Betrayer",271,4,80,nil,nil,3,1,3,1,36597,604,5)
-end, ...)
+]=]) end

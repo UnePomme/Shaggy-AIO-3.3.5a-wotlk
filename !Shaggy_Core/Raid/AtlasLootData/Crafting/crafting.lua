@@ -1,4 +1,5 @@
-Shaggy_Module("AtlasLoot", function(...)
+-- ChromieAIO: AtlasLoot loot tables, kept as text and only compiled when a table from this part is first needed (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("AtlasLoot") then Shaggy_DeferSource("!Shaggy_Core_AtlasLoot_Crafting", "Raid/AtlasLootData/Crafting/crafting.lua", [=[
 local AL = LibStub("AceLocale-3.0"):GetLocale("AtlasLoot");
 local BabbleBoss = AtlasLoot_GetLocaleLibBabble("LibBabble-Boss-3.0")
 local BabbleFaction = AtlasLoot_GetLocaleLibBabble("LibBabble-Faction-3.0")
@@ -5650,4 +5651,4 @@ local MASTER = select(2, GetSpellInfo(28596));
 	};
 
 
-end, ...)
+]=]) end

@@ -3,7 +3,7 @@ Shaggy_Module("HealBot", function(...)
 -- Korean Locale
 -- Translation by SayClub
 
-if (GetLocale() == "koKR") then
+if (GetLocale() == "koKR") then assert(loadstring([=[
 	HEALBOT_DRUID = "드루이드";
 	HEALBOT_HUNTER = "사냥꾼";
 	HEALBOT_MAGE = "마법사";
@@ -567,5 +567,6 @@ if (GetLocale() == "koKR") then
 	HEALBOT_OPTIONS_ENABLELIBQH = "libQuickHealth 사용"
 	HEALBOT_VEHICLE = "탈것"
     HEALBOT_OPTIONS_UNIQUESPEC = "각 특성을 위한 고유 주문 저장"
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.kr.lua"))()
 end
 end, ...)

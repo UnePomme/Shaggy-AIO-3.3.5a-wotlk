@@ -71,7 +71,7 @@ function mog.base.DropdownTier1(self)
 		self.value.active = nil;
 		mog:SetModule(self.value,self.value.label);
 	else
-		self.value.loaded = true;	-- ChromieAIO: the item data is part of !Shaggy_Core now, already loaded
+		mog.base.LoadData();	-- ChromieAIO: the item data is part of !Shaggy_Core, compiled the first time it's needed
 		self.value.active = nil;
 		mog:SetModule(self.value,self.value.label);
 	end
@@ -239,14 +239,18 @@ local labels = {
 };
 mog.base.dataAddon = "!Shaggy_Core";
 mog.base.dataModules = addons;
--- ChromieAIO: the data files run after this file and fill the modules in; mark them loaded once MogIt starts
-local dataReady = CreateFrame("Frame")
-dataReady:RegisterEvent("PLAYER_LOGIN")
-dataReady:SetScript("OnEvent", function()
+-- ChromieAIO: the item data (Collect\MogItData, about 2.5 MB of Lua) is kept as text at login and only compiled
+-- and run the first time MogIt's window opens (or a data module is picked) - see Shaggy_DeferSource
+function mog.base.LoadData()
+	if mog.base.dataLoaded then return end
+	mog.base.dataLoaded = true
+	if Shaggy_LoadPart then Shaggy_LoadPart("!Shaggy_Core_MogItData") end
 	for _, name in ipairs(addons) do
 		if mog.modules[name] then mog.modules[name].loaded = true end
 	end
-end)
+	if mog.menu and mog.menu.active == mog.menu.modules and mog.menu.Rebuild then mog.menu:Rebuild(1) end
+end
+if mog.frame then mog.frame:HookScript("OnShow", mog.base.LoadData) end
 local _, _, _, _, dataLoadable = GetAddOnInfo(mog.base.dataAddon);
 
 for _, addon in ipairs(addons) do

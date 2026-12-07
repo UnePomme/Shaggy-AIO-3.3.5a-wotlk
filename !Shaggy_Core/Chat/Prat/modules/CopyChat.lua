@@ -261,7 +261,8 @@ Prat:SetModuleDefaults(module.name, {
     profile = {
         on  = true,
         showbutton = {["*"] = true},
-        copyformat = "plain"
+        copyformat = "plain",
+        recordLines = 200,   -- ChromieAIO: chat lines kept per window for the copy button
     }
 } )
 
@@ -284,6 +285,15 @@ Prat:SetModuleOptions(module.name, {
             type = "execute",
             order = 190,
             func = "MenuScrape"
+        },
+        recordLines = {
+            name = "Lines to copy",
+            desc = "How many of the latest chat lines (per chat window) the copy button gives you, up to 500. Lines are kept from the moment you log in or /reload.",
+            type = "range",
+            order = 192,
+            min = 50, max = 500, step = 10,
+            get = function() return module.db.profile.recordLines end,
+            set = function(info, v) module.db.profile.recordLines = v module:TrimHistory() end,
         },
         copyformat = {
             name = L["Copy Text Format"],
@@ -330,9 +340,48 @@ function module:OnModuleEnable()
 
     self:SecureHook("ChatFrame_OnHyperlinkShow")
     Prat.RegisterChatEvent(self, Prat.Events.FRAMES_UPDATED)
+    for k, v in pairs(Prat.Frames) do self:RecordFrame(v) end
+end
+
+--[[ ChromieAIO: keep the latest chat lines of each window (Lines to copy, up to 500), so the copy button
+     gives you the whole recent history instead of only the lines that fit on screen ]]
+local history = {}
+function module:RecordFrame(frame)
+    if not frame or history[frame] then return end
+    local t = {}
+    history[frame] = t
+    local function rec(text, r, g, b)
+        if type(text) ~= "string" or text == "" then return end
+        t[#t + 1] = { text, r, g, b }
+        local max = module.db.profile.recordLines or 200
+        while #t > max do tremove(t, 1) end
+    end
+    -- record what is really drawn: Prat keeps the window's own AddMessage in its hooks table
+    local hooks = Prat.Addon.hooks and Prat.Addon.hooks[frame]
+    if hooks and hooks.AddMessage then
+        local orig = hooks.AddMessage
+        hooks.AddMessage = function(f, text, r, g, b, ...)
+            rec(text, r, g, b)
+            return orig(f, text, r, g, b, ...)
+        end
+    else
+        hooksecurefunc(frame, "AddMessage", function(f, text, r, g, b) rec(text, r, g, b) end)
+    end
+end
+
+function module:TrimHistory()
+    local max = self.db.profile.recordLines or 200
+    for _, t in pairs(history) do
+        while #t > max do tremove(t, 1) end
+    end
+end
+
+function module:GetHistory(frame)
+    return history[frame]
 end
     
 function module:Prat_FramesUpdated(info, name, chatFrame, ...)
+    self:RecordFrame(chatFrame)
     local id = chatFrame:GetID()
     self.buttons[id] = self:MakeReminder(id)
     self:showbutton(id, self.db.profile.showbutton[1])
@@ -467,6 +516,25 @@ end
 
 
 function module:ScrapeChatFrame(frame, noshow)
+    -- ChromieAIO: the kept history (all of the latest lines), if there is one
+    local t = history[frame]
+    if t and #t > 0 then
+        wipe(self.lines)
+        for _, l in ipairs(t) do
+            table.insert(self.lines, self:GetFormattedLine(l[1], l[2] or 1, l[3] or 1, l[4] or 1))
+        end
+        self.str = table.concat(self.lines, "\n")
+        wipe(self.lines)
+        if not noshow then
+            if (self.copyformat and self.copyformat == "wowace") or self.db.profile.copyformat == "wowace" then
+                self.str = "[bgcolor=black]"..self.str.."[/bgcolor]"
+            end
+            PratCCText:SetText(L["ChatFrame"]..frame:GetName():gsub("ChatFrame", "")..L[" Text"].." ("..#t.." lines)")
+            PratCCFrameScrollText:SetText(self.str or "")
+            PratCCFrame:Show()
+        end
+        return
+    end
 --    smf = Prat.Addon:GetModule("SMFHax", true)
 --    if smf then
 --        self.twocolumn, smf.twocolumn = smf.twocolumn

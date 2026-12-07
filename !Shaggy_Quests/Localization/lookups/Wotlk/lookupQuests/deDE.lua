@@ -1,3 +1,6 @@
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a deDE client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").questLookup, "deDE", [=[
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -9302,3 +9305,4 @@ l10n.questLookup["deDE"] = {
 [70347] = {"Zorn (80) E", nil, nil},
 [70348] = {"Zorn (80) E", nil, nil},
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupQuests\\deDE.lua")

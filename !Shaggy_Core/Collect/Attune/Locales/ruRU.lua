@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "ruRU")
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1108,4 +1108,5 @@ Lang["O_2"] = "Это крошечная светящаяся красная т�
 Lang["O_3"] = "Святилище находится в конце коридора, который начинается с верхнего уровня Кольца Закона."
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\ruRU.lua"))(Lang)
 end, ...)

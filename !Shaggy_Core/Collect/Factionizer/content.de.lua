@@ -1,4 +1,5 @@
 Shaggy_Module("Factionizer", function(...)
+if GetLocale() == "deDE" then assert(loadstring([=[
 -- Deutsch (German)
 -------------------
 function FIZ_InitDeFactionGains()
@@ -1010,4 +1011,5 @@ function FIZ_InitDeFactionGains()
 	FIZ_AddInstance("The Ashen Verdict", 4, 8, "Icecrown Citadel 25 (bis Mark'gar)", 1005, false)
 end
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Factionizer\\content.de.lua"))() end
 end, ...)

@@ -28,6 +28,7 @@ local tinsert = table.insert
 local NewThread = ThreadLib.ThreadSimple
 
 local QUESTS_PER_YIELD = 24
+local FRAME_BUDGET_MS = 6 -- ShaggyAIO: time per frame before waiting for the next one
 
 --- Used to keep track of the active timer for CalculateAndDrawAll
 ---@type Ticker|nil
@@ -182,7 +183,12 @@ _CalculateAvailableQuests = function()
         _DrawAvailableQuest(questId)
     end
 
+    -- ShaggyAIO: it used to stop after every 24 quests and wait for the next frame. With about 10,000 WotLK quests
+    -- that is ~420 frames, so the map icons took 10-15 seconds to show up after login. Now it keeps going until it
+    -- has used a few milliseconds of the frame, then waits; the same work finishes in well under a second or two.
     local questCount = 0
+    local clock = debugprofilestop
+    local started = clock()
     for questId in pairs(questData) do
         _DrawQuestIfAvailable(questId)
 
@@ -190,7 +196,12 @@ _CalculateAvailableQuests = function()
         questCount = questCount + 1
         if questCount > QUESTS_PER_YIELD then
             questCount = 0
-            yield()
+            local now = clock()
+            if now < started then started = now end   -- another addon restarted the profiling clock
+            if now - started > FRAME_BUDGET_MS then
+                yield()
+                started = clock()
+            end
         end
     end
 end

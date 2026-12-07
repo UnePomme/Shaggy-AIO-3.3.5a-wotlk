@@ -1,4 +1,5 @@
-Shaggy_Module("AtlasLoot", function(...)
+-- ChromieAIO: AtlasLoot loot tables, kept as text and only compiled when a table from this part is first needed (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("AtlasLoot") then Shaggy_DeferSource("!Shaggy_Core_AtlasLoot_BurningCrusade", "Raid/AtlasLootData/BurningCrusade/burningcrusade.lua", [=[
 local AL = LibStub("AceLocale-3.0"):GetLocale("AtlasLoot");
 local BabbleBoss = AtlasLoot_GetLocaleLibBabble("LibBabble-Boss-3.0")
 local BabbleZone = AtlasLoot_GetLocaleLibBabble("LibBabble-Zone-3.0")
@@ -5507,4 +5508,4 @@ local BabbleZone = AtlasLoot_GetLocaleLibBabble("LibBabble-Zone-3.0")
 		{ 25, 30722, "", "=q4=Ethereum Nexus-Reaver", "=ds=#h2#, #w1#", "", "16.0%"};
 		{ 26, 30724, "", "=q4=Barrel-Blade Longrifle", "=ds=#w5#", "", "20.0%"};
 	};
-end, ...)
+]=]) end

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Core\\Prices.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -457,4 +457,4 @@ function TSMAPI:GetCustomPriceSourceValue(itemString, key)
 	if not func then return end
 	return func(itemString)
 end
-end, ...)
+]=]) end

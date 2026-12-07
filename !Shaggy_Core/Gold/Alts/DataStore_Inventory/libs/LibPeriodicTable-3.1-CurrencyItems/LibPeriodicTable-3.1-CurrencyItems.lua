@@ -1,4 +1,5 @@
-Shaggy_Module("Altoholic", function(...)
+-- ChromieAIO: PeriodicTable data, kept as text until DataStore first looks something up (Gold\Alts\Shaggy_PTDefer.lua)
+if Shaggy_ModuleIsOn("Altoholic") then Shaggy_DeferSource("!Shaggy_Core_PTData", "Gold/Alts/DataStore_Inventory/libs/LibPeriodicTable-3.1-CurrencyItems/LibPeriodicTable-3.1-CurrencyItems.lua", [=[
 -- (c) 2007 Nymbia.  see LGPLv2.1.txt for full details.
 --DO NOT MAKE CHANGES TO THIS FILE BEFORE READING THE WIKI PAGE REGARDING CHANGING THESE FILES
 if not LibStub("LibPeriodicTable-3.1", true) then error("PT3 must be loaded before data") end
@@ -46,4 +47,4 @@ LibStub("LibPeriodicTable-3.1"):AddData("CurrencyItems", gsub("$Rev: 293 $", "(%
 	["CurrencyItems.Wintergrasp Mark of Honor"]="44891:15,44892:15,44893:15,44894:15,44895:15,44896:15,44897:15,44898:15,44899:15,44900:15,46071:15,46072:15,46073:15,46074:15,46075:15,46076:15,46077:15,46078:15,46079:15,46080:15,48974:15,48975:15,48976:15,48977:15,48978:15,48979:15,48980:15,48981:15,48982:15,48999:15,49000:15,44912:25,44914:25,46081:25,46082:25,46083:25,46084:25,46085:25,46086:25,46087:25,46088:25,51568:25,51569:25,51570:25,51571:25,44901:40,44902:40,44903:40,44904:40,44905:40,44906:40,44907:40,44908:40,44909:40,44910:40,46057:40,46058:40,46059:40,46060:40,46061:40,46062:40,46063:40,46064:40,46065:40,46066:40,48983:40,48987:40,48988:40,48990:40,48991:40,48992:40,48993:40,48994:40,48997:40,48998:40,51572:40,51573:40,51574:40,51575:40,51576:40,51577:40,51578:40,51579:40,51580:40,51581:40",
 })
 
-end, ...)
+]=]) end

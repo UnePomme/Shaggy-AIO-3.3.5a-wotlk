@@ -1,7 +1,6 @@
-
-if GetLocale() ~= "ptBR" then
-    return
-end
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a ptBR client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").objectLookup, "ptBR", [=[
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -2067,3 +2066,4 @@ l10n.objectLookup["ptBR"] = {
 [211022] = "Grouselha de Yoon",
 [211023] = "Panela de Ferro Fundido",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupObjects\\ptBR.lua")

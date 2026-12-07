@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Colours.lua", [=[
 local c=MogIt.base.AddColours
 c(20813,"7F6300","311E00","995F4B")
 c(25658,"003910","9B7F6A","724712")
@@ -2582,4 +2583,4 @@ c(120313,"000000","37423E","697068")
 c(120439,"2C1A10","794A12","4C3664")
 c(117732,"1C150F","672E11","686350")
 c(108749,"281D1B","534E4B","A2201E")
-end, ...)
+]=]) end

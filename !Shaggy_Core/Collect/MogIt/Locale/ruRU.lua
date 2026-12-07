@@ -1,5 +1,5 @@
 Shaggy_Module("MogIt", function(...)
-if GetLocale() ~= "ruRU" then return end;
+if GetLocale() ~= "ruRU" then return end assert(loadstring([=[;
 local MogIt,mog = "MogIt", MogIt_Private;
 local L = mog.L;
 
@@ -112,4 +112,5 @@ L["Wishlist"] = "Список желаний" -- Needs review
 L["Wishlist profile"] = "Профиль списка желаний" -- Needs review
 L["You have this item."] = "У вас есть этот предмет" -- Needs review
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\MogIt\\Locale\\ruRU.lua"))()
 end, ...)

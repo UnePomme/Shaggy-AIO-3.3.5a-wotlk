@@ -72,7 +72,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "ruRU");
 if not L then
     T._LoadedFiles["ruRU.lua"] = "2.5.1-6-gd3885c5";
     return;
-end;
+end assert(loadstring([==[local addonName, T, L = ... ;
 
 L["ABOLISH_CHECK"] = "Проверять на наличие Устранения яда/болезни перед лечением"
 L["ABOUT_AUTHOREMAIL"] = "E-mail автора"
@@ -388,4 +388,5 @@ L["UNITSTATUS"] = "Состояние: "
 
 T._LoadedFiles["ruRU.lua"] = "2.5.1-6-gd3885c5";
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\ruRU.lua"))(addonName, T, L)
 end, ...)

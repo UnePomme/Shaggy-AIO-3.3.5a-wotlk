@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_AuctionDB/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_AuctionDB", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 L["A full auction house scan will scan every item on the auction house but is far slower than a GetAll scan. Expect this scan to take several minutes or longer."] = "전체 검색은 경매장 내의 모든 아이템을 검색하지만 GetAll 검색보다는 훨씬 느립니다. 이 검색은 몇 분 정도 또는 그 이상의 시간이 소요됩니다."
 L["A GetAll scan is the fastest in-game method for scanning every item on the auction house. However, there are many possible bugs on Blizzard's end with it including the chance for it to disconnect you from the game. Also, it has a 15 minute cooldown."] = "GetAll 검색은 게임 내에서 경매장의 모든 아이템을 검색하기 위한 가장 빠른 검색 방법입니다. 하지만 블리자드 쪽에 많은 버그가 존재하며 게임의 접속이 끊길 가능성도 있습니다. 또한, 15분의 쿨다운이 존재합니다." -- Needs review
@@ -91,4 +91,5 @@ L["You can filter the results by item subtype by using this dropdown. For exampl
 L["You can filter the results by item type by using this dropdown. For example, if you want to search for all herbs, you would select \"Trade Goods\" in this dropdown and \"Herbs\" as the subtype filter."] = "이 드롭다운을 사용하여 아이템 유형을 필터링할 수 있습니다. 예를 들어 모든 약초를 검색하고자 한다면, 이 드롭다운에서 \\\"직업 용품\\\"을 선택하고 하위 아이템 유형 필터에서 \\\"약초\\\"를 선택합니다." -- Needs review
 L["You can use this page to lookup an item or group of items in the AuctionDB database. Note that this does not perform a live search of the AH."] = "이 페이지에서 AuctionDB의 데이터베이스에 있는 아이템 또는 아이템 그룹을 살펴보실 수 있습니다. 경매장의 실시간 검색을 실행하지는 않는다는 점을 명심하기 바랍니다."
  
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\AuctionDB\\Locale\\koKR.lua"))(L)
 end, ...)

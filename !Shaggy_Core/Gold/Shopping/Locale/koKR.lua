@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Shopping/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Shopping", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["Action"] = "경매" -- Needs review
 L["Added '%s' to your favorite searches."] = "'%s'을(를) 즐겨찾기 검색에 추가합니다." -- Needs review
@@ -154,4 +154,5 @@ L["What to set the default undercut to when posting items with Shopping."] = "�
 L["When in destroy mode, you simply enter a target item (ink/pigment, enchanting mat, gem, etc) into the search box to search for everything you can destroy to get that item."] = "추출 모드에서는 간단히 대상 아이템(잉크/안료, 마법부여 재료, 보석, 기타)을 검색 상자에 입력하면 이러한 아이템으로 추출될 수 있는 모든 아이템을 검색할 수 있습니다." -- Needs review
 L["When in normal mode, you may run simple and filtered searches of the auction house."] = "일반 모드에서는 간단하고 필터링 된 경매장 검색을 수행할 수 있습니다." -- Needs review
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Shopping\\Locale\\koKR.lua"))(L)
 end, ...)

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Hands.lua", [=[
 local i=MogIt.base.AddSlot("Hands","!Shaggy_Collect_MogItMail")
 --
 i(718,6844,"Scalemail Gloves",22,1,17,nil,nil,1,nil,nil,4,nil,nil,nil)
@@ -485,4 +486,4 @@ i(51827,65032,"Stormbringer Gloves",264,4,80,nil,nil,3,nil,nil,1,36789,604,5)
 i(51926,64823,"Handgrips of Frost and Sleet",264,4,80,nil,nil,3,nil,nil,1,36855,604,5)
 i(51979,52164,"Earthbound Grips",64,3,58,nil,nil,3,nil,nil,1,nil,nil,nil)
 i(51980,52164,"Earthbound Handgrips",35,3,35,nil,nil,3,nil,nil,1,nil,nil,nil)
-end, ...)
+]=]) end

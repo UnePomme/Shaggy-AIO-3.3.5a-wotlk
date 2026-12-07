@@ -4,7 +4,7 @@ Shaggy_Module("Bartender4", function(...)
 -- http://www.wowace.com/projects/bartender4/localization/ ;¶
 
 local L = LibStub("AceLocale-3.0"):NewLocale("Bartender4", "frFR")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["ActionBar Paging"] = "Page d'actions"
 L["Alignment"] = "Alignement"
@@ -263,4 +263,5 @@ L["You have to exit the vehicle in order to be able to change the Vehicle UI set
 L["Zoom"] = "Zoom"
 
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\UI\\Bartender4\\locale\\frFR.lua"))(L)
 end, ...)

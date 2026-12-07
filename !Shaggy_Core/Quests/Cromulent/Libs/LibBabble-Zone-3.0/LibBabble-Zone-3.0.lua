@@ -1,4 +1,5 @@
-Shaggy_Module("Cromulent", function(...)
+-- ChromieAIO: kept as text and only run the first time the world map opens (Shaggy_CromulentLoad.lua)
+if Shaggy_ModuleIsOn("Cromulent") then Shaggy_DeferSource("!Shaggy_Core_Cromulent", "Quests/Cromulent/Libs/LibBabble-Zone-3.0/LibBabble-Zone-3.0.lua", [=[
 --[[
 Name: LibBabble-Zone-3.0
 Revision: $Rev: 287 $
@@ -2554,4 +2555,4 @@ else
 	error(("%s: Locale %q not supported"):format(MAJOR_VERSION, GAME_LOCALE))
 end
 
-end, ...)
+]=]) end

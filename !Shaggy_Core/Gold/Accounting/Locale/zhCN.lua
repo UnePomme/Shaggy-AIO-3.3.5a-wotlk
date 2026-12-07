@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Accounting/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Accounting", "zhCN")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["Accounting has not yet collect enough information for this tab. This is likely due to not having recorded enough data points or not seeing any significant fluctuations (over 1k gold) in your gold on hand."] = "Accounting还没有为这个标签收集到足够的信息。这可能是由于没有足够的数据点或是您的持有金币量没有大幅波动(1000G以上)。"
 L["Activity Type"] = "活动类别"
@@ -155,4 +155,5 @@ NOTE: There is no confirmation.]=] ] = [=[您可以使用以下的选项来清�
 注意: 此操作无确认提示。]=]
 L["YY/MM/DD HH:MM"] = "年/月/日 小时:分钟"
  
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Accounting\\Locale\\zhCN.lua"))(L)
 end, ...)

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Shopping\\sidebar\\Sidebar.lua", [=[
 local TSM = Shaggy_NS("!Shaggy_Core/Gold/Shopping")
 local Sidebar = TSM:NewModule("Sidebar", "AceEvent-3.0")
 local L = LibStub("AceLocale-3.0"):GetLocale("TradeSkillMaster_Shopping") -- loads the localization table
@@ -81,4 +81,4 @@ function Sidebar:GetCurrentPage()
 		return "other"
 	end
 end
-end, ...)
+]=]) end

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "TwoHanded/Polearm.lua", [=[
 local i=MogIt.base.AddSlot("Polearm","!Shaggy_Collect_MogItTwoHanded")
 --
 i(1406,5638,"Pearl-encrusted Spear",21,2,20,nil,nil,2,nil,2,nil,nil,nil,nil)
@@ -141,4 +142,4 @@ i(51022,64382,"Hersir's Greatspear",251,4,80,nil,nil,3,nil,2,1,37970,604,3)
 i(51480,65382,"Wrathful Gladiator's Pike",264,4,80,nil,nil,3,nil,2,2,nil,nil,nil)
 i(51481,65648,"Wrathful Gladiator's Halberd",277,4,80,nil,nil,3,nil,2,2,nil,nil,nil)
 i(51857,64379,"Hersir's Greatspear",264,4,80,nil,nil,3,nil,2,1,37970,604,5)
-end, ...)
+]=]) end

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Cloth/Legs.lua", [=[
 local i=MogIt.base.AddSlot("Legs","!Shaggy_Collect_MogItCloth")
 --
 i(39,9892,"Recruit's Pants",1,0,1,nil,nil,1,nil,nil,4,nil,nil,nil)
@@ -551,4 +552,4 @@ i(51539,65283,"Wrathful Gladiator's Felweave Trousers",270,4,80,nil,256,3,nil,ni
 i(51777,64255,"Leggings of the Refracted Mind",251,4,80,nil,nil,3,nil,nil,1,36789,604,3)
 i(51823,64200,"Leggings of the Refracted Mind",264,4,80,nil,nil,3,nil,nil,1,36789,604,5)
 i(51882,64311,"Kilt of Untreated Wounds",264,4,80,nil,nil,3,nil,nil,1,36626,604,5)
-end, ...)
+]=]) end

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Data\\ItemData.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -31,4 +31,4 @@ TSMAPI.SOULBOUND_MATS = {
 	-- ["item:98619:0:0:0:0:0:0"] = true, -- Celestial Cloth
 	-- ["item:98617:0:0:0:0:0:0"] = true, -- Hardened Magnificent Hide
 }
-end, ...)
+]=]) end

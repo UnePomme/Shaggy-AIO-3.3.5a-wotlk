@@ -76,7 +76,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "koKR");
 if not L then
     T._LoadedFiles["koKR.lua"] = "2.5.1-6-gd3885c5";
     return;
-end;
+end assert(loadstring([==[local addonName, T, L = ... ;
 
 L["ABOLISH_CHECK"] = "해제 전 \"해제 주문\" 검사"
 L["ABOUT_AUTHOREMAIL"] = "제작자 이메일"
@@ -385,4 +385,5 @@ L["UNITSTATUS"] = "상태: "
 
 T._LoadedFiles["koKR.lua"] = "2.5.1-6-gd3885c5";
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\koKR.lua"))(addonName, T, L)
 end, ...)

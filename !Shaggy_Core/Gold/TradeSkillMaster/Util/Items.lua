@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Util\\Items.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --          http://www.curse.com/addons/wow/tradeskillmaster_warehousing          --
@@ -198,4 +198,4 @@ function TSMAPI:IsSoulbound(bag, slot)
 	resultsCache[slotID].lastUpdate = GetTime()
 	return resultsCache[slotID].soulbound
 end
-end, ...)
+]=]) end

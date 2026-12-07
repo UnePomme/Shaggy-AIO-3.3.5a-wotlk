@@ -11,8 +11,9 @@ local currentThemeName = ""
 local activespec = "primary"
 local useAutohide = false
 
-local defaultPrimaryTheme = "Neon/|cFFFF4400Damage"
-local defaultSecondaryTheme = "Neon/|cFF3782D1Tank"
+-- ChromieAIO: Threat Plates is the pack's theme (was Neon Damage / Neon Tank)
+local defaultPrimaryTheme = "Threat Plates"
+local defaultSecondaryTheme = "Threat Plates"
 
 local function SetAutoHide(option)
 	useAutoHide = option

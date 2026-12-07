@@ -1,6 +1,6 @@
 Shaggy_Module("TidyPlates", function(...)
 local L = LibStub("AceLocale-3.0"):NewLocale("TidyPlatesThreat", "ruRU", false)
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 -- translated by: SorenMills#3894
 
@@ -468,4 +468,5 @@ L["Presences"] = "Власти"
 L["Shapeshifts"] = "Формы"
 L["Auras"] = "Ауры"
 L["Stances"] = "Стойки"
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Plates\\ThreatPlates\\Locales\\ruRU.lua"))(L)
 end, ...)

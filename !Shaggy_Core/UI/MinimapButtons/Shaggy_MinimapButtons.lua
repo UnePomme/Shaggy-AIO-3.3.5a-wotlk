@@ -127,7 +127,6 @@ local SETTINGS = {
 	{ id = "XLoot", name = "XLoot", slash = { "/xloot" }, icon = "INV_Misc_Bag_07",
 		open = function() return XLoot and XLoot.opts and Shaggy_OpenAce2Options("XLoot", XLoot.opts, XLoot) end },
 	{ id = "EasyLoot", name = "EasyLoot", slash = { "/easyloot", "/el" }, arg = "options", icon = "INV_Misc_Dice_01" },
-	{ id = "LootHog", name = "LootHog", slash = { "/loothog", "/lh" }, arg = "options", icon = "INV_Misc_Dice_02" },
 	{ id = "AHDepositFix", name = "AH Deposit Fix", icon = "INV_Misc_Coin_03",
 		help = "Works by itself at the Auction House: shows the right deposit when you post an auction." },
 	{ ui = true, id = "RecipeRadar", name = "Recipe Radar", slash = { "/radar", "/reciperadar", "/rr" }, icon = "INV_Scroll_03", match = { "reciperadar" } },
@@ -577,7 +576,7 @@ local function ShowAbout()
 		close:SetPoint("TOPRIGHT", -6, -6)
 		local sf = CreateFrame("ScrollFrame", "ShaggyAboutScroll", about, "UIPanelScrollFrameTemplate")
 		sf:SetPoint("TOPLEFT", 20, -46)
-		sf:SetPoint("BOTTOMRIGHT", -40, 44)
+		sf:SetPoint("BOTTOMRIGHT", -40, 66)
 		local child = CreateFrame("Frame", nil, sf)
 		child:SetWidth(390) child:SetHeight(10)
 		sf:SetScrollChild(child)
@@ -587,7 +586,7 @@ local function ShowAbout()
 		about.text:SetJustifyH("LEFT")
 		about.child = child
 		local foot = about:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
-		foot:SetPoint("BOTTOMLEFT", 22, 22)
+		foot:SetPoint("BOTTOMLEFT", 22, 46)
 		foot:SetText("Grey = switched off. Turn modules on or off in the Shaggy Hub (/shub).")
 		local hub = CreateFrame("Button", nil, about, "UIPanelButtonTemplate")
 		hub:SetWidth(110) hub:SetHeight(22)
@@ -808,6 +807,9 @@ end)
 
 SLASH_SHAGGYMINIMAP1 = "/smm"
 SlashCmdList["SHAGGYMINIMAP"] = function(msg)
+	-- /smm perf and /smm perf detail: the Hub's login-time reports
+	local m = (msg or ""):lower():gsub("^%s+", "")
+	if m:match("^perf") and SlashCmdList["SHAGGYHUB"] then SlashCmdList["SHAGGYHUB"](m) return end
 	db = db or DB()
 	if (msg or ""):lower():match("^%s*check") then
 		-- every module that is on should be reachable from the list: its own button, or a settings line

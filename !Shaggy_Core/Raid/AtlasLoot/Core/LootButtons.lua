@@ -35,8 +35,21 @@ end
 -- Item OnEnter
 -- Called when a loot item is moused over
 --------------------------------------------------------------------------------
+-- ChromieAIO: the full-screen world map hides UIParent, and these tooltips are children of UIParent,
+-- so on the Atlas map overlay they "showed" invisibly. Move them onto the world map while UIParent is hidden.
+local function AtlasLoot_FixTooltipParent()
+    local parent = UIParent:IsVisible() and UIParent or WorldMapFrame;
+    for _, tip in ipairs({ AtlasLootTooltip, ShoppingTooltip1, ShoppingTooltip2 }) do
+        if tip and tip:GetParent() ~= parent then
+            tip:SetParent(parent);
+            tip:SetFrameStrata("TOOLTIP");
+        end
+    end
+end
+
 function AtlasLootItem_OnEnter()
     local isItem;
+    AtlasLoot_FixTooltipParent();
     AtlasLootTooltip:ClearLines();
     for i=1, 30, 1 do
         if (getglobal("AtlasLootTooltipTextRight"..i) ~= nil) then

@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Auctioning/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Auctioning", "ptBR")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["2 to 12 hrs"] = "2h á 12hrs" -- Needs review
 L["30min to 2hrs"] = "30min à 2hrs" -- Needs review
@@ -273,4 +273,5 @@ L["Your auction has not been undercut."] = "Seu leilão não foi cortado."
 L["Your Buyout"] = "Sua Oferta" -- Needs review
 L["You've been undercut."] = "Você foi cortado."
  
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Auctioning\\locale\\ptBR.lua"))(L)
 end, ...)

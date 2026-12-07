@@ -1,4 +1,5 @@
-Shaggy_Module("AtlasLoot", function(...)
+-- ChromieAIO: AtlasLoot loot tables, kept as text and only compiled when a table from this part is first needed (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("AtlasLoot") then Shaggy_DeferSource("!Shaggy_Core_AtlasLoot_OriginalWoW", "Raid/AtlasLootData/OriginalWoW/originalwow.lua", [=[
 local AL = LibStub("AceLocale-3.0"):GetLocale("AtlasLoot");
 local BabbleBoss = AtlasLoot_GetLocaleLibBabble("LibBabble-Boss-3.0")
 local BabbleFaction = AtlasLoot_GetLocaleLibBabble("LibBabble-Faction-3.0")
@@ -6208,4 +6209,4 @@ local BabbleFaction = AtlasLoot_GetLocaleLibBabble("LibBabble-Faction-3.0")
 		{ 16, 18704, "", "=q4=Mature Blue Dragon Sinew", "=ds=#m3# =q1=(#c2#)", "", "51.56%"};
 		{ 17, 18714, "", "=q4=Ancient Sinew Wrapped Lamina", "=q1=#m4#: =ds=#m14# #w19#"};
 	};
-end, ...)
+]=]) end

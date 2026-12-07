@@ -4,7 +4,7 @@ Shaggy_Module("Bartender4", function(...)
 -- http://www.wowace.com/projects/bartender4/localization/ ;¶
 
 local L = LibStub("AceLocale-3.0"):NewLocale("Bartender4", "esMX")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["ActionBar Paging"] = "ActionBar Paging"
 -- L["Alignment"] = "Alignment"
@@ -265,4 +265,5 @@ Example: [form:1]9;0]=] ]==]
 -- L["Zoom"] = "Zoom"
 
 
+]===], "@Interface\\AddOns\\!Shaggy_Core\\UI\\Bartender4\\locale\\esMX.lua"))(L)
 end, ...)

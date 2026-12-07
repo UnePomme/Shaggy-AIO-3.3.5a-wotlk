@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Plate/Head.lua", [=[
 local i=MogIt.base.AddSlot("Head","!Shaggy_Collect_MogItPlate")
 --
 i(7922,16093,"Steel Plate Helm",43,3,40,nil,nil,2,nil,nil,5,nil,nil,2)
@@ -461,4 +462,4 @@ i(51470,65270,"Wrathful Gladiator's Ornamented Headcover",270,4,80,nil,2,3,nil,n
 i(51476,65270,"Wrathful Gladiator's Scaled Helm",270,4,80,nil,2,3,nil,nil,2,nil,nil,nil)
 i(51543,65253,"Wrathful Gladiator's Plate Helm",270,4,80,nil,1,3,nil,nil,2,nil,nil,nil)
 i(51924,64594,"Deathspeaker Zealot's Helm",264,4,80,nil,nil,3,nil,nil,1,36855,604,5)
-end, ...)
+]=]) end

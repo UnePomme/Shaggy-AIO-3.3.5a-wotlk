@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Ranged/Wand.lua", [=[
 local i=MogIt.base.AddSlot("Wand","!Shaggy_Collect_MogItRanged")
 --
 i(4547,21016,"Gnomish Zapper",40,2,35,nil,nil,3,nil,nil,3,666,16,nil)
@@ -276,4 +277,4 @@ i(51532,65369,"Wrathful Gladiator's Baton of Light",264,4,80,nil,nil,3,nil,nil,2
 i(51553,64358,"Lana'thel's Bloody Nail",251,4,80,nil,nil,3,nil,nil,1,37955,604,3)
 i(51838,64358,"Lana'thel's Bloody Nail",264,4,80,nil,nil,3,nil,nil,1,37955,604,5)
 i(51852,64995,"Wand of Ruby Claret",264,4,80,nil,nil,3,nil,nil,1,37970,604,5)
-end, ...)
+]=]) end

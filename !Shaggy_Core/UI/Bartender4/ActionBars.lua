@@ -68,6 +68,7 @@ function BT4ActionBars:OnEnable()
 		self.playerclass = select(2, UnitClass("player"))
 		self.actionbars = {}
 
+		self.creating = true   -- ShaggyAIO: bindings are assigned once below, not again while bar 1 is built
 		for i=1,10 do
 			local config = self.db.profile.actionbars[i]
 			if config.enabled then
@@ -77,6 +78,7 @@ function BT4ActionBars:OnEnable()
 			end
 		end
 
+		self.creating = nil
 		first = nil
 	end
 
@@ -150,7 +152,7 @@ function BT4ActionBars:UpdateButtons(force)
 end
 
 function BT4ActionBars:ReassignBindings()
-	if InCombatLockdown() then return end
+	if InCombatLockdown() or self.creating then return end
 	if not self.actionbars or not self.actionbars[1] then return end
 	local frame = self.actionbars[1]
 	ClearOverrideBindings(frame)
@@ -162,6 +164,9 @@ function BT4ActionBars:ReassignBindings()
 		end
 	end
 
+	-- ShaggyAIO: only write the bindings file when an old binding was actually renamed. It used to be saved
+	-- (written to disk) twice at every login, and again on every UPDATE_BINDINGS.
+	local renamed
 	for i = 1, 120 do
 		-- rename old bindings from <buttonname>Secure to only <buttonname>
 		local button, real_button = ("CLICK BT4Button%dSecure:LeftButton"):format(i), ("BT4Button%d"):format(i)
@@ -170,10 +175,13 @@ function BT4ActionBars:ReassignBindings()
 			local key = select(k, GetBindingKey(button))
 			if key and key ~= "" then
 				SetBindingClick(key, real_button, "LeftButton")
+				renamed = true
 			end
 		end
 	end
-	SaveBindings(GetCurrentBindingSet() or 1)
+	if renamed then
+		SaveBindings(GetCurrentBindingSet() or 1)
+	end
 end
 
 -- Creates a new bar object based on the id and the specified config

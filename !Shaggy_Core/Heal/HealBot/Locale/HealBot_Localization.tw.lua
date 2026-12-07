@@ -7,7 +7,7 @@ Shaggy_Module("HealBot", function(...)
 -- URL: http://healbot.alturl.com (or  http://look4me.endoftheinternet.org/hb/)
 --
 
-if (GetLocale() == "zhTW") then
+if (GetLocale() == "zhTW") then assert(loadstring([=[
 
 -------------------
 -- Compatibility --
@@ -589,5 +589,6 @@ HEALBOT_OPTIONS_UNIQUESPEC      = "為每個按鈕儲存獨特的法術技能"
 HEALBOT_WORDS_ERROR		= "錯誤"
 HEALBOT_SPELL_NOT_FOUND         = "找不到法術" --check
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.tw.lua"))()
 end
 end, ...)

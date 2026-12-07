@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\GUI\\GroupTree.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -372,4 +372,4 @@ function TSMAPI:CreateGroupTree(parent, module, label, isGroupBox)
 
 	return st
 end
-end, ...)
+]=]) end

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Other/Misc.lua", [=[
 local i=MogIt.base.AddSlot("Misc","!Shaggy_Collect_MogItOther")
 --
 i(2808,3947,"Torch of Holy Flame",29,1,19,nil,nil,3,1,5,nil,nil,nil,nil)
@@ -51,4 +52,4 @@ i(45992,58716,"Jeweled Fishing Pole",200,3,70,nil,nil,3,nil,1,nil,nil,nil,nil)
 i(46069,58809,"Alliance Lance",1,1,77,nil,nil,3,2,2,nil,nil,nil,nil)
 i(46070,58873,"Horde Lance",1,1,77,nil,nil,3,2,2,nil,nil,nil,nil)
 i(46106,59115,"Argent Lance",1,1,75,nil,nil,3,2,2,nil,nil,nil,nil)
-end, ...)
+]=]) end

@@ -7,7 +7,7 @@ local BI = LibStub("LibBabble-Inventory-3.0"):GetLookupTable()
 local BZ = LibStub("LibBabble-Zone-3.0"):GetLookupTable()
 local BF = LibStub("LibBabble-Faction-3.0"):GetLookupTable()
 
-if GetLocale() ~= "zhTW" then return end
+if GetLocale() ~= "zhTW" then return end assert(loadstring([=[local addonName, addon, L, BI, BZ, BF = ... 
 
 local WHITE		= "|cFFFFFFFF"
 local GREEN		= "|cFF00FF00"
@@ -536,4 +536,5 @@ addon.Suggestions = {
 }
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Alts\\Altoholic\\Suggestions_zhTW.lua"))(addonName, addon, L, BI, BZ, BF)
 end, ...)

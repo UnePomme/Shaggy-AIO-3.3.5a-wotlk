@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Feet.lua", [=[
 local i=MogIt.base.AddSlot("Feet","!Shaggy_Collect_MogItMail")
 --
 i(287,7002,"Scalemail Boots",22,1,17,nil,nil,1,nil,nil,4,nil,nil,nil)
@@ -421,4 +422,4 @@ i(53119,65259,"Boots of Divided Being",258,4,80,nil,nil,3,nil,nil,1,39863,609,3)
 i(53127,64822,"Returning Footfalls",271,4,80,nil,nil,3,nil,nil,1,39863,609,4)
 i(54558,65259,"Boots of Divided Being",271,4,80,nil,nil,3,nil,nil,1,39863,609,5)
 i(54577,64822,"Returning Footfalls",284,4,80,nil,nil,3,nil,nil,1,39863,609,6)
-end, ...)
+]=]) end

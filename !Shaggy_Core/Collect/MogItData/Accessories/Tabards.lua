@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Accessories/Tabards.lua", [=[
 local i=MogIt.base.AddSlot("Tabard","!Shaggy_Collect_MogItAccessories")
 --
 i(5976,20621,"Guild Tabard",1,1,nil,nil,nil,1,nil,nil,4,nil,nil,nil)
@@ -74,4 +75,4 @@ i(49054,61013,"Tabard of Conquest",75,3,nil,2,nil,3,nil,nil,6,3957,nil,nil)
 i(49086,58700,"Relentless Gladiator's Tabard",80,4,0,nil,nil,3,nil,nil,nil,nil,nil,nil)
 i(51534,58691,"Wrathful Gladiator's Tabard",80,4,0,nil,nil,3,nil,nil,4,nil,nil,nil)
 i(52252,65733,"Tabard of the Lightbringer",80,4,80,nil,nil,2,nil,nil,3,24919,604,nil)
-end, ...)
+]=]) end

@@ -18,9 +18,6 @@ Shaggy_Loot collects loot and vendor tweaks for the ChromieAIO pack. All origina
 ## EasyLoot (`EasyLoot/`)
 - Version 1.7.0.0 by **Zaman**. Automatic need/greed/pass rules. Change: version number written in (it was read from its old `.toc`).
 
-## LootHog (`LootHog/`)
-- Version 3.3.3 by **Chompers, Suan, dinesh, Erytheia, IronEagleNZ**. Tracks /random rolls. Code unchanged; key binding moved to the shared `Bindings.xml`.
-
 ## Load-on-demand parts (separate folders)
 - `!Shaggy_Loot_ScrapMerchant` (was Scrap_Merchant) and `!Shaggy_Loot_ScrapOptions` (was Scrap_Options), by Jaliborc, GPLv3. Renamed; load calls and art paths updated to match.
 

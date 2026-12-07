@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\AuctionDB\\Modules\\data.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_AuctionDB                           --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctiondb           --
@@ -224,4 +224,4 @@ function Data:CalculateMarketValue(records)
 	
 	return correctedMean
 end
-end, ...)
+]=]) end

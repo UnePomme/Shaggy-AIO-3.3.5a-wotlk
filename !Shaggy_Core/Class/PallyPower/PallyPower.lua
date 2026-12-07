@@ -1596,7 +1596,7 @@ function PallyPower:UpdateLayout()
 		autob:ClearAllPoints()
 		autob:SetPoint(pointOpposite, self.Header, "CENTER", 0, offset)
 		autob:SetAttribute("type", "spell")
-		if self:GetNumUnits() > 0 and not self.opt.disabled and PP_IsPally and (self.opt.autobuff.autobutton or self.opt.hideClassButtons) then
+		if self:GetNumUnits() > 0 and not self.opt.disabled and PP_IsPally and (self.opt.autobuff.autobutton or self.opt.hideClassButtons or self.opt.display.noClassButtons) then
 			autob:Show()
 			offset = offset - y
 		else
@@ -1678,7 +1678,7 @@ function PallyPower:UpdateLayout()
  		autob:ClearAllPoints()
 		autob:SetPoint(point, self.Header, "CENTER", ox, oy)
 		autob:SetAttribute("type", "spell")
-		if self:GetNumUnits() > 0 and not self.opt.disabled and PP_IsPally and (self.opt.autobuff.autobutton or self.opt.hideClassButtons) then
+		if self:GetNumUnits() > 0 and not self.opt.disabled and PP_IsPally and (self.opt.autobuff.autobutton or self.opt.hideClassButtons or self.opt.display.noClassButtons) then
 			autob:Show()
 		else
 			autob:Hide()
@@ -1768,10 +1768,16 @@ function PallyPower:UpdateLayout()
 					cButton:SetAttribute("_onhide", nil)
 				end
 	  		end
-	  		if not self.opt.hideClassButtons then
+	  		if not self.opt.hideClassButtons and not self.opt.display.noClassButtons then
 	  			cButton:Show()
 	  		end
 			cButton:SetAttribute("Display", 1)
+			-- ChromieAIO: "Hide Class Buttons" - never shown, not even when hovering the Auto Buff button
+			-- (Display 0 keeps the hover scripts from showing it); the Auto/Seal/Aura buttons stay
+			if self.opt.display.noClassButtons then
+				cButton:SetAttribute("Display", 0)
+				cButton:Hide()
+			end
 			cButton:SetAttribute("classID", classIndex)
 			cButton:SetAttribute("type1", "spell")
 			cButton:SetAttribute("type2", "spell")

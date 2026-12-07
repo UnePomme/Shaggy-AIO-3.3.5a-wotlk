@@ -1,6 +1,6 @@
 Shaggy_Module("Details", function(...)
 local L = LibStub("AceLocale-3.0"):NewLocale("Details", "esES") 
-if not L then return end 
+if not L then return end assert(loadstring([=[local L = ...  
 
 L["ABILITY_ID"] = "ID de habilitad"
 L["STRING_"] = ""
@@ -1304,4 +1304,5 @@ L["STRING_WELCOME_5"] = "Tiempo efectivo: "
 -- L["STRING_WINDOW1ATACH_DESC"] = ""
 L["STRING_YES"] = "S\195\173"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Details\\locales\\Details-esES.lua"))(L)
 end, ...)

@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "esES")
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1108,4 +1108,5 @@ Lang["O_2"] = "Es un pequeño punto rojo en el suelo\nen frente las puertas de A
 Lang["O_3"] = "El santuario está ubicado al final de un corredor\nque comienza en el nivel superior del Anillo de la Ley."
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\esES.lua"))(Lang)
 end, ...)

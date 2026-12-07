@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Shopping\\sidebar\\Other.lua", [=[
 local TSM = Shaggy_NS("!Shaggy_Core/Gold/Shopping")
 local L = LibStub("AceLocale-3.0"):GetLocale("TradeSkillMaster_Shopping") -- loads the localization table
 
@@ -190,7 +190,7 @@ function private.DisenchantSearchCallback(event, ...)
 		local filter = ...
 		local maxPrice
 		for _, itemString in ipairs(filter.items) do
-			local deValue = TSMAPI:ModuleAPI("TradeSkillMaster", "deValue", itemString)
+			local deValue = (TSMAPI:ModuleAPI("TradeSkillMaster", "deValue", itemString) or 0) * (TSM.db.global.maxDeSearchPercent or 1)
 			maxPrice = maxPrice and max(maxPrice, deValue) or deValue
 		end
 		return maxPrice
@@ -198,8 +198,10 @@ function private.DisenchantSearchCallback(event, ...)
 		local itemString, auctionItem = ...
 		local deValue = TSMAPI:ModuleAPI("TradeSkillMaster", "deValue", itemString)
 		if not deValue then return end
+		-- ChromieAIO: honour "Max Disenchant Search Percent" here too (it was only used to pick the items to scan)
+		local limit = deValue * (TSM.db.global.maxDeSearchPercent or 1)
 		auctionItem:FilterRecords(function(record)
-			return (record:GetItemBuyout() or 0) >= deValue
+			return (record:GetItemBuyout() or 0) >= limit
 		end)
 		auctionItem:SetMarketValue(deValue)
 		return auctionItem
@@ -270,4 +272,4 @@ function private.SniperScanCallback(event, itemString, auctionItem)
 	end
 end
 
-end, ...)
+]=]) end

@@ -4,7 +4,7 @@ Shaggy_Module("Quartz", function(...)
 -- http://www.wowace.com/projects/quartz/localization/ ;¶
 
 local L = LibStub("AceLocale-3.0"):NewLocale("Quartz3", "deDE")
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 L["15 seconds"] = "15 Sekunden"
 L["1 minute"] = "1 Minute"
@@ -331,4 +331,5 @@ L["X"] = "X Achse"
 L["Y"] = "Y Achse"
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\UI\\Quartz\\locale\\deDE.lua"))(L)
 end, ...)

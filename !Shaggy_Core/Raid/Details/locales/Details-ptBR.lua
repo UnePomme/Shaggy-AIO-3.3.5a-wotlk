@@ -1,6 +1,6 @@
 Shaggy_Module("Details", function(...)
 local L = LibStub("AceLocale-3.0"):NewLocale("Details", "ptBR") 
-if not L then return end 
+if not L then return end assert(loadstring([=[local L = ...  
 
 L["ABILITY_ID"] = "id da habilidade"
 L["STRING_"] = ""
@@ -1491,4 +1491,5 @@ L["STRING_YES"] = "Sim"
 
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Details\\locales\\Details-ptBR.lua"))(L)
 end, ...)

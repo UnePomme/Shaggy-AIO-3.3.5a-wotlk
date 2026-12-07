@@ -1,4 +1,5 @@
-Shaggy_Module("Cromulent", function(...)
+-- ChromieAIO: kept as text and only run the first time the world map opens (Shaggy_CromulentLoad.lua)
+if Shaggy_ModuleIsOn("Cromulent") then Shaggy_DeferSource("!Shaggy_Core_Cromulent", "Quests/Cromulent/Libs/LibTourist-3.0/LibTourist-3.0.lua", [=[
 --[[
 Name: LibTourist-3.0
 Revision: $Rev: 98 $
@@ -3514,4 +3515,4 @@ do
 	PLAYER_LEVEL_UP(Tourist)
 end
 
-end, ...)
+]=]) end

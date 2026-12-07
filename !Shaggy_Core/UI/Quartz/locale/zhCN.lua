@@ -4,7 +4,7 @@ Shaggy_Module("Quartz", function(...)
 -- http://www.wowace.com/projects/quartz/localization/ ;¶
 
 local L = LibStub("AceLocale-3.0"):NewLocale("Quartz3", "zhCN")
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 L["15 seconds"] = "15秒"
 L["1 minute"] = "1分钟"
@@ -331,4 +331,5 @@ L["X"] = "X 值"
 L["Y"] = "Y 值"
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\UI\\Quartz\\locale\\zhCN.lua"))(L)
 end, ...)

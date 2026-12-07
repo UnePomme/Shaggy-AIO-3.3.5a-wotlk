@@ -1,4 +1,5 @@
-Shaggy_Module("Cromulent", function(...)
+-- ChromieAIO: kept as text and only run the first time the world map opens (Shaggy_CromulentLoad.lua)
+if Shaggy_ModuleIsOn("Cromulent") then Shaggy_DeferSource("!Shaggy_Core_Cromulent", "Quests/Cromulent/Libs/LibBabble-Zone-3.0/LibBabble-3.0.lua", [=[
 -- LibBabble-3.0 is hereby placed in the Public Domain
 -- Credits: ckknight
 local LIBBABBLE_MAJOR, LIBBABBLE_MINOR = "LibBabble-3.0", 2
@@ -292,4 +293,4 @@ function LibBabble:New(namespace, minor)
 	return module
 end
 
-end, ...)
+]=]) end

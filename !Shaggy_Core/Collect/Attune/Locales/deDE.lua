@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "deDE")
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1411,4 +1411,5 @@ Lang["O_3"] = "Der Schrein befindet sich am Ende eines Korridors,\nder auf der o
 Lang["O_189311"] = "|cFFFFFFFFDer fleischgebundene Foliant|r\n|cFF808080Startet eine neue Quest|r\n\nDas Buch ist auf dem Boden in der Gruft,\nNeben dem Nekrolord (78.3, 52.3).\n\nWenn du die Quest hast: Raus da\nsonst wirst du überrannt vom Respwan"
 Lang["Flesh-bound Tome"] = "Der fleischgebundene Foliant"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\deDE.lua"))(Lang)
 end, ...)

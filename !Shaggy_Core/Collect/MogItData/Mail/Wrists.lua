@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Mail/Wrists.lua", [=[
 local i=MogIt.base.AddSlot("Wrist","!Shaggy_Collect_MogItMail")
 --
 i(1182,6852,"Brass-studded Bracers",10,1,6,1,nil,3,nil,nil,3,88,30,nil)
@@ -378,4 +379,4 @@ i(51376,65238,"Wrathful Gladiator's Wristguards of Dominance",264,4,80,nil,68,3,
 i(51914,64824,"Icecrown Rampart Bracers",264,4,80,nil,nil,3,nil,nil,1,nil,604,5)
 i(51929,65034,"Coldwraith Bracers",264,4,80,nil,nil,3,nil,nil,1,36612,604,5)
 i(51981,51414,"Earthbound Wristguards",55,3,55,nil,nil,3,nil,nil,1,nil,nil,nil)
-end, ...)
+]=]) end

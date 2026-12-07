@@ -1,7 +1,7 @@
 Shaggy_Module("Factionizer", function(...)
 -- Русский (Russian)
 --------------------
-if (GetLocale() == "ruRU") then
+if (GetLocale() == "ruRU") then assert(loadstring([=[
 FIZ_TXT = {}
 
 -- Binding names
@@ -202,6 +202,7 @@ FIZ_TXT.elements.name.FIZ_SupressOriginalGainBox	= FIZ_TXT.suppressOriginalGain
 FIZ_TXT.elements.tip.FIZ_SupressOriginalGainBox		= "Включение этого параметра позволит не отображать стандартные сообщени о росте репутации.\r\nИмеет смысл включать, если включен предыдущий пункт."
 FIZ_TXT.elements.name.FIZ_ShowPreviewRepBox		= FIZ_TXT.showPreviewRep
 FIZ_TXT.elements.tip.FIZ_ShowPreviewRepBox		= "Включите этот параметр, чтобы показать репутацию которую можно получить путем сдачи пунктов и завершия квестов в окне репутации."
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Factionizer\\localization.ru.lua"))()
 end
 
 end, ...)

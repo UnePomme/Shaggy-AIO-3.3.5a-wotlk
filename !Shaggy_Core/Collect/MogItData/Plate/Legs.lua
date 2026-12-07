@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Plate/Legs.lua", [=[
 local i=MogIt.base.AddSlot("Legs","!Shaggy_Collect_MogItPlate")
 --
 i(7921,16092,"Heavy Mithril Pants",45,2,40,nil,nil,2,nil,nil,5,nil,nil,2)
@@ -487,4 +488,4 @@ i(51817,64595,"Legplates of Aetheric Strife",264,4,80,nil,nil,3,nil,nil,1,36853,
 i(51854,64595,"Battle-Maiden's Legguards",264,4,80,nil,nil,3,nil,nil,1,37970,604,5)
 i(51895,64595,"Deathforged Legplates",264,4,80,nil,nil,3,nil,nil,1,37813,604,5)
 i(51928,64667,"Corrupted Silverplate Leggings",264,4,80,nil,nil,3,nil,nil,1,36612,604,5)
-end, ...)
+]=]) end

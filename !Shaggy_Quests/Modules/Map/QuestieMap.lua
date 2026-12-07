@@ -305,7 +305,16 @@ function QuestieMap.ProcessQueue()
     end
 
     local scaleValue = QuestieMap.GetScaleValue()
-    for _ = 1, math.min(24, math.max(#mapDrawQueue, #minimapDrawQueue)) do
+    -- ShaggyAIO: it used to draw 24 icons every 0.2 s (120 a second), so after login the icons trickled in for
+    -- 10-15 seconds. Now it keeps drawing for up to a few milliseconds per tick (at least 24 icons, as before).
+    local clock, started, drawn = debugprofilestop, debugprofilestop(), 0
+    while next(mapDrawQueue) or next(minimapDrawQueue) do
+        drawn = drawn + 1
+        if drawn > 24 then
+            local now = clock()
+            if now < started then started = now end   -- another addon restarted the profiling clock
+            if now - started > 8 then break end
+        end
         local mapDrawCall = tremove(mapDrawQueue, 1);
         if mapDrawCall then
             local frame = mapDrawCall[2];
@@ -326,14 +335,18 @@ function QuestieMap.ProcessQueue()
             QuestieMap.utils:SetDrawOrder(frame);
         end
 
-        mapDrawCall[2]._loaded = true
-        if mapDrawCall[2]._needsUnload then
-            mapDrawCall[2]:Unload()
+        if mapDrawCall then
+            mapDrawCall[2]._loaded = true
+            if mapDrawCall[2]._needsUnload then
+                mapDrawCall[2]:Unload()
+            end
         end
 
-        minimapDrawCall[2]._loaded = true
-        if minimapDrawCall[2]._needsUnload then
-            minimapDrawCall[2]:Unload()
+        if minimapDrawCall then
+            minimapDrawCall[2]._loaded = true
+            if minimapDrawCall[2]._needsUnload then
+                minimapDrawCall[2]:Unload()
+            end
         end
     end
 end

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Plate/Chest.lua", [=[
 local i=MogIt.base.AddSlot("Chest","!Shaggy_Collect_MogItPlate")
 --
 i(7930,8719,"Heavy Mithril Breastplate",46,2,41,nil,nil,2,nil,nil,5,nil,nil,2)
@@ -480,4 +481,4 @@ i(51541,65251,"Wrathful Gladiator's Plate Chestpiece",270,4,80,nil,1,3,nil,nil,2
 i(51861,64658,"Chestplate of Septic Stitches",264,4,80,nil,nil,3,nil,nil,1,36678,604,5)
 i(51902,64592,"Blade-Scored Carapace",264,4,80,nil,nil,3,nil,nil,1,37813,604,5)
 i(51917,64787,"Ghoul Commander's Cuirass",264,4,80,nil,nil,3,nil,nil,1,36855,604,5)
-end, ...)
+]=]) end

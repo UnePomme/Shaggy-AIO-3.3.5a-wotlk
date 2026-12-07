@@ -726,6 +726,8 @@ function HealBot_ToolTip_ShowHoT(hbGUID)
 end
 
 function HealBot_ToolTip_SetTooltipPos()
+    -- ShaggyAIO: keep the whole tooltip on screen (it ran off the edge next to bars near a screen edge)
+    HealBot_Tooltip:SetClampedToScreen(true);
     HealBot_Tooltip:ClearAllPoints();
     if HealBot_Config.TooltipPos>1 then
         top = HealBot_Action:GetTop();

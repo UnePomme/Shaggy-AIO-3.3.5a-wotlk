@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\GUI\\GUI.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --                http://www.curse.com/addons/wow/tradeskill-master               --
@@ -337,4 +337,4 @@ function TSM:ResetFrames()
 	-- explicitly reset bankui since it can't easily use TSMAPI:CreateMovableFrame
 	TSM:ResetBankUIFramePosition()
 end
-end, ...)
+]=]) end

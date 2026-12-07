@@ -186,6 +186,8 @@ function PerfMod:SetupOptions()
 						name = "Hover the bar for bandwidth and addon memory. Unlock Bartender (/bt unlock) to move it." },
 				},
 			},
+			-- the standard Bartender "Positioning" tab: anchor, exact X / Y, centre buttons, reset
+			position = Bartender4.Bar.prototype:GetOptionObject().table.position,
 		}
 		self.disabledoptions = { general = { type = "group", name = "General Settings", cmdInline = true, order = 1, args = { enabled = enabled } } }
 		self.options = { order = 106, type = "group", name = "Performance (fps / ms)", desc = "Frame rate and latency counter", childGroups = "tab" }

@@ -6,7 +6,7 @@ Shaggy_Module("HealBot", function(...)
 -- CHINESE --
 -------------
 
-if (GetLocale() == "zhCN") then
+if (GetLocale() == "zhCN") then assert(loadstring([=[
 
 -------------------
 -- Compatibility --
@@ -589,5 +589,6 @@ HEALBOT_OPTIONS_TEXTALIGNMENT   = "文本调整"
 HEALBOT_OPTIONS_ENABLELIBQH     = "启用libQuickHealth"
 HEALBOT_VEHICLE                 = "载具"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.cn.lua"))()
 end
 end, ...)

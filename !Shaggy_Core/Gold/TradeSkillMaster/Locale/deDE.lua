@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkill-Master/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster", "deDE")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 L["Act on Scan Results"] = "Anwenden auf die Suchergebnisse" -- Needs review
 L["A custom price of %s for %s evaluates to %s."] = "Ein benutzerdefinierter Preis von %s für %s ergibt %s."
@@ -625,4 +625,5 @@ L["You currently don't have any groups setup. Type '/tsm' and click on the 'Trad
 L["You have closed the bankui. Use '/tsm bankui' to view again."] = "Du hast die BankUI geschlosse. Gib '/tsm bankui' ein um sie wieder anzuzeigen."
 -- L["You have successfully completed this guide. If you require further assistance, visit out our website:"] = ""
 
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\TradeSkillMaster\\Locale\\deDE.lua"))(L)
 end, ...)

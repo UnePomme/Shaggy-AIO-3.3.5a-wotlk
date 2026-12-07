@@ -1,4 +1,5 @@
-Shaggy_Module("Altoholic", function(...)
+-- ChromieAIO: PeriodicTable data, kept as text until DataStore first looks something up (Gold\Alts\Shaggy_PTDefer.lua)
+if Shaggy_ModuleIsOn("Altoholic") then Shaggy_DeferSource("!Shaggy_Core_PTData", "Gold/Alts/DataStore_Crafts/libs/LibPeriodicTable-3.1-TradeskillResultMats/LibPeriodicTable-3.1-TradeskillResultMats.lua", [=[
 -- (c) 2007 Nymbia.  see LGPLv2.1.txt for full details.
 --DO NOT MAKE CHANGES TO THIS FILE BEFORE READING THE WIKI PAGE REGARDING CHANGING THESE FILES
 if not LibStub("LibPeriodicTable-3.1", true) then error("PT3 must be loaded before data") end
@@ -54,4 +55,4 @@ LibStub("LibPeriodicTable-3.1"):AddData("TradeskillResultMats", gsub("$Rev: 293 
 	["TradeskillResultMats.Reverse.Tailoring.Spellfire"]="21881:21846x2;21847x4;21848x4,21884:21846x10;21847x12;21848x16,24271:21846x4;21847x8;21848x14",
 })
 
-end, ...)
+]=]) end

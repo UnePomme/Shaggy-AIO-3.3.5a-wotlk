@@ -72,7 +72,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "frFR");
 if not L then 
     T._LoadedFiles["frFR.lua"] = "2.5.1-6-gd3885c5";
     return;
-end
+end assert(loadstring([==[local addonName, T, L = ... 
 
 L["ABOLISH_CHECK"] = "Voir si \"Abolir\" sur la cible avant de guérir"
 L["ABOUT_AUTHOREMAIL"] = "CONTACTER L'AUTEUR"
@@ -392,4 +392,5 @@ L["UNITSTATUS"] = "Statut de l'unité : "
 T._LoadedFiles["frFR.lua"] = "2.5.1-6-gd3885c5";
 
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\frFR.lua"))(addonName, T, L)
 end, ...)

@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Other/Shield.lua", [=[
 local i=MogIt.base.AddSlot("Shield","!Shaggy_Collect_MogItOther")
 --
 i(1168,30993,"Skullflame Shield",59,4,54,nil,nil,2,nil,4,1,nil,nil,nil)
@@ -491,4 +492,4 @@ i(51533,65582,"Wrathful Gladiator's Shield Wall",270,4,80,nil,nil,3,nil,4,2,nil,
 i(51791,64415,"Lost Pavise of the Blue Flight",251,4,80,nil,nil,3,nil,4,1,36853,604,3)
 i(51812,64417,"Lost Pavise of the Blue Flight",264,4,80,nil,nil,3,nil,4,1,36853,604,5)
 i(51909,64410,"Neverending Winter",264,4,80,nil,nil,3,nil,4,1,nil,604,5)
-end, ...)
+]=]) end

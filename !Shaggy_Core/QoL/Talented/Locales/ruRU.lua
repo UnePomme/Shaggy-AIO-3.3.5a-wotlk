@@ -1,6 +1,6 @@
 Shaggy_Module("Talented", function(...)
 local L =  LibStub:GetLibrary("AceLocale-3.0"):NewLocale("Talented", "ruRU")
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 L[" (alt)"] = " (альт)"
 L["%d/%d"] = "%d/%d"
@@ -91,4 +91,5 @@ L["View the Current spec in the Talented frame."] = "Просмотреть те
 L["WARNING: Talented has detected that its talent data is outdated. Talented will work fine for your class for this session but may have issue with other classes. You should update Talented if you can."] = "Внимание: Talented обнаружил что его данные по талантам устарели. Он будет продолжать работать для вашего класса в данной сессии, но, возможно, проблема с другими классами. Вы должны обновить Talented если есть возможность."
 L["You can edit the name of the template here. You must press the Enter key to save your changes."] = "Здесь вы можете изменить название шаблона. Для сохранения изменений нажмите Enter."
 L["You have %d talent |4point:points; left"] =  "У вас осталось %d |4очко:очков; талантов"
+]=], "@Interface\\AddOns\\!Shaggy_Core\\QoL\\Talented\\Locales\\ruRU.lua"))(L)
 end, ...)

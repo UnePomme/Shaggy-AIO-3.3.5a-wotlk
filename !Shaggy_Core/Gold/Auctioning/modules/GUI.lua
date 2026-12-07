@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Auctioning\\modules\\GUI.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Auctioning                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctioning          --
@@ -956,4 +956,4 @@ function GUI:HideSelectionFrame()
 	TSMAPI.AuctionScan:StopScan()
 	TSM.Reset:Hide()
 end
-end, ...)
+]=]) end

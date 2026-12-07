@@ -1,7 +1,6 @@
-if GetLocale() ~= "frFR" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a frFR client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").itemLookup, "frFR", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -36750,3 +36749,4 @@ l10n.itemLookup["frFR"] = {
 [54860] = "Fusée de tourisme X-53",
 [56806] = "Mini Thor",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupItems\\frFR.lua")

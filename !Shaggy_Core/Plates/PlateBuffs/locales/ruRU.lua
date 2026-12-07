@@ -1,7 +1,7 @@
 Shaggy_Module("PlateBuffs", function(...)
 local folder, core = "PlateBuffs", Shaggy_NS("!Shaggy_Core/Plates/PlateBuffs")
 local L = LibStub("AceLocale-3.0"):NewLocale(folder, "ruRU")
-if not L then return end
+if not L then return end assert(loadstring([==[local folder, core, L = ... 
 
 
 L["Check SpellID"] = "Проверка SpellID"
@@ -140,4 +140,5 @@ L["Who"] = "Кто"
 L["sizes: 9, 10, 12, 13, 14, 16, 20"] = "размеры: 9, 10, 12, 13, 14,16, 20"
 L["spells to show by default"] = "заклинания, которые будут показываться по умолчанию"
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Plates\\PlateBuffs\\locales\\ruRU.lua"))(folder, core, L)
 end, ...)

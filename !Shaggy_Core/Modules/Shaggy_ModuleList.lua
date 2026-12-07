@@ -13,7 +13,6 @@ Shaggy_ModuleList = {
 	{ id = "Scrap", name = "Scrap", cat = "Bags & Loot", kb = 30, desc = "Sells junk" },
 	{ id = "XLoot", name = "XLoot", cat = "Bags & Loot", kb = 565, desc = "Loot window" },
 	{ id = "EasyLoot", name = "EasyLoot", cat = "Bags & Loot", kb = 80, desc = "Auto need/greed rules" },
-	{ id = "LootHog", name = "LootHog", cat = "Bags & Loot", kb = 232, desc = "Roll tracker" },
 	{ id = "AHDepositFix", name = "AH Deposit Fix", cat = "Professions", kb = 2, desc = "Auction house deposit fix" },
 	{ id = "RecipeRadar", name = "Recipe Radar", cat = "Professions", kb = 1050, desc = "Recipes sold by vendors" },
 	{ id = "ProfessionCapper", name = "Profession Capper", cat = "Professions", kb = 180, desc = "Profession leveling guide" },

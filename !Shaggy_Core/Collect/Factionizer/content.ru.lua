@@ -1,4 +1,5 @@
 Shaggy_Module("Factionizer", function(...)
+if GetLocale() == "ruRU" then assert(loadstring([=[
 -- Russian (Русский)
 -------------------
 	function FIZ_InitRuFactionGains()
@@ -797,4 +798,5 @@ Shaggy_Module("Factionizer", function(...)
 		-- todo: add details
 	end
 	
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Factionizer\\content.ru.lua"))() end
 end, ...)

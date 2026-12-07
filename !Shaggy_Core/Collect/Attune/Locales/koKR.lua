@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "koKR")
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1411,4 +1411,5 @@ Lang["O_3"] = "법륜의 상층부에서 시작되는 회랑 끝에 있는 신�
 Lang["O_189311"] = "|cFFFFFFFF살점달린 고서|r\n|cFF808080퀘스트 시작 아이템|r\n\n강령군주 아마리온 (78.3, 52.3) 옆에\n묘지 바닥에 보면 책이 있습니다.\n\n퀘스트를 받으면 바로 탈출하세요.\n묘지 안에 몹들이 재생성되어 당신을 공격합니다."
 Lang["Flesh-bound Tome"] = "살점달린 고서"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\koKR.lua"))(Lang)
 end, ...)

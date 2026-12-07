@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Auctioning\\modules\\ScanUtil.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Auctioning                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctioning          --
@@ -199,4 +199,4 @@ function Scan:GetPlayerLowestBuyout(auctionItem, operation)
 
 	return buyout
 end
-end, ...)
+]=]) end

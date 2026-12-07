@@ -1,6 +1,6 @@
 Shaggy_Module("HealBot", function(...)
 
-if (GetLocale() == "esES") then
+if (GetLocale() == "esES") then assert(loadstring([=[
 
 ---------------------------------------------
 -- SPANISH
@@ -843,6 +843,7 @@ HEALBOT_WORD_PRIORITY = "Prioridad"
 HEALBOT_VISIBLE_RANGE = "Dentro de 100 metros"
 HEALBOT_SPELL_RANGE = "Dentro del rango del hechizo"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.es.lua"))()
 end
 
 

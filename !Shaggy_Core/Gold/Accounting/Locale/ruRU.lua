@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Accounting/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Accounting", "ruRU")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["Accounting has not yet collect enough information for this tab. This is likely due to not having recorded enough data points or not seeing any significant fluctuations (over 1k gold) in your gold on hand."] = ""
 L["Activity Type"] = "Вид активности"
@@ -153,4 +153,5 @@ NOTE: There is no confirmation.]=] ] = [=[Используйте настрой�
 ВНИМАНИЕ: действие без подтверждения.]=]
 L["YY/MM/DD HH:MM"] = "ГГ/ММ/ДД ЧЧ:ММ"
  
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Accounting\\Locale\\ruRU.lua"))(L)
 end, ...)

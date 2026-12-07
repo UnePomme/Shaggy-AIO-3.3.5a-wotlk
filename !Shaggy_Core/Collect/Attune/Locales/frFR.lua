@@ -3,7 +3,7 @@ Shaggy_Module("Attune", function(...)
 local Lang = LibStub("AceLocale-3.0"):NewLocale("Attune", "frFR");
 if (not Lang) then
 	return;
-end
+end assert(loadstring([=[local Lang = ... 
 
 
 -- INTERFACE
@@ -1419,4 +1419,5 @@ Lang["Flesh-bound Tome"] = "Tome relié de chair"
 -- ç : \195\167                                    œ : \197\147
 -- Ä : \195\132   Ö : \195\150   Ü : \195\156    ß : \195\159
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Collect\\Attune\\Locales\\frFR.lua"))(Lang)
 end, ...)

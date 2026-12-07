@@ -1,7 +1,6 @@
-if GetLocale() ~= "zhTW" then
-    return
-end
-
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a zhTW client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").itemLookup, "zhTW", [=[
 -- - @type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -36750,3 +36749,4 @@ l10n.itemLookup["zhTW"] = {
 [54860] = "X-53型觀光火箭",
 [56806] = "迷你雷神",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupItems\\zhTW.lua")

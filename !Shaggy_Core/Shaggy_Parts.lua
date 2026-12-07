@@ -6,6 +6,8 @@
 --   Shaggy_PartInfo(name)    like GetAddOnInfo: name, title, notes, enabled, loadable
 --   Shaggy_LoadWith(name, blizzardAddon)   run when that Blizzard window loads (was "LoadWith")
 --   Shaggy_OnPartLoaded(name, func)        call func right after the part has run
+--   Shaggy_DeferSource(name, label, text)  a part kept as plain text: it is not even compiled at login
+--                                          (reading a long string costs almost nothing), only when it runs
 if not Shaggy_Parts then
 	Shaggy_Parts = {}
 	local function get(name)
@@ -17,6 +19,15 @@ if not Shaggy_Parts then
 
 	function Shaggy_Defer(name, fn) local p = get(name) p.chunks[#p.chunks + 1] = fn end
 	function Shaggy_OnPartLoaded(name, fn) local p = get(name) p.after[#p.after + 1] = fn end
+	function Shaggy_DeferSource(name, label, src)
+		local p = get(name)
+		p.chunks[#p.chunks + 1] = function(...)
+			local fn, err = loadstring(src, "@Interface\\AddOns\\!Shaggy_Core\\" .. (label or name))
+			src = nil
+			if not fn then error(err, 0) end
+			return fn(...)
+		end
+	end
 
 	function Shaggy_LoadPart(name)
 		local p = Shaggy_Parts[name]

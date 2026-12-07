@@ -1,7 +1,6 @@
-
-if GetLocale() ~= "esES" then
-    return
-end
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a esES client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").objectLookup, "esES", [=[
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -2125,3 +2124,4 @@ l10n.objectLookup["esES"] = {
 [211022] = "Grubayas de Yoon",
 [211023] = "Olla de acero sólido",
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupObjects\\esES.lua")

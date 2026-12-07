@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\AuctionDB\\TradeSkillMaster_AuctionDB.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_AuctionDB                           --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctiondb           --
@@ -550,4 +550,4 @@ function TSM:GetMinBuyout(itemID)
 	TSM:DecodeItemData(itemID)
 	return TSM.data[itemID].minBuyout
 end
-end, ...)
+]=]) end

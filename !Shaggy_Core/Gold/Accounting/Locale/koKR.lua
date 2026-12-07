@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Accounting/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Accounting", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([==[local L = ... 
 
 L["Accounting has not yet collect enough information for this tab. This is likely due to not having recorded enough data points or not seeing any significant fluctuations (over 1k gold) in your gold on hand."] = "회계는 아직 이 탭을 표시하기 위한 충분한 정보를 수집하지 못했습니다. 이는 충분한 양의 데이터를 기록하지 못했거나 충분한 골드(1000 골드 이상)의 흐름이 없었기 때문입니다." -- Needs review
 L["Activity Type"] = "활동 유형"
@@ -151,4 +151,5 @@ L[ [=[You can use the options below to clear old data. It is recommened to occas
 NOTE: There is no confirmation.]=] ] = "오래된 데이터를 삭제하려면 아래의 옵션을 사용하세요. Accounting의 원활한 동작을 위해 가끔 오래된 데이터를 삭제하시기 바랍니다. 드롭다운에서 오래된 데이터가 삭제될 최소 일자를 선택하시고 버튼을 클릭하세요.\\n\\n중요: 확인 메시지 없이 바로 삭제됩니다." -- Needs review
 L["YY/MM/DD HH:MM"] = "년/월/일 시:분" -- Needs review
  
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Accounting\\Locale\\koKR.lua"))(L)
 end, ...)

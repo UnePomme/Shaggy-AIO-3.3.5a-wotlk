@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\TradeSkillMaster\\Util\\Delay.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                                TradeSkillMaster                                --
 --          http://www.curse.com/addons/wow/tradeskillmaster_warehousing          --
@@ -182,4 +182,4 @@ TSMAPI:CreateTimeDelay(0.1, function()
 		-- This MUST be at the end for this file since RegisterForTracing uses TSMAPI:CreateTimeDelay() which is defined in this file.
 		TSMAPI:RegisterForTracing(private, "TradeSkillMaster.Delay_private")
 	end)
-end, ...)
+]=]) end

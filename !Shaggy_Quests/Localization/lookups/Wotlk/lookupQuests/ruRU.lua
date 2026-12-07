@@ -1,3 +1,6 @@
+-- ShaggyAIO: this language's names, kept as text. It is only compiled on a ruRU client, or if Questie's
+-- language is set to it (Localization\Shaggy_LazyLookups.lua); everyone else skips it almost for free.
+Shaggy_QuestieLazy(QuestieLoader:ImportModule("l10n").questLookup, "ruRU", [=[
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
 
@@ -9308,3 +9311,4 @@ l10n.questLookup["ruRU"] = {
 [78752] = {"Доказательство смерти: руна титанов – протокол \"Гамма\"", nil, nil},
 [78753] = {"Доказательство смерти: угрозы безопасности Азерота", nil, nil},
 }
+]=], "@Interface\\AddOns\\!Shaggy_Quests\\Localization\\lookups\\Wotlk\\lookupQuests\\ruRU.lua")

@@ -1213,6 +1213,12 @@ function TidyPlatesThreat:StartUp()
 	if not self.db.char.welcome then
 		self.db.char.welcome = true
 		if ((TidyPlatesOptions.primary ~= "Threat Plates") and (TidyPlatesOptions.secondary ~= "Threat Plates")) then
+			-- ChromieAIO: Threat Plates is the pack's nameplate theme, so set it without asking (this runs at
+			-- login, before Tidy Plates loads its theme, so no reload is needed). The old question is kept below.
+			TidyPlatesOptions.primary = "Threat Plates"
+			TidyPlatesOptions.secondary = "Threat Plates"
+		end
+		if false then
 			local spec = TidyPlatesThreat:dualSpec()
 			StaticPopupDialogs["SetToThreatPlates"] = {
 				text = "Tidy Plates: |cff89F559Threat Plates|r" .. L[":\n----------\nWould you like to \nset your theme to |cff89F559Threat Plates|r?\n\nClicking '|cff00ff00Yes|r' will set you to Threat Plates & reload UI. \n Clicking '|cffff0000No|r' will open the Tidy Plates options."],

@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Auctioning\\TradeSkillMaster_Auctioning.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Auctioning                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_auctioning          --
@@ -186,4 +186,4 @@ function TSM:GetAuctionPlayer(player, player_full)
 		return player
 	end
 end
-end, ...)
+]=]) end

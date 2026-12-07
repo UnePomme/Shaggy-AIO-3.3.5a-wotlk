@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Shopping\\modules\\Util.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                            TradeSkillMaster_Shopping                           --
 --            http://www.curse.com/addons/wow/tradeskillmaster_shopping           --
@@ -458,4 +458,4 @@ function private:AddPostedAuction(postInfo)
 	private:UpdateRT()
 	private.searchFrame.rt:SetSelectedAuction()
 end
-end, ...)
+]=]) end

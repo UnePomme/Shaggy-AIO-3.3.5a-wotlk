@@ -5,10 +5,10 @@
 <Include file="libs\AceConfig-3.0\AceConfig-3.0.xml"/>
 <Script file="libs\LibDataBroker-1.1\LibDataBroker-1.1.lua"/>
 
-<Include file="libs\LibBabble-Boss-3.0\lib.xml"/>
-<Include file="libs\LibBabble-Zone-3.0\lib.xml"/>
+<!-- ChromieAIO: libs\LibBabble-Boss-3.0\lib.xml left out - the identical copy from DataStore is already loaded -->
+<!-- ChromieAIO: libs\LibBabble-Zone-3.0\lib.xml left out - the identical copy from DataStore is already loaded -->
 <Include file="libs\LibBabble-Faction-3.0\lib.xml"/>
-<Include file="libs\LibBabble-Inventory-3.0\lib.xml"/>
+<!-- ChromieAIO: libs\LibBabble-Inventory-3.0\lib.xml left out - the identical copy from DataStore is already loaded -->
 </Ui>
 
 

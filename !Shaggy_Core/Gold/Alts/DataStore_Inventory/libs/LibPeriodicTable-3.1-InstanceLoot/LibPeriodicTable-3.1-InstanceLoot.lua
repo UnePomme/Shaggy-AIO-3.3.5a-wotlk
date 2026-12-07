@@ -1,4 +1,5 @@
-Shaggy_Module("Altoholic", function(...)
+-- ChromieAIO: PeriodicTable data, kept as text until DataStore first looks something up (Gold\Alts\Shaggy_PTDefer.lua)
+if Shaggy_ModuleIsOn("Altoholic") then Shaggy_DeferSource("!Shaggy_Core_PTData", "Gold/Alts/DataStore_Inventory/libs/LibPeriodicTable-3.1-InstanceLoot/LibPeriodicTable-3.1-InstanceLoot.lua", [=[
 -- (c) 2007 Nymbia.  see LGPLv2.1.txt for full details.
 --DO NOT MAKE CHANGES TO THIS FILE BEFORE READING THE WIKI PAGE REGARDING CHANGING THESE FILES
 if not LibStub("LibPeriodicTable-3.1", true) then error("PT3 must be loaded before data") end
@@ -689,4 +690,4 @@ LibStub("LibPeriodicTable-3.1"):AddData("InstanceLoot", gsub("$Rev: 285 $", "(%d
 	["InstanceLoot.Icecrown Citadel.The Lich King"]="49426:2,49426:1,49981:301,49997:149,50012:209,50070:264,50425:172,50426:122,50427:146,50428:166,50429:174,51795:135,51796:251,51797:188,51798:226,51799:259,51800:125,51801:145,51802:198,51803:180,52025:651,52026:522,52027:405",
 })
 
-end, ...)
+]=]) end

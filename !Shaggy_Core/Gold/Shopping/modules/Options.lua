@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Shopping\\modules\\Options.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                            TradeSkillMaster_Shopping                           --
 --            http://www.curse.com/addons/wow/tradeskillmaster_shopping           --
@@ -361,4 +361,4 @@ function Options:LoadTooltipOptions(container)
 
 	TSMAPI:BuildPage(container, page)
 end
-end, ...)
+]=]) end

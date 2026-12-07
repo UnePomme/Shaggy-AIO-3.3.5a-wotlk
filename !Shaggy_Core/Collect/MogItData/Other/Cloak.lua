@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Other/Cloak.lua", [=[
 local i=MogIt.base.AddSlot("Back","!Shaggy_Collect_MogItOther")
 --
 i(1190,15120,"Overseer's Cloak",20,2,15,nil,nil,2,nil,nil,1,nil,nil,nil)
@@ -930,4 +931,4 @@ i(54802,15239,"The Frost Lord's War Cloak",232,4,80,nil,nil,3,nil,nil,1,nil,781,
 i(54803,15239,"The Frost Lord's Battle Shroud",232,4,80,nil,nil,3,nil,nil,1,nil,781,nil)
 i(54804,15239,"Shroud of Winter's Chill",232,4,80,nil,nil,3,nil,nil,1,nil,781,nil)
 i(54805,15239,"Cloak of the Frigid Winds",232,4,80,nil,nil,3,nil,nil,1,nil,781,nil)
-end, ...)
+]=]) end

@@ -71,7 +71,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "zhTW");
 if not L then
     T._LoadedFiles["zhTW.lua"] = "2.5.1-6-gd3885c5";
     return;
-end;
+end assert(loadstring([==[local addonName, T, L = ... ;
 
 L["ABOLISH_CHECK"] = "施法前檢查是否需要淨化"
 L["ABOUT_AUTHOREMAIL"] = "作者 E-Mail"
@@ -382,4 +382,5 @@ L["UNITSTATUS"] = "玩家狀態: "
 
 T._LoadedFiles["zhTW.lua"] = "2.5.1-6-gd3885c5";
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\zhTW.lua"))(addonName, T, L)
 end, ...)

@@ -4,7 +4,7 @@ Shaggy_Module("HealBot", function(...)
 ------------
 --Last update: 10.06.2010 - 09:35
 
-if (GetLocale() == "ruRU") then
+if (GetLocale() == "ruRU") then assert(loadstring([=[
 
 -------------------
 -- Compatibility --
@@ -1022,6 +1022,7 @@ HEALBOT_ACCEPTSKINS                     = "Принемать шкурки от 
 HEALBOT_SUPPRESSSOUND                   = "Авто-Аксессуар: Подавлять звуки"
 HEALBOT_SUPPRESSERROR                   = "Авто-Аксессуар: Подавлять ошибки"
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\Heal\\HealBot\\Locale\\HealBot_Localization.ru.lua"))()
 end
 
 end, ...)

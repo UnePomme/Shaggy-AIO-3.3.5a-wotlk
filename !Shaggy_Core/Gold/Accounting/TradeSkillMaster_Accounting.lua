@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Accounting\\TradeSkillMaster_Accounting.lua", [=[
 -- ------------------------------------------------------------------------------ --
 --                           TradeSkillMaster_Accounting                          --
 --           http://www.curse.com/addons/wow/tradeskillmaster_accounting          --
@@ -519,4 +519,4 @@ function TSM:Round(value, sig)
 	gold = floor(gold + 0.5)
 	return gold * sig
 end
-end, ...)
+]=]) end

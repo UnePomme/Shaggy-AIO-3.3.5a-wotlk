@@ -72,7 +72,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Decursive", "zhCN");
 if not L then
     T._LoadedFiles["zhCN.lua"] = "2.5.1-6-gd3885c5";
     return;
-end;
+end assert(loadstring([==[local addonName, T, L = ... ;
 
 L["ABOLISH_CHECK"] = "在施法前检测是否需要净化"
 L["ABOUT_AUTHOREMAIL"] = "作者 E-Mail"
@@ -384,4 +384,5 @@ L["UNITSTATUS"] = "玩家状态："
 
 T._LoadedFiles["zhCN.lua"] = "2.5.1-6-gd3885c5";
 
+]==], "@Interface\\AddOns\\!Shaggy_Core\\Raid\\Decursive\\Localization\\zhCN.lua"))(addonName, T, L)
 end, ...)

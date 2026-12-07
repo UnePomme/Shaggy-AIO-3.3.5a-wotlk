@@ -1,4 +1,4 @@
-Shaggy_Module("TSM", function(...)
+if Shaggy_ModuleIsOn("TSM") then Shaggy_DeferSource("!Shaggy_Core_TSM", "Gold\\Shopping\\modules\\Destroying.lua", [=[
 local TSM = Shaggy_NS("!Shaggy_Core/Gold/Shopping")
 local Destroying = TSM:NewModule("Destroying")
 local L = LibStub("AceLocale-3.0"):GetLocale("TradeSkillMaster_Shopping") -- loads the localization table
@@ -273,4 +273,4 @@ function private.ScanCallback(event, ...)
 		TSM.Search:SetSearchBarDisabled(false)
 	end
 end
-end, ...)
+]=]) end

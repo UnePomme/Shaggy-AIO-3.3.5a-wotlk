@@ -4,7 +4,7 @@ Shaggy_Module("Quartz", function(...)
 -- http://www.wowace.com/projects/quartz/localization/ ;¶
 
 local L = LibStub("AceLocale-3.0"):NewLocale("Quartz3", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([=[local L = ... 
 
 L["15 seconds"] = "15초"
 L["1 minute"] = "1분"
@@ -331,4 +331,5 @@ L["X"] = "X"
 L["Y"] = "Y"
 
 
+]=], "@Interface\\AddOns\\!Shaggy_Core\\UI\\Quartz\\locale\\koKR.lua"))(L)
 end, ...)

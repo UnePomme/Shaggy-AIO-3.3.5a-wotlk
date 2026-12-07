@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkill-Master/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster", "koKR")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["Act on Scan Results"] = ""
 L["A custom price of %s for %s evaluates to %s."] = "사용자 가격 %s인 %s의 평가 가치는 %s입니다." -- Needs review
@@ -621,4 +621,5 @@ L["You currently don't have any groups setup. Type '/tsm' and click on the 'Trad
 L["You have closed the bankui. Use '/tsm bankui' to view again."] = "은행 UI를 닫았습니다. '/tsm bankui'를 입력하면 다시 열립니다." -- Needs review
 -- L["You have successfully completed this guide. If you require further assistance, visit out our website:"] = ""
 
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\TradeSkillMaster\\Locale\\koKR.lua"))(L)
 end, ...)

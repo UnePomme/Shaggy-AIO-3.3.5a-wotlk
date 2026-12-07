@@ -1,4 +1,5 @@
-Shaggy_Module("MogIt", function(...)
+-- ChromieAIO: MogIt item data, kept as text and only compiled when MogIt first needs it (Shaggy_Parts.lua)
+if Shaggy_ModuleIsOn("MogIt") then Shaggy_DeferSource("!Shaggy_Core_MogItData", "Ranged/Thrown.lua", [=[
 local i=MogIt.base.AddSlot("Thrown","!Shaggy_Collect_MogItRanged")
 --
 i(25861,20777,"Crude Throwing Axe",3,1,1,nil,nil,1,nil,nil,4,nil,nil,nil)
@@ -107,4 +108,4 @@ i(50474,64454,"Shrapnel Star",264,4,80,nil,nil,3,nil,nil,4,nil,nil,nil)
 i(50999,40003,"Gluth's Fetching Knife",251,4,80,nil,nil,3,nil,nil,1,36627,604,3)
 i(51535,65394,"Wrathful Gladiator's War Edge",264,4,80,nil,nil,3,nil,nil,2,nil,nil,nil)
 i(51880,40003,"Gluth's Fetching Knife",264,4,80,nil,nil,3,nil,nil,1,36627,604,5)
-end, ...)
+]=]) end

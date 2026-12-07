@@ -12,7 +12,7 @@ Shaggy_Module("TSM", function(...)
 -- http://wow.curseforge.com/addons/TradeSkillMaster_Accounting/localization/
 
 local L = LibStub("AceLocale-3.0"):NewLocale("TradeSkillMaster_Accounting", "zhTW")
-if not L then return end
+if not L then return end assert(loadstring([===[local L = ... 
 
 -- L["Accounting has not yet collect enough information for this tab. This is likely due to not having recorded enough data points or not seeing any significant fluctuations (over 1k gold) in your gold on hand."] = ""
 L["Activity Type"] = "活動類型"
@@ -151,4 +151,5 @@ L[ [=[You can use the options below to clear old data. It is recommened to occas
 NOTE: There is no confirmation.]=] ] = "你可以使用以下設定來清除舊資料。推薦你偶爾清除舊資料讓Accounting跑得更順。在下拉式選單選擇最小天數，然後點擊按鈕。"
 L["YY/MM/DD HH:MM"] = "年/月/日 時:分"
  
+]===], "@Interface\\AddOns\\!Shaggy_Core\\Gold\\Accounting\\Locale\\zhTW.lua"))(L)
 end, ...)
