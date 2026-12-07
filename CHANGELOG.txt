@@ -1,0 +1,486 @@
+ShaggyAIO changelog
+====================
+Notes for version tracking only. This file is not part of the addon.
+The version lives in !Shaggy_Core.toc (Title and ## Version lines) and in !Shaggy_Core_Settings.toc.
+Each new edit bumps the last number (3.0.1, 3.0.2, ...). Newest entries go at the top.
+
+
+3.0.57 - 2026-12-07
+------------------
+- Credits / license notes brought up to date (no code changes):
+  !Shaggy_Core/CREDITS.md (pack folders incl. WeakAuras + DBM, load-later parts), Raid/CREDITS.md + LICENSE-NOTICE.md
+  (AtlasLoot in !Shaggy_AtlasLoot, DBM loader, DBM + voice pack licenses), QoL/CREDITS.md (SDM fixes + sequences,
+  GnomeSequencer/GSE idea credit), Gold/CREDITS.md (TSM loader), UI/CREDITS.md (NPC bar in vehicles),
+  !Shaggy_Quests/CREDITS.md (DB/locale split, speed changes, version key).
+  New: WeakAuras/SHAGGY-NOTES.md, DBM-Core/SHAGGY-NOTES.md, !Shaggy_AtlasLoot/CREDITS.md.
+- GitHub: new README.md (ShaggyAIO: install, folders, modules, commands, credits) and LICENSE-NOTICE.md (GPL v3 for
+  ShaggyAIO's own code in LICENSE; every bundled addon keeps its own license). The old ChromieRepo README is kept in
+  _cut\README-ChromieRepo-old.md.
+
+
+3.0.56 - 2026-12-07
+------------------
+- AddOns list titles: DBM folders now show as "Shaggy_DBM ..." and WeakAuras folders as "Shaggy_WA ..."
+  (display titles only; folder names unchanged - DBM and WeakAuras need their real folder names).
+  Translated title lines removed so every language shows the same name. Needs a full restart (toc changed).
+
+
+3.0.55 - 2026-12-07
+------------------
+- Diablo NPC Bar (Bartender4) now stays visible while riding a vehicle (it inherited Bartender's "Hide with Vehicle UI").
+  The bar also got Bartender's standard Visibility tab, so this and other hide rules can be changed there.
+  Needs a full restart (toc changed).
+
+
+3.0.54 - 2026-12-07
+------------------
+- SDM sequences: new "#gcd <seconds>" makes a sequence mashable - presses within that time of the last step
+  repeat that step instead of skipping ahead, so the written order is kept. Needs a full restart (toc changed).
+
+
+3.0.53 - 2026-12-07
+------------------
+- SDM sequences: new "#reset <seconds>" - back to step 1 if the button wasn't pressed for that long
+  (checked on the next press in combat, and every second out of combat). Needs a full restart (toc changed).
+
+
+3.0.52 - 2026-12-07
+------------------
+- Super Duper Macro: one-button sequences (GSE-style), new QoL\SuperDuperMacro\Shaggy_SDMSequence.lua.
+  In any SDM button/floating macro, a "#sequence" line turns the lines below it into steps - each press runs the
+  next step. Optional #pre / #post (every press), #loop N (opener steps before N), #reset combat, #reset [conditions].
+  Lines above #sequence stay on the button (#showtooltip). Works in combat (secure snippet), can be sent with
+  SDM Send/Receive like any macro. /sdm seq prints the format. Idea credit: GnomeSequencer (semlar), GSE (TimothyLuke).
+
+
+3.0.51 - 2026-12-07
+------------------
+- Super Duper Macro bug fixes (QoL\SuperDuperMacro):
+  * long button macros (over 255 characters) with blank lines ran some lines twice - fixed the line split
+  * the SDM list and the Blizzard macro window errored when an SDM button macro was missing from the
+    Blizzard macro list (macro slots full, deleted, or still queued in combat)
+  * a macro starting with "#sdm" but only one line long errored at login
+  * "Collapse all / Expand all" missed most folders
+  * the Send button was enabled for folders and errored when clicked
+  * a version reply from another player that wasn't a number made SDM error
+  * "/sdm test" errored when it found differences; leaked globals "texture" and "realm" made local
+
+
+3.0.50 - 2026-12-07
+------------------
+- DBM no longer loads while the game starts. DBM-Core, DBM-StatusBarTimers, DBM-SpellTimers and DBM-VPVEM are now
+  LoadOnDemand; new Raid\Shaggy_DBMLoad.lua (in !Shaggy_Core) starts DBM:
+    * straight away when you log in / reload in an instance or a group (even in combat),
+    * when you join a group or enter an instance,
+    * on /dbm, /pull, /break, /rpull,
+    * otherwise 2 s after entering the world, out of combat.
+  DBM sets itself up on load (zone + group checks); the loader replays the PLAYER_ENTERING_WORLD it missed.
+  Turned off DBM-Core in the AddOns list = loader does nothing. Needs a full restart (toc changed).
+
+
+3.0.49 - 2026-12-07
+------------------
+- DBM added back to the pack as its own folders (DBM-Core, DBM-GUI, timers, all Classic/TBC/WotLK boss modules,
+  VEM voice pack), copied in by add-dbm.bat. Credit: Deadly Boss Mods team; VEM voice pack by Iceoven.
+- DBM voice pack trimmed to the lines this DBM can play (dbm-trim-voice.bat, dbm-move-thogar.bat):
+  242 later-expansion voice files (Warlords of Draenor bosses etc.) moved to _cut\DBM-VPVEM-unused.
+- Every pack folder (Shaggy_*, WeakAuras*, DBM-*) now shows the pack version in green in the AddOns list
+  and has ## Version: 3.0.49. DBM's own version kept as X-DBM-Version (DBM reads its version from its code, not the toc).
+  Needs a full restart (toc changed).
+
+
+3.0.48 - 2026-12-07
+------------------
+- One version number for the whole pack: every addon folder of ShaggyAIO now has ## Version: 3.0.48
+  (!Shaggy_Core, !Shaggy_Core_Settings, !Shaggy_Quests, !Shaggy_Quests_DB, !Shaggy_Quests_Locales,
+  !Shaggy_AtlasLoot, WeakAuras, WeakAurasOptions, WeakAurasArchive, WeakAurasModelPaths).
+  The original versions moved to X-Questie-Version / X-WeakAuras-Version / X-AtlasLoot-Version, and the code
+  that needs them reads those (QuestieLib.lua, WeakAuras\Init.lua), so a pack version bump does NOT make Questie
+  rebuild its database or WeakAuras ask for a restart. Bump all of these together from now on.
+  Needs a full restart (toc changed).
+
+
+3.0.47 - 2026-12-07
+------------------
+- Shaggy Minimap Menu: the grey (info-only) entries still moved between openings. Each entry now gets one fixed
+  sort key (grey last, name, kind, first-listed order), the grey check can no longer stop the sort part-way
+  (it runs protected), and a non-text slash command from another addon no longer breaks the command lookup.
+  Lua only: /reload is enough.
+
+
+3.0.46 - 2026-12-07
+------------------
+- Shaggy Minimap Menu (Shaggy_MinimapButtons.lua):
+  - No more doubles for addons that start after login (TSM, AtlasLoot, Attune, HealBot...): their settings entry
+    is removed once their own button shows up.
+  - Questie's own button is "Questie Tracker", the settings entry "Questie Settings" (both kept).
+    Attune_Broker shows as "Attune", HealBot MM as "HealBot".
+  - Entries no longer swap places between openings (equal names now have a fixed order).
+  - Fixed Squash() returning two values (gsub's count could end up in the name list and match by accident).
+  - Checked: every module of the pack has an entry. Lua only: /reload is enough.
+
+
+3.0.45 - 2026-12-07
+------------------
+- Where to report problems: https://github.com/UnePomme is shown in the first-login Shaggy AIO layout popup and at
+  the bottom of the "About Shaggy AIO" window, each in a box to copy it from (WoW can't open links).
+  Shaggy_Profile.lua, Shaggy_MinimapButtons.lua. Lua only: /reload is enough.
+- Kept: the "Questie ready in ..." line (Shaggy_QuestieTiming.lua) stays in.
+
+
+3.0.44 - 2026-12-07
+------------------
+- WeakAuras 4.0.0 (The WeakAuras Team, GPL v2) added next to the pack as its own addon folders: WeakAuras,
+  WeakAurasOptions, WeakAurasArchive, WeakAurasModelPaths (copied from ChromieRepo-main by add-weakauras.bat).
+  They keep their names: WeakAuras loads its parts by those names. Options / Archive / ModelPaths already load
+  only when needed. Its 10 other-language files are kept as text after their language check (same as 3.0.38).
+  For release packaging: add the 4 WeakAuras folders and credit the WeakAuras Team.
+- /smm perf now also lists addons outside the pack that load at login (WeakAuras, !Swatter, ...), timed on
+  their own (Shaggy_Modules.lua).
+
+
+3.0.43 - 2026-12-07
+------------------
+- AtlasLoot start error (AtlasLootOptions_MinimapToggle is nil): the loader also replayed PLAYER_ENTERING_WORLD,
+  which AtlasLoot never listened to and whose handler calls a function this version doesn't have. Removed.
+  Lua only: /reload is enough.
+
+
+3.0.42 - 2026-12-07
+------------------
+- Performance (AtlasLoot on demand): AtlasLoot (frames, menus, loot tables, Atlas maps and the world-map loot
+  panel) moved to a new load-on-demand addon, !Shaggy_AtlasLoot, started by Raid\Shaggy_AtlasLootLoad.lua
+  3 s after entering the world (out of combat), or straight away on /al, /atlasloot, /atlas, the minimap menu
+  or opening the world map. Its libraries (LibBabble etc.) still load with !Shaggy_Core because other modules
+  use them. Images stay in !Shaggy_Core\Raid\AtlasLoot (paths unchanged). The old copies of the moved files
+  in !Shaggy_Core\Raid\AtlasLoot / Raid\AtlasLootData are no longer loaded (cleanup later; keep Images).
+  New addon folder for release packaging: !Shaggy_AtlasLoot. Needs a full restart.
+
+
+3.0.41 - 2026-12-06
+------------------
+- HealBot tooltip is kept on screen (clamped) instead of running off the edge (HealBot_Tooltip.lua).
+- MobInfo2 no longer shows its unit tooltip while the mouse is over a HealBot bar (MI2_Tooltip.lua).
+- New per-file profiler: /smm perf files on, /reload, then /smm perf files lists the 30 slowest files of the
+  pack ("before" = reading/compiling the file plus any XML just before it, "run" = its code). /smm perf files off
+  turns it off (Shaggy_Modules.lua, Hub). Lua only: /reload is enough.
+
+
+3.0.40 - 2026-12-06
+------------------
+- TSM main window opened by itself after every login / reload since 3.0.39: TSM builds it shown and relied on
+  the game closing open windows on entering the world. Shaggy_TSMLoad.lua now closes it after starting TSM
+  (/tsm still opens it). Lua only: /reload is enough.
+
+
+3.0.39 - 2026-12-06
+------------------
+- Performance (TSM on demand): TradeSkillMaster and its modules (Accounting, AuctionDB, Auctioning, Shopping) are
+  kept as text at login (part "!Shaggy_Core_TSM", 91 files). They start 2 s after entering the world (out of
+  combat), or straight away on /tsm, auction house, mailbox, bank, guild bank, merchant or profession window.
+  Libraries, translations and Templates.xml still load normally. New Gold\Shaggy_TSMLoad.lua (toc changed:
+  full restart). Known: TSM's bag tracking fills in on the first bag change after it starts.
+- WeakAuras: requested to be folded into the pack (next).
+
+
+3.0.38 - 2026-12-06
+------------------
+- Questie start: 8 s -> about 3 s at login, 1.6 s after /reload (3.0.36 + 3.0.37 confirmed).
+- Performance (whole pack): 94 translation files of other languages (about 3.5 MB of Lua: Attune, TSM and its
+  modules, HealBot, Details, Decursive, Altoholic suggestions, Factionizer, Threat Plates, Quartz, Bartender4,
+  PlateBuffs, Talented, MogIt) were compiled at every login and then thrown away by their own language check.
+  Everything after that check is now kept as text and only compiled on a client of that language. The part before
+  the check (and the check itself) is unchanged, so behaviour is the same. WIM's translations were left alone
+  (WIM keeps every language), as were the ~95 smallest files. Lua only: /reload is enough.
+
+
+3.0.37 - 2026-12-06
+------------------
+- Questie start (still ~8 s after 3.0.36):
+  - Start-up steps now run every frame; the 3.3.5 port waited 0.03 s between each of its ~40 steps (initDelay).
+  - After a /reload Questie waited for a QUEST_LOG_UPDATE that may not come and sat out a 3 s time-out; it now
+    checks the quest log straight away (QuestieValidateGameCache.lua).
+  - New Shaggy_QuestieTiming.lua prints one line when Questie is ready, with the time per phase, to find what is
+    left. Remove it from !Shaggy_Quests.toc once tuning is done. Needs a full restart (toc changed).
+
+
+3.0.36 - 2026-12-06
+------------------
+- Questie took 10-15 seconds after login before its map icons were all there (stock Questie behaviour):
+  - AvailableQuests: checked 24 quests per frame (~420 frames for WotLK's quests). Now it works through them until
+    it has used 6 ms of a frame, then waits for the next one.
+  - QuestieMap draw queue: drew 24 icons every 0.2 s. Now it draws for up to 8 ms per tick (at least 24, as before),
+    and no longer errors if one of the two queues runs out first.
+  Lua only: /reload is enough.
+
+
+3.0.35 - 2026-12-06
+------------------
+- Performance (quest pack): Questie's raw database text (about 14 MB: quests, NPCs, objects, items) was read at
+  every login, but Questie only uses it when it rebuilds its database (first start, a new Questie version, or
+  another language); otherwise it uses the built copy in its saved variables. The raw text now lives in a new
+  load-on-demand addon, !Shaggy_Quests_DB, loaded by QuestieInit:LoadBaseDB only for a rebuild.
+  New addon folder for release packaging: !Shaggy_Quests_DB. Needs a full restart.
+
+
+3.0.34 - 2026-12-06
+------------------
+- /smm perf detail: Ace modules (named "<parent>_<module>") now count under their parent's module. Prat_History and
+  other Prat modules showed up as "Quest pack" because Prat makes them while the quest pack loads (Shaggy_Modules.lua).
+- Bartender4 ActionBars: the key bindings file was written to disk twice at every login (and on every
+  UPDATE_BINDINGS) only to rename pre-4.2 "Secure" bindings. It is now only saved when one was renamed, and
+  bindings are assigned once after the bars are built instead of twice. Lua only: /reload is enough.
+
+
+3.0.33 - 2026-12-06
+------------------
+- Shaggy Hub: bottom area re-laid out so nothing overlaps. Rows from the bottom: Apply & Reload / Addon list / Close;
+  Shaggy AIO layout + All on / All off / Undo; Same for all characters + pack memory (right); Switched on total.
+- "What each addon is for" window: the grey footer line now sits above the Shaggy Hub button.
+  Lua only: /reload is enough.
+
+
+3.0.32 - 2026-12-06
+------------------
+- Performance (quest pack): 3.0.31 took the quest pack from 976 to 610 ms, but the other-language text (about 37 MB)
+  still had to be read from disk at every login. It now lives in a new load-on-demand addon,
+  !Shaggy_Quests_Locales, which !Shaggy_Quests only loads when Questie's language is not English.
+  The old copies in !Shaggy_Quests\Localization\lookups\Wotlk\lookup* are no longer loaded and can be removed.
+  New addon folder for release packaging: !Shaggy_Quests_Locales. Needs a full restart.
+
+
+3.0.31 - 2026-12-06
+------------------
+- Performance (quest pack): Questie's item / NPC / object / quest names in nine languages (about 37 MB of Lua)
+  were compiled at every login, and the quest names were even built into tables for every language. Each
+  language file is now kept as text: only the client's own language (or the one picked in Questie's options)
+  is compiled, and the rest is dropped after Questie starts (!Shaggy_Quests\Localization\Shaggy_LazyLookups.lua).
+  /smm perf before: quest pack 976 ms of file loading. Needs a full restart (toc changed).
+
+
+3.0.30 - 2026-12-06
+------------------
+- "ChromieAIO" renamed to "ShaggyAIO" in what you see in game: the addon descriptions (Notes) of
+  !Shaggy_Core, !Shaggy_Core_Settings and !Shaggy_Quests, and the section names in the toc.
+  !Shaggy_Core_Settings' version now matches the pack (3.0.30).
+
+
+3.0.29 - 2026-12-06
+------------------
+- Login-time report is now /smm perf (and /smm perf detail); /shub perf still works.
+- The report now includes the quest pack (!Shaggy_Quests: Questie + TomTom) as its own line: its file loading
+  and its Ace3 start-up.
+
+
+3.0.28 - 2026-12-06
+------------------
+- /shub perf: start-up times no longer count Ace3 modules twice (an addon's enable time already includes its
+  modules), so Bartender4, Prat, TSM and others read lower and more honestly.
+- New /shub perf detail: start-up time of every Ace3 addon and module on its own, to see what to speed up.
+
+
+3.0.27 - 2026-12-06
+------------------
+- Prat copy-chat button: copies the latest chat lines of the window (kept from login / reload), not just the
+  lines visible on screen. New "Lines to copy" slider (50-500, default 200) in Prat > CopyChat.
+- /shub perf reference run after 3.0.25: Altoholic + DataStore 144-153 -> 128 ms; pack files under 1 s.
+
+
+3.0.26 - 2026-12-06
+------------------
+- Bartender: the Diablo Menu, Performance (fps / ms) and Diablo NPC Bar options now have the standard
+  Positioning tab (anchor, exact X / Y offset, centre horizontally / vertically, reset position).
+
+
+3.0.25 - 2026-12-06
+------------------
+- Performance (Altoholic + DataStore):
+  - DataStore's PeriodicTable data (instance loot, currency items, reputation rewards, tradeskill recipes /
+    levels / reagents, about 520 KB) is kept as text at login and only run the first time DataStore looks
+    something up (Gold\Alts\Shaggy_PTDefer.lua).
+  - Identical duplicate library copies are no longer loaded: Altoholic's LibBabble-Boss (271 KB),
+    LibBabble-Zone and LibBabble-Inventory, and DataStore_Skills' LibBabble-Inventory (DataStore already loads
+    the same files).
+  Needs a full restart (toc changed).
+
+
+3.0.24 - 2026-12-06
+------------------
+- MobInfo2: the "MI" anchor button stays hidden when the MobInfo tooltip follows the mouse; it only shows when
+  the tooltip is actually attached to it (or while the options window is open).
+
+
+3.0.23 - 2026-12-06
+------------------
+- Diablo NPC (target) bar: smaller mana/power number so it fits its bar; with "Health percent" on, the health bar
+  shows the numbers and the percent together (12.3k / 14.5k  85%).
+
+
+3.0.22 - 2026-12-06
+------------------
+- Diablo NPC (target) bar: the glow line at the end of the health / power fill no longer sticks out above and
+  below the bar.
+
+
+3.0.21 - 2026-12-06
+------------------
+- Diablo NPC (target) bar: debuff icons under the bar, with cooldown swipe, stack count, tooltip and a border
+  coloured by debuff type. New options (Bartender > Diablo NPC Bar): Show debuffs (on), Only my debuffs,
+  Show buffs.
+- /shub perf after 3.0.18: Cromulent 110 -> 60 ms, AtlasLoot 141 -> 75 ms.
+
+
+3.0.20 - 2026-12-06
+------------------
+- Chat: the scroll up/down buttons, chat menu bubble and friends button now follow the chat window while it is
+  dragged (new Chat\Shaggy_ChatButtons.lua). Needs a full restart (new file).
+
+
+3.0.19 - 2026-12-06
+------------------
+- LootHog removal: also taken out of the minimap button list (/smm check showed "LootHog: no command found").
+
+
+3.0.18 - 2026-12-06
+------------------
+- Performance: Cromulent (zone levels on the world map) and its LibTourist + LibBabble-Zone copies no longer
+  load at login; they run the first time the world map opens (Quests\Cromulent\Shaggy_CromulentLoad.lua).
+  Needs a full restart (toc changed).
+
+
+3.0.17 - 2026-12-06
+------------------
+- MobInfo2: the "MI" tooltip anchor button only shows while the MobInfo tooltip is shown on it (and while the
+  MobInfo options window is open, so it can still be moved).
+
+
+3.0.16 - 2026-12-06
+------------------
+- LootHog removed from the pack (toc, Hub module list, key binding, saved settings, Shaggy AIO profile data,
+  credits). cut-loothog.bat moves its files to _cut (from Working Addons and the game folder).
+- Details: no more "pick a profile" window for new characters, no first-install setup wizard, and no
+  "new version: what's changed?" bar.
+- cut-diabolicui.bat no longer runs sync-wow (it would have overwritten the newer game-folder changes).
+
+
+3.0.15 - 2026-12-06
+------------------
+- Mages and warlocks: an Armor button in the PallyPower frame, working like the hunter Aspect button / paladin
+  aura button. Mage: Molten, Mage, Ice, Frost Armor. Warlock: Fel Armor, Demon Armor, Demon Skin. Click casts
+  (click again turns it off), mouse wheel picks another, green = active, red = not.
+
+
+3.0.14 - 2026-12-06
+------------------
+- No more "set your theme to Threat Plates?" popup on first login: Threat Plates (the pack's nameplate theme) is
+  now Tidy Plates' default and is set automatically, without a reload.
+
+
+3.0.13 - 2026-12-06
+------------------
+- Shaggy AIO profile window: opens right away at login (no 5-second wait), before other popups, and sits on
+  top of every other window.
+
+
+3.0.12 - 2026-12-06
+------------------
+- Shaggy AIO profile: the "Switch this character to the Shaggy AIO layout?" window now opens by itself the first
+  time each character logs in with the pack (once per character, 5 seconds after login). The window also says
+  where to do it later: the "Shaggy AIO layout" button in the Shaggy Hub, or /shub profile.
+
+
+3.0.11 - 2026-12-06
+------------------
+- Hunters: Aspect button in the PallyPower frame (Shaggy GroupBuffs), working like PallyPower's aura button.
+  Click casts the picked aspect, click again turns it off; the mouse wheel picks another aspect
+  (Dragonhawk, Hawk, Viper, Monkey, Cheetah, Pack, Beast, Wild - whichever you know). Green = active,
+  red = not. In combat a click always casts (secure buttons can't change in combat).
+
+
+3.0.10 - 2026-12-06
+------------------
+- Diablo Escape menu: really centred now. Blizzard's window manager placed the menu after it was shown,
+  undoing the 3.0.8 fix; the menu is now re-centred whenever anything moves it.
+
+
+3.0.9 - 2026-12-06
+------------------
+- Shaggy GroupBuffs (non-paladins: mage, priest, druid, warrior, death knight): the buff buttons now sit in the
+  PallyPower frame, anchored to its red drag handle, in PallyPower's button size, skin and colours (green =
+  everyone has it, yellow = some missing, red = everyone missing). /sbuff attach detaches/re-attaches.
+- PallyPower: new "Hide Class Buttons" option (Buff Buttons menu) - hides the class and player buttons
+  completely, unlike Auto-Hide which shows them when the Auto Buff button is hovered.
+
+
+3.0.8 - 2026-12-06
+------------------
+- Diablo Escape menu: stays centred on screen at any menu size (the size slider pushed it off centre).
+
+
+3.0.7 - 2026-12-06
+------------------
+- TSM sniper scan: no longer inherits the price limit of the previous search (it could stop on its first page
+  after a disenchant search).
+- TSM disenchant search: "Max Disenchant Search Percent" now also applies to the live AH results, not only to
+  picking which items to scan.
+- Full-scan speed-up (3.0.6) tested: faster.
+
+
+3.0.6 - 2026-12-06
+------------------
+- TSM AuctionDB full scan, faster:
+  - No longer asks the server to sort the whole AH by price first (the full scan reads every page anyway).
+  - Keeps only what AuctionDB uses per auction (item, stack size, buyout) and skips seller/time-left lookups
+    and the extra per-suffix copies.
+  - Pages full of identical bulk-posted auctions are accepted after one re-query, instead of being retried for
+    about 10 seconds as if they were stale.
+
+
+3.0.5 - 2026-12-06
+------------------
+- TSM: auction scans no longer stop early when the server's auction list is not in price order. TSM stopped
+  at the first auction above the price limit, which skipped cheaper auctions on later pages, so the
+  disenchant search could come back empty. Affects all Shopping searches that use a price limit.
+- Atlas search box position (3.0.4) tested and working.
+
+
+3.0.4 - 2026-12-06
+------------------
+- Atlas map overlay: the search box sits next to the Search button again (it was drawn in the middle of the boss list).
+- Map tooltip fix (3.0.3) tested and working.
+
+
+3.0.3 - 2026-12-06
+------------------
+- Atlas map overlay: item tooltips (stats) now show when hovering loot. The full-screen world map hides
+  the normal UI layer, and AtlasLoot's tooltip lived on it.
+- AtlasLoot loot-table deferral (3.0.2) tested and working.
+
+
+3.0.2 - 2026-12-06
+------------------
+- Performance: AtlasLoot's loot tables (about 7 MB) no longer load at login. Each expansion's tables
+  (Classic, Burning Crusade, Wrath, Crafting, World Events) load the first time one of its tables is opened,
+  searched, or shown on the Atlas map. Same approach as MogIt.
+- MogIt deferral copied to the repo after testing (MogIt went from 224 ms to 45 ms at login).
+
+
+3.0.1 - 2026-12-06
+------------------
+- Diablo art (Bartender4): fixed the thin gap in the middle of the bar on the wide layouts. The XP groove got the same fix.
+- Diablo Escape menu: added a size slider (0.5 to 1.5) under the Diablo art options.
+- Added this changelog. Started bumping the version with each edit.
+
+
+3.0.0 - baseline
+----------------
+Everything up to this point, including:
+- Atlas: maps window (/atlas) and world-map overlay with boss/loot search. White legend lines have loot (click to open AtlasLoot), grey lines have none.
+- TSM: AuctionDB GetAll scan timeout with fallback to a full scan, Shopping sidebar fixes.
+- HealBot: vertical stacking, target above the player bar, targets lined up with their player's row, right-click party menu on the panel, Blizzard party frames hidden while HealBot is on.
+- Bartender4: FPS and latency bar.
+- MobInfo2: correct max health, mana shown on players.
+- Diablo Escape menu option.
+- DiabolicUI removed from the Hub and the module list.
+- Shaggy AIO default profile (/shub profile) and load-time measuring (/shub perf).
+- MogIt data now loads only when MogIt is first opened.

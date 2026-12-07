@@ -1,0 +1,36 @@
+## Interface: 30300
+## Title: Shaggy_DBM Outland|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## RequiredDeps: DBM-Core
+## SavedVariables: DBMOutland_AllSavedVars
+## SavedVariablesPerCharacter: DBMOutland_SavedStats
+## X-DBM-Mod: 1
+## X-DBM-Mod-Type: RAID
+## X-DBM-Mod-Category: BC
+## X-DBM-Mod-World-Boss: 1
+## X-DBM-StatTypes: normal
+## X-DBM-Mod-Name: Outland
+## X-DBM-Mod-Name-deDE: Scherbenwelt
+## X-DBM-Mod-Name-esES: Terrallende
+## X-DBM-Mod-Name-esMX: Terrallende
+## X-DBM-Mod-Name-frFR: Outreterre
+## X-DBM-Mod-Name-ruRU: Запределье
+## X-DBM-Mod-Name-koKR: 아웃랜드
+## X-DBM-Mod-Name-zhTW: 外域
+## X-DBM-Mod-Name-zhCN: 外域
+## X-DBM-Mod-Sort: 1006
+## X-DBM-Mod-MapID: 474,466,482,162
+## X-DBM-Mod-LoadCID: 17711,18728,18166,20130
+
+localization.en.lua
+localization.de.lua
+localization.es.lua
+localization.tw.lua
+localization.cn.lua
+localization.ru.lua
+localization.kr.lua
+
+Kazzak.lua
+Doomwalker.lua
+Quest.lua

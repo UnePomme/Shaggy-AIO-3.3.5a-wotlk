@@ -1,0 +1,38 @@
+## Interface: 30300
+## Title: Shaggy_DBM Onyxia|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## RequiredDeps: DBM-Core
+## SavedVariables: DBMOnyxia_AllSavedVars
+## SavedVariablesPerCharacter: DBMOnyxia_SavedStats
+## X-DBM-Mod: 1
+## X-DBM-Mod-Type: RAID
+## X-DBM-Mod-Category: WOTLK
+## X-DBM-StatTypes: normal,normal25
+## X-DBM-Mod-Sort: 3
+## X-DBM-Mod-MapID: 719
+## X-DBM-Mod-Name: Onyxia's Lair
+## X-DBM-Mod-Name-frFR: Repaire d'Onyxia
+## X-DBM-Mod-Name-ruRU: Логово Ониксии
+## X-DBM-Mod-Name-esES: Guarida de Onyxia
+## X-DBM-Mod-Name-esMX: Guarida de Onyxia
+## X-DBM-Mod-Name-zhTW: 奧妮克希亞
+## X-DBM-Mod-Name-zhCN: 奥妮克希亚的巢穴
+## X-DBM-Mod-Name-koKR: 오닉시아
+## X-DBM-Mod-Name-deDE: Onyxias Hort
+## X-DBM-Mod-LoadZone: Onyxia's Lair
+## X-DBM-Mod-LoadZone-zhCN: 奥妮克希亚的巢穴
+## X-DBM-Mod-LoadZone-ruRU: Логово Ониксии
+
+localization.en.lua
+localization.de.lua
+localization.fr.lua
+localization.ru.lua
+localization.tw.lua
+localization.kr.lua
+localization.tw.lua
+localization.es.lua
+localization.cn.lua
+localization.ru.lua
+
+Onyxia.lua

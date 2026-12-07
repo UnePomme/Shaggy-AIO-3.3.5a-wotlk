@@ -407,7 +407,8 @@ local cachedVersion
 ---@return number, number, number
 function QuestieLib:GetAddonVersionInfo()
     if (not cachedVersion) then
-        cachedVersion = GetAddOnMetadata(addonName, "Version")
+        -- ShaggyAIO: the toc Version is the pack's version; Questie's own is X-Questie-Version (a change of it rebuilds the database)
+        cachedVersion = GetAddOnMetadata(addonName, "X-Questie-Version") or GetAddOnMetadata(addonName, "Version")
     end
 
     local major, minor, patch = string.match(cachedVersion, "(%d+)%p(%d+)%p(%d+)")
@@ -418,7 +419,8 @@ end
 function QuestieLib:GetAddonVersionString()
     if (not cachedVersion) then
         -- This brings up the ## Version from the TOC
-        cachedVersion = GetAddOnMetadata(addonName, "Version")
+        -- ShaggyAIO: the toc Version is the pack's version; Questie's own is X-Questie-Version (a change of it rebuilds the database)
+        cachedVersion = GetAddOnMetadata(addonName, "X-Questie-Version") or GetAddOnMetadata(addonName, "Version")
     end
 
     return "v" .. cachedVersion

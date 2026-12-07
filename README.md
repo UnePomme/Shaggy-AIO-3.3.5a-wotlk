@@ -1,597 +1,143 @@
-# Shaggy-AIO-3.3.5a-wotlk
-Contains most all the addons from my ChromieRepo, along with some newly developed ones. Everything has been updated to work with 3.3.5a wotlk. This is a high perfomance version (has high memory cost). It's recommended to use the 64x wow client. All credits to the original developers have been made easily available within the addon menu.
-(World of Warcraft 3.3.5a/30300)
+# ShaggyAIO
+ An all-in-one addon pack for World of Warcraft 3.3.5a/30300 (WotLK) private servers
 
-## Note: Shaggy_Quests is large and still in development, I recommend turning it off if you are testing Shaggy_Core. Main development is dedicated to Shaggy_Core at the moment.
+Current version: **3.0.57**
+
+ShaggyAIO puts more than 50 popular 3.3.5a addons into one pack, built to load fast on any 3.3.5a client.
+It started on ChromieCraft, so a few modules are made for it (marked below); switch them off on other servers.
+Every addon inside `!Shaggy_Core` is a **module** you can switch on or off in game, and the Hub shows how much
+each one adds, so it also works on slower PCs. Each module is credited to its original authors below.
 
 
-## Addons contained in this pack
+## Install
 
-```Addons
-Folder: Attune
-Size: 1.97 MB
-Description: Provides information on attunements
+1. Close World of Warcraft.
+2. Download the latest release and unzip it.
+3. Copy every folder from the zip into `World of Warcraft\Interface\AddOns\`.
+4. Start the game. On the first login a popup offers the Shaggy AIO profile (the pack's default layout).
+
+If you used WeakAuras before, your auras carry over: the WeakAuras folders keep their normal names.
+
+
+## Folders in the pack
+
+```Folders
+!Shaggy_Core
+Description: The pack itself. Every addon below is a module inside it that can be switched on or off.
 ---------------------------
-Folder: AuctionHouseDepositFixer
-Size: 0.00 MB
-Description: Updates the auction house deposit cost for ChromieCraft
+!Shaggy_Core_Settings
+Description: Remembers which modules are switched on.
+---------------------------
+!Shaggy_Quests
+Description: Questie (quest helper on the map) and TomTom (waypoint arrow).
+---------------------------
+!Shaggy_Quests_DB / !Shaggy_Quests_Locales
+Description: Questie's database and translations. Load on demand.
+---------------------------
+!Shaggy_AtlasLoot
+Description: AtlasLoot and its loot tables, with the instance maps on the world map. Load on demand.
 ---------------------------
 !Swatter
-Size: 0.06 MB
-Description: lua error tracker
+Description: Lua error tracker.
 ---------------------------
-ACP
-Size: 0.12 MB
-Description: Addon Control Panel (esc menu for addon control)
+WeakAuras, WeakAurasOptions, WeakAurasArchive, WeakAurasModelPaths
+Description: WeakAuras. Shown as "Shaggy_WA" in the AddOns list.
 ---------------------------
-AllStats
-Size: 0.05 MB
-Description: Shows all character stats in character frame (with off/on toggle button)
----------------------------
-Altoholic
-Size: 2.35 MB
-Description: Keeps track of your alts
----------------------------
-Altoholic_Achievements
-Size: 0.04 MB
-Description: Keeps track of your alts achievements
----------------------------
-AtlasLoot
-Size: 2.15 MB
-Description: Provides in game loot tables for instances
----------------------------
-AtlasLootFu
-Size: 0.46 MB
-Description: Used in AtlasLoot
----------------------------
-AtlasLoot_BurningCrusade
-Size: 1.30 MB
-Description: Used in AtlasLoot
----------------------------
-AtlasLoot_Crafting
-Size: 0.49 MB
-Description: Used in AtlasLoot
----------------------------
-AtlasLoot_OriginalWoW
-Size: 1.36 MB
-Description: Used in AtlasLoot
----------------------------
-AtlasLoot_WorldEvents
-Size: 0.28 MB
-Description: Used in AtlasLoot
----------------------------
-AtlasLoot_WrathoftheLichKing
-Size: 2.96 MB
-Description: Used in AtlasLoot
----------------------------
-Bagnon
-Size: 0.23 MB
-Description: S Tier bag manager
----------------------------
-Bagnon_Config
-Size: 0.05 MB
-Description: Used in Bagnon
----------------------------
-Bagnon_Forever
-Size: 0.01 MB
-Description: Used in Bagnon
----------------------------
-Bagnon_GuildBank
-Size: 0.03 MB
-Description: Used in Bagnon
----------------------------
-Bagnon_Tooltips
-Size: 0.00 MB
-Description: Used in Bagnon
----------------------------
-Bartender4
-Size: 0.78 MB
-Description: S Tier Action bar manager
----------------------------
-BlizzMove
-Size: 0.01 MB
-Description: Allows you to move any bliz frame within the blizzmove ui (esc menu)
----------------------------
-ButtonFacade
-Size: 0.44 MB
-Description: Adds extra action bar skins for addons like Bartender4
----------------------------
-ChatSounds
-Size: 0.14 MB
-Description: Provides a configurable sound notification for all messages in chat (guild, party, raid...etc)
----------------------------
-Clique
-Size: 0.32 MB
-Description: Adds on click macro abilities (in talent menu)
----------------------------
-CollectMe
-Size: 0.14 MB
-Description: Provides a tracking system for all of your collectables (and adds random summon pet button)
----------------------------
-Cromulent
-Size: 0.26 MB
-Description: Provides fishing and level data for world map
----------------------------
-DataStore
-Size: 0.22 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Achievements
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Auctions
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Characters
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Containers
-Size: 0.07 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Crafts
-Size: 0.40 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Currencies
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Inventory
-Size: 0.54 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Mails
-Size: 0.03 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Pets
-Size: 0.02 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Quests
-Size: 0.02 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Reputations
-Size: 0.06 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Skills
-Size: 0.05 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Spells
-Size: 0.00 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Stats
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DataStore_Talents
-Size: 0.01 MB
-Description: Used in Altaholic
----------------------------
-DBM-main
-Size: 28.07 MB
-Description: Deadly Boss Mod provides sounds, alerts, and cooldowns for bosses
----------------------------
-Decursive
-Size: 2.35 MB
-Description: Provides an easy UI to remove debuffs
----------------------------
-Details
-Size: 17.23 MB
-Description: Provides a simple DPS/Damage meter
----------------------------
-Details_TinyThreat
-Size: 0.03 MB
-Description: Provides a threat meter that hooks into details
----------------------------
-EasyLoot
-Size: 0.09 MB
-Description: Provides a fully configurable loot option, such as what to pick up, and even pickup & destroy with value limits.
----------------------------
-EveryQuest
-Size: 1.36 MB
-Description: Updated EveryQuest addon that provides an on map note system that shows all available quests
-Credit: https://github.com/NethanosGit/EveryQuest
----------------------------
-EveryQuest_Battlegrounds
-Size: 0.01 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Classes
-Size: 0.06 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Dungeons
-Size: 0.05 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Eastern_Kingdoms
-Size: 0.11 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Kalimdor
-Size: 0.12 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Miscellaneous
-Size: 0.02 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Northrend
-Size: 0.13 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Outland
-Size: 0.09 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Professions
-Size: 0.02 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_QuestGivers
-Size: 0.21 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_Raids
-Size: 0.04 MB
-Description: Used in EveryQuest
----------------------------
-EveryQuest_World_Events
-Size: 0.05 MB
-Description: Used in EveryQuest
----------------------------
-Factionizer
-Size: 0.52 MB
-Description: Provides detailed information on the reputation menu, such as what quests, instances, and items you can use to increase rep
----------------------------
-GearScoreLite
-Size: 0.05 MB
-Description: Provides a gearscore information for you, and others in tooltip
----------------------------
-Grid2
-Size: 2.33 MB
-Description: Provides an indepth party/raid ui frame
----------------------------
-Grid2AoeHeals
-Size: 0.04 MB
-Description: Provides AOE healing information to Grid2
----------------------------
-Grid2Options
-Size: 1.10 MB
-Description: Used in Grid2
----------------------------
-GTFO
-Size: 0.43 MB
-Description: Provides sound alerts to GTFO whatever is hurting you.
----------------------------
-HandyNotes
-Size: 0.53 MB
-Description: Provides ability to add notes on your map: Note, unless manually added, NPCs are only updated upon first visit
----------------------------
-HandyNotes_CityGuide
-Size: 0.05 MB
-Description: Used in HandyNotes
----------------------------
-HandyNotes_Guild
-Size: 0.06 MB
-Description: Used in HandyNotes
----------------------------
-HandyNotes_Trainers
-Size: 0.17 MB
-Description: Used in HandyNotes
----------------------------
-HandyNotes_Vendors
-Size: 0.06 MB
-Description: Used in HandyNotes
----------------------------
-HealBot
-Size: 4.08 MB
-Description: Provides a party/raid frame UI for easy healing
----------------------------
-Informant
-Size: 5.43 MB
-Description: Adds item tooltip information: Sold by x merchants, item class:quest, cooking, leatherworking...etc
----------------------------
-JPack
-Size: 0.04 MB
-Description: Inventory sorter
----------------------------
-JPack_Broker
-Size: 0.01 MB
-Description: Used in JPack
----------------------------
-JPack_Ex
-Size: 0.00 MB
-Description: Used in JPack
----------------------------
-LootHog
-Size: 0.25 MB
-Description: Provides a loot and /roll tracker ui
----------------------------
-Mapster
-Size: 0.65 MB
-Description: Provides a resizable map
----------------------------
-MobInfo2
-Size: 0.71 MB
-Description: Provides mob tooltip information such as: kills, health/mana, kills to level, drops & drop rate
----------------------------
-MogIt
-Size: 1.18 MB
-Description: Provides a full wardrobe UI, and tracks all of current and passed worn transmogs for tracking progress
-Notes: Designed for ChromieCraft Transmog (once worn, or if provided by quest, it goes into a vault. no need to keep in inventory)
-Credit: https://github.com/ZhengPeiRu21/transmog-addons
----------------------------
-MogIt_Accessories
-Size: 0.02 MB
-Description: Used in MogIt
----------------------------
-MogIt_Cloth
-Size: 0.41 MB
-Description: Used in MogIt
----------------------------
-MogIt_Leather
-Size: 0.39 MB
-Description: Used in MogIt
----------------------------
-MogIt_Mail
-Size: 0.37 MB
-Description: Used in MogIt
----------------------------
-MogIt_OneHanded
-Size: 0.20 MB
-Description: Used in MogIt
----------------------------
-MogIt_Other
-Size: 0.18 MB
-Description: Used in MogIt
----------------------------
-MogIt_Plate
-Size: 0.36 MB
-Description: Used in MogIt
----------------------------
-MogIt_Ranged
-Size: 0.09 MB
-Description: Used in MogIt
----------------------------
-MogIt_TwoHanded
-Size: 0.14 MB
-Description: Used in MogIt
----------------------------
-MoveAnything
-Size: 0.29 MB
-Description: An addon that allows you to move (click/drag) most all UI frames
----------------------------
-OmniCC
-Size: 0.03 MB
-Description: Provides a countdown on your skill cooldowns
----------------------------
-OmniCC_Config
-Size: 0.07 MB
-Description: Used in OmniCC
----------------------------
-Outfitter
-Size: 2.09 MB
-Notes: ChromieCraft supports a built in outfits menu by turning on in the interface menu
-Description: Provides indepth outfit mod to save outfits, and allow for auto-swapping items when mounting, fishing, in a dungeon...etc
----------------------------
-Overachiever
-Size: 0.48 MB
-Description: Provides a better achievement UI frame
----------------------------
-Overachiever_Tabs
-Size: 1.56 MB
-Description: Used in Overachiever
----------------------------
-Overachiever_Trade
-Size: 0.02 MB
-Description: Used in Overachiever
----------------------------
-PallyPower
-Size: 1.00 MB
-Class Specific: Paladin
-Description: Provides a paladin with easy to use buffs, auras, seals...etc
----------------------------
-Peggle
-Size: 21.60 MB
-Description: It's Peggle!
----------------------------
-PlateBuffs
-Size: 0.79 MB
-Description: Provides buffs/debuffs above the combat frames
----------------------------
-PortalBox
-Size: 2.27 MB
-Class Specific: Mage
-Description: A fun mod that combines all your portals into a UI frame
-Credit: Localized by UnePomme
----------------------------
-Postal
-Size: 0.25 MB
-Description: Provides an upgraded mailbox with QOL features. contact list, quick send...
----------------------------
-Prat-3.0
-Size: 2.85 MB
-Description: Chat enchancement addon that provides chat history, and better chat management (get rid of the combat chat!)
----------------------------
-Prat-3.0_HighCPUUsageModules
-Size: 0.00 MB
-Description: Used in Prat-3.0
----------------------------
-Prat-3.0_Libraries
-Size: 0.74 MB
-Description: Used in Prat-3.0
----------------------------
-Profession_Capper
-Size: 0.21 MB
-Description: Displays the best item to craft to level when opening your crafting menu
----------------------------
-Quartz
-Size: 1.07 MB
-Description: Provides a detailed and movable player/enemy castbar/swingbar
----------------------------
-QuestCompletist
-Size: 0.84 MB
-Description: Provides a detailed DB of every quest. Good for completionists or as a quest lookup.
----------------------------
-RecipeRadar
-Size: 10.79 MB
-Description: Provides an in-depth UI for recipes in your location. Recipe lookup table.
----------------------------
-Scrap
-Size: 0.08 MB
-Description: Provides a "scrap" button in vendor UI. Configurable to sell anything. Default is junk
----------------------------
-Scrap_Merchant
-Size: 0.01 MB
-Description: Used in Scrap
----------------------------
-Scrap_Options
-Size: 0.27 MB
-Description: Used in Scrap
----------------------------
-SexyMap
-Size: 0.82 MB
-Description: Fully configurable minimap, and movable quest/durability frames
-Note: Addon Interface > SexyMap > Buttons > Standard & Addon tabs provide show/hide configuration of minimap buttons
----------------------------
-SimpleUnitFrames
-Size: 1.06 MB
-Description: Adds more unitframe options, such as hp/mana/% text and location.
----------------------------
-SlideBar
-Size: 0.07 MB
-Description: A handy folder slider for addons to prevent minimap button clutter
----------------------------
-Stubby
-Size: 0.11 MB
-Description: Used in SlideBar
----------------------------
-SuperDuperMacro
-Size: 0.12 MB
-Description: Provides ability to create enchanced macros in the macro ui
----------------------------
-Talented
-Size: 0.63 MB
-Description: A better talent frame
----------------------------
-TidyPlates
-Size: 0.94 MB
-Description: Provide enhanced nameplates. Change look/feel, text, size.
----------------------------
-TidyPlates_Graphite
-Size: 0.04 MB
-Description: Optional Skin used in TidyPlates
----------------------------
-TidyPlates_Grey
-Size: 0.44 MB
-Description: Optional Skin used in TidyPlates
----------------------------
-TidyPlates_Neon
-Size: 0.34 MB
-Description: Optional Skin used in TidyPlates
----------------------------
-TidyPlates_Quatre
-Size: 0.02 MB
-Description: Optional Skin used in TidyPlates
----------------------------
-TidyPlates_ThreatPlates
-Size: 2.18 MB
-Description: Provides a nameplate skin designed for threat
----------------------------
-TomTom
-Size: 1.27 MB
-Description: Provides on-screen arrow navigation to waypoints, dead body... etc
----------------------------
-TradeSkillMaster
-Size: 2.99 MB
-Note: TradeSkillMaster_Chat is not included in this pack; it does not work well in this version and is better replaced by Pratt-3.0
-Description: Provides enhancements to the tradeskill frame, and auction house frame + Auction house DB for item value tracking
----------------------------
-TradeSkillMaster_Accounting
-Size: 0.20 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_AuctionDB
-Size: 0.14 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_Auctioning
-Size: 0.37 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_Crafting
-Size: 0.46 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_Destroying
-Size: 0.06 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_ItemTracker
-Size: 0.07 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_Shopping
-Size: 0.20 MB
-Description: Used in TradeSkillMaster
----------------------------
-TradeSkillMaster_Warehousing
-Size: 0.13 MB
-Description: Used in TradeSkillMaster
----------------------------
-transmogTip
-Size: 0.00 MB
-Description: Used in MogIt
-Credit: https://github.com/ZhengPeiRu21/transmog-addons
----------------------------
-WeakAuras
-Size: 16.66 MB
-Description: Provides programmable in-game functions, such as frames, triggers, automations...
----------------------------
-WeakAurasArchive
-Size: 0.00 MB
-Description: Used in WeakAuras
----------------------------
-WeakAurasModelPaths
-Size: 2.05 MB
-Description: Used in WeakAuras
----------------------------
-WeakAurasOptions
-Size: 1.64 MB
-Description: Used in WeakAuras
----------------------------
-WIM
-Size: 3.36 MB
-Description: A WoW Instance Messager. Opens whispers in a AIM style window.
----------------------------
-XLoot
-Size: 0.57 MB
-Description: Configurable and enhanced loot frame
----------------------------
-xMerchant
-Size: 0.03 MB
-Description: Configurable and enhanced merchant frame
----------------------------
-Zoom
-Size: 0.00 MB
-Description: Dumps garbage memory on login and displays load times
----------------------------
-_NPCScan
-Size: 0.14 MB
-Description: Provides an on-screen and sound alert when rare achievement mobs are within range of you
+DBM-* (34 folders)
+Description: Deadly Boss Mods, Classic/TBC/WotLK bosses only. Shown as "Shaggy_DBM" in the AddOns list. Loads when you
+enter an instance or join a group.
 ---------------------------
 ```
 
+
+## Modules (inside !Shaggy_Core)
+
+```Modules
+Hub
+Description: Shaggy Hub (Esc menu or /shub) to switch modules on and off, plus Addon Control Panel (/acp)
+---------------------------
+Minimap button bag
+Description: All addon minimap buttons in one menu (/smm). /smm perf shows load times
+---------------------------
+Move
+Description: MoveAnything plus window dragging for Blizzard frames
+---------------------------
+UI
+Description: Bartender4 with the Diablo Art Bar, Diablo Orbs and Diablo NPC Bar (DiabolicUI artwork), ButtonFacade,
+OmniCC, Quartz cast bars, SimpleUnitFrames
+---------------------------
+Bags
+Description: Bagnon (bags, bank, guild bank) and JPack (sorting)
+---------------------------
+Loot
+Description: XLoot, EasyLoot, Scrap (sell junk), xMerchant
+---------------------------
+Craft
+Description: Recipe Radar, Profession Capper, auction house deposit fix (ChromieCraft only)
+---------------------------
+QoL
+Description: Zoom, AllStats, Outfitter, Postal, Talented, Super Duper Macro (with one-button sequences: /sdm seq)
+---------------------------
+Chat
+Description: Prat-3.0 and WIM (instant-messenger style whispers)
+---------------------------
+Plates
+Description: Tidy Plates, Threat Plates, Plate Buffs
+---------------------------
+Class
+Description: PallyPower and Shaggy_GroupBuffs
+---------------------------
+Raid
+Description: Details! with Tiny Threat, Decursive, GTFO, GearScoreLite
+---------------------------
+Gold
+Description: TradeSkillMaster (Core, AuctionDB, Shopping, Auctioning, Accounting) and Altoholic with DataStore
+---------------------------
+Heal
+Description: HealBot Continued
+---------------------------
+Quests
+Description: MobInfo2, Cromulent, _NPCScan
+---------------------------
+Collect
+Description: MogIt with transmogTip (transmog tracking made for ChromieCraft's transmog system), CollectMe, Attune,
+Factionizer, Overachiever
+---------------------------
+```
+
+
+## Useful commands
+
+```Commands
+/shub          Shaggy Hub: switch modules on and off
+/smm           Minimap button menu    /smm perf   load times
+/acp           Addon Control Panel
+/sdm           Super Duper Macro      /sdm seq    one-button sequence help
+/wa            WeakAuras
+/dbm           Deadly Boss Mods       /pull, /break
+/al            AtlasLoot
+/tsm           TradeSkillMaster
+/questie       Questie
+```
+
+
+## Credits and licenses
+
+All of the real work belongs to the original authors. Every part of the pack keeps a `CREDITS.md` (or `SHAGGY-NOTES.md`)
+naming its authors and listing what was changed. Start with `!Shaggy_Core/CREDITS.md`.
+
+ShaggyAIO's own code is released under GPL v3 (`LICENSE`). Every bundled addon keeps its own license;
+see `LICENSE-NOTICE.md`. If you are an addon author and want your addon removed from the pack, open an issue and it will be.
+
+
+## Issues
+
+Found a bug? Report it at https://github.com/UnePomme (the link is also in game, on the first-login popup and
+in the Shaggy AIO About window).
+
+
 ## Contributing
+
+### Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.

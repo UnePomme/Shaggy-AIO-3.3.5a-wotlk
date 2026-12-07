@@ -407,6 +407,9 @@ local npcDefaults = { profile = Bartender4:Merge({
 	myDebuffs = false,   -- only the ones you cast
 	buffs = false,       -- buff icons too (after the debuffs)
 }, Bartender4.Bar.defaults) }
+-- ShaggyAIO: keep the target bar up while riding a vehicle (the Bartender default hides bars with the vehicle UI).
+-- Set after Merge, which can't copy a false value. Changeable in the bar's Visibility tab.
+npcDefaults.profile.visibility.vehicleui = false
 
 local NPCMod = Bartender4:NewModule("DiabloNPC")
 local NPCBar = setmetatable({}, { __index = Bar })
@@ -741,6 +744,8 @@ function NPCMod:SetupOptions()
 			},
 			-- the standard Bartender "Positioning" tab: anchor, exact X / Y, centre buttons, reset
 			position = Bartender4.Bar.prototype:GetOptionObject().table.position,
+			-- the standard Bartender "Visibility" tab: hide on vehicle / in combat / no target etc.
+			visibility = Bartender4.Bar.prototype:GetOptionObject().table.visibility,
 		}
 		self.disabledoptions = { general = { type = "group", name = "General Settings", cmdInline = true, order = 1, args = { enabled = enabled } } }
 		self.options = { order = 104, type = "group", name = "Diablo NPC Bar", desc = "Diablo-style target bar (DiabolicUI artwork)", childGroups = "tab" }

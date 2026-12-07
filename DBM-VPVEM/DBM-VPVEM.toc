@@ -1,0 +1,15 @@
+## Interface: 30300
+## Title: Shaggy_DBM Voicepack VEM|cFF00FF00 v3.0.56|r
+## DefaultState: enabled
+## RequiredDeps: DBM-Core
+## Author: Iceoven
+## Version: 3.0.56
+## LoadOnDemand: 1
+## X-VPVEM-Version: 49d3d7e
+## X-DBM-Voice: 1
+## X-DBM-Voice-Name: VEM English Female
+## X-DBM-Voice-Name-ruRU: VEM Английский женский
+## X-DBM-Voice-Name-koKR: VEM 영어 여성
+## X-DBM-Voice-ShortName: VEM
+## X-DBM-Voice-Version: 13
+## X-DBM-Voice-HasCount: 1

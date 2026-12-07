@@ -84,9 +84,18 @@ end)
 
 -- switch this character to the Shaggy AIO layout (addons with profiles switch profile; the others get
 -- the Shaggy AIO settings in place of their own), then reload
+Shaggy_GitHubURL = Shaggy_GitHubURL or "https://github.com/UnePomme"
+
 StaticPopupDialogs["SHAGGY_AIO_PROFILE"] = {
-	text = "Switch this character to the |cffffd100Shaggy AIO|r layout?\n\nAddons with profiles switch to the \"Shaggy AIO\" profile (your own profiles are kept). Addons without profiles (HealBot skins, bags, nameplates, MoveAnything...) get the Shaggy AIO settings instead of yours.\n\nThe interface reloads.\n\n|cff999999You can do this any time later with the \"Shaggy AIO layout\" button in the Shaggy Hub, or /shub profile.|r",
+	text = "Switch this character to the |cffffd100Shaggy AIO|r layout?\n\nAddons with profiles switch to the \"Shaggy AIO\" profile (your own profiles are kept). Addons without profiles (HealBot skins, bags, nameplates, MoveAnything...) get the Shaggy AIO settings instead of yours.\n\nThe interface reloads.\n\n|cff999999You can do this any time later with the \"Shaggy AIO layout\" button in the Shaggy Hub, or /shub profile.|r\n\nIf you run into problems, please report them at (Ctrl+C to copy):",
 	button1 = YES, button2 = NO,
+	hasEditBox = 1,
+	-- the box only holds the link to copy: Enter does not accept, typing does not change it
+	EditBoxOnEnterPressed = function(self) self:HighlightText() end,
+	EditBoxOnEscapePressed = function(self) self:GetParent():Hide() end,
+	EditBoxOnTextChanged = function(self)
+		if self:GetText() ~= Shaggy_GitHubURL then self:SetText(Shaggy_GitHubURL) self:HighlightText() end
+	end,
 	OnAccept = function()
 		Seed("settings", true) Seed("core", true) Seed("quests", true)
 		ReloadUI()
@@ -97,9 +106,21 @@ StaticPopupDialogs["SHAGGY_AIO_PROFILE"] = {
 		self.shaggyStrata = self.shaggyStrata or self:GetFrameStrata()
 		self:SetFrameStrata("FULLSCREEN_DIALOG")
 		self:Raise()
+		local eb = _G[self:GetName() .. "EditBox"]
+		if eb then
+			self.shaggyEBWidth = self.shaggyEBWidth or eb:GetWidth()
+			eb:SetWidth(240)
+			eb:SetText(Shaggy_GitHubURL)
+			eb:HighlightText()
+		end
 	end,
 	OnHide = function(self)
 		if self.shaggyStrata then self:SetFrameStrata(self.shaggyStrata) end
+		local eb = _G[self:GetName() .. "EditBox"]
+		if eb then
+			eb:SetText("")
+			if self.shaggyEBWidth then eb:SetWidth(self.shaggyEBWidth) end
+		end
 	end,
 }
 

@@ -1,0 +1,39 @@
+## Interface: 30300
+## Title: Shaggy_DBM Zul'Gurub|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## RequiredDeps: DBM-Core
+## SavedVariables: DBMZG_AllSavedVars
+## SavedVariablesPerCharacter: DBMZG_SavedStats
+## X-DBM-Mod: 1
+## X-DBM-Mod-Category: Classic
+## X-DBM-StatTypes: normal
+## X-DBM-Mod-Sort: 1104
+## X-DBM-Mod-MapID: 698
+## X-DBM-Mod-Name: Zul'Gurub
+## X-DBM-Mod-Name-zhCN: 祖尔格拉布
+## X-DBM-Mod-Name-ruRU: Зул'Гуруб
+## X-DBM-Mod-LoadZone: Zul'Gurub
+## X-DBM-Mod-LoadZone-zhCN: 祖尔格拉布
+## X-DBM-Mod-LoadZone-ruRU: Зул'Гуруб
+
+localization.en.lua
+localization.de.lua
+localization.es.lua
+localization.fr.lua
+localization.kr.lua
+localization.mx.lua
+localization.ru.lua
+localization.cn.lua
+localization.tw.lua
+
+Venoxis.lua
+Jeklik.lua
+Marli.lua
+Thekal.lua
+Arlokk.lua
+Hakkar.lua
+Bloodlord.lua
+EdgeOfMadness.lua
+Gahzranka.lua
+Jindo.lua

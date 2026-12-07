@@ -1,9 +1,10 @@
 ## Interface: 30300
-## Title: Shaggy_Quests_Locales
+## Title: Shaggy_Quests_Locales|cFF00FF00 v3.0.56|r
 ## Notes: Questie item / NPC / object / quest names in other languages. Loaded by !Shaggy_Quests only when needed (part of ShaggyAIO)
 ## Author: Questie by Aero/Logon/Muehe/TheCrux(BreakBB)/Drejjmit/Dyaxler/Schaka/Zoey/Everyone else | 3.3.5a port by widxwer | packaged by Shaggy
 ## X-Credits: See !Shaggy_Quests\CREDITS.md
-## Version: 9.5.1-shaggy6
+## Version: 3.0.56
+## X-Questie-Version: 9.5.1-shaggy6
 ## Dependencies: !Shaggy_Quests
 ## LoadOnDemand: 1
 

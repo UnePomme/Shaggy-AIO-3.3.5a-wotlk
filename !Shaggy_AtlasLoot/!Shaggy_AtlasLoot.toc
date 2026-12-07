@@ -1,0 +1,37 @@
+## Interface: 30300
+## Title: Shaggy_AtlasLoot|cFF00FF00 v3.0.56|r
+## Notes: AtlasLoot Enhanced and the Atlas maps. Started by !Shaggy_Core a few seconds after login, or when you open the world map or type /al or /atlas (part of ShaggyAIO)
+## Author: AtlasLoot Enhanced by Hegarol and the AtlasLoot team | packaged by Shaggy
+## X-Credits: See !Shaggy_Core\Raid\CREDITS.md
+## Version: 3.0.56
+## X-AtlasLoot-Version: 5.11.04-shaggy
+## Dependencies: !Shaggy_Core
+## LoadOnDemand: 1
+
+Raid\AtlasLoot\Locales\Locales.xml
+Raid\AtlasLoot\TableRegister\TableRegister.xml
+Raid\AtlasLoot\AtlasLayout\AtlasLayout.xml
+Raid\AtlasLoot\Add_Ons\Addons.xml
+Raid\AtlasLoot\Menus\Menus.xml
+Raid\AtlasLoot\Core\AtlasLoot.xml
+Raid\AtlasLoot\DefaultFrame\AtlaslootDefaultFrame.xml
+Raid\AtlasLoot\modules.xml
+Raid\AtlasLoot\Atlas\Shaggy_AtlasMapsData.lua
+Raid\AtlasLoot\Shaggy_AtlasLootMap.lua
+Raid\AtlasLoot\Shaggy_AtlasWindow.lua
+# --- AtlasLoot loot tables (was !Shaggy_Core_LootData) ---
+# --- OriginalWoW ---
+Raid\AtlasLootData\OriginalWoW\originalwow.lua
+Raid\AtlasLootData\OriginalWoW\localization.lua
+# --- BurningCrusade ---
+Raid\AtlasLootData\BurningCrusade\burningcrusade.lua
+Raid\AtlasLootData\BurningCrusade\localization.lua
+# --- WrathoftheLichKing ---
+Raid\AtlasLootData\WrathoftheLichKing\wrathofthelichking.lua
+Raid\AtlasLootData\WrathoftheLichKing\localization.lua
+# --- Crafting ---
+Raid\AtlasLootData\Crafting\crafting.lua
+Raid\AtlasLootData\Crafting\localization.lua
+# --- WorldEvents ---
+Raid\AtlasLootData\WorldEvents\worldevents.lua
+Raid\AtlasLootData\WorldEvents\localization.lua

@@ -1,0 +1,39 @@
+## Interface: 30300
+## Title: Shaggy_DBM Molten Core|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## RequiredDeps: DBM-Core
+## SavedVariables: DBMMC_AllSavedVars
+## SavedVariablesPerCharacter: DBMMC_SavedStats
+## X-DBM-Mod: 1
+## X-DBM-Mod-Type: RAID
+## X-DBM-Mod-Category: Classic
+## X-DBM-StatTypes: normal
+## X-DBM-Mod-MapID: 697
+## X-DBM-Mod-Sort: 1107
+## X-DBM-Mod-Name: Molten Core
+## X-DBM-Mod-Name-zhCN: 熔火之心
+## X-DBM-Mod-Name-ruRU: Огненные Недра
+## X-DBM-Mod-LoadZone-zhCN: 熔火之心
+
+localization.en.lua
+localization.es.lua
+localization.mx.lua
+localization.ru.lua
+localization.de.lua
+localization.fr.lua
+localization.kr.lua
+localization.tw.lua
+localization.cn.lua
+
+MCTrash.lua
+Lucifron.lua
+Magmadar.lua
+Gehennas.lua
+Garr.lua
+Geddon.lua
+Shazzrah.lua
+Sulfuron.lua
+Golemagg.lua
+Majordomo.lua
+Ragnaros.lua

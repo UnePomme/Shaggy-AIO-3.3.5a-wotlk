@@ -1,0 +1,34 @@
+## Interface: 30300
+## Title: Shaggy_DBM Eye of Eternity|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## RequiredDeps: DBM-Core
+## SavedVariables: DBMEyeOfEternity_AllSavedVars
+## SavedVariablesPerCharacter: DBMEyeOfEternity_SavedStats
+## X-DBM-Mod: 1
+## X-DBM-Mod-Type: RAID
+## X-DBM-Mod-Category: WOTLK
+## X-DBM-StatTypes: normal,normal25
+## X-DBM-Mod-Name: Eye of Eternity
+## X-DBM-Mod-Name-deDE: Das Auge der Ewigkeit
+## X-DBM-Mod-Name-ruRU: Око Вечности
+## X-DBM-Mod-Name-zhTW: 永恆之眼
+## X-DBM-Mod-Name-zhCN: 永恒之眼
+## X-DBM-Mod-Name-koKR: 영원의 눈
+## X-DBM-Mod-Name-esES: El Ojo de la Eternidad
+## X-DBM-Mod-Sort: 5
+## X-DBM-Mod-MapID: 528
+## X-DBM-Mod-LoadZone: The Eye of Eternity
+## X-DBM-Mod-LoadZone-zhCN: 永恒之眼
+## X-DBM-Mod-LoadZone-ruRU: Око Вечности
+
+localization.en.lua
+localization.fr.lua
+localization.de.lua
+localization.ru.lua
+localization.tw.lua
+localization.kr.lua
+localization.es.lua
+localization.cn.lua
+
+Malygos.lua

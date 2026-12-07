@@ -204,7 +204,7 @@ function sdm_CompareFuncs()
 		end
 	end
 	if result then
-		local f = getglobal("sdm_testResultFrame")
+		local f = getglobal("SDM_testResultFrame") -- ShaggyAIO fix: name didn't match the frame made below
 		if not f then
 			f = CreateFrame("Frame", "SDM_testResultFrame", UIParent)
 			f:SetWidth(300)
@@ -216,7 +216,7 @@ function sdm_CompareFuncs()
 			f.close:SetScript("OnClick", function() f:Hide() end)
 			f.scroll = CreateFrame("ScrollFrame", "sdm_sillyName", f, "UIPanelScrollFrameTemplate")
 			f.box = CreateFrame("EditBox", nil, f)
-			f.scroll:SetScrollChild(box)
+			f.scroll:SetScrollChild(f.box) -- ShaggyAIO fix: was an undefined "box" (/sdm test errored)
 			f.scroll:SetHeight(100)
 			f.scroll:SetWidth(100)
 			f.scroll:SetPoint("BOTTOM")

@@ -8,6 +8,8 @@ function sdm_SlashHandler(command)
 		end
 	elseif command:lower()=="test" then
 		sdm_CompareFuncs()
+	elseif (command:lower()=="seq" or command:lower()=="sequence") and sdm_SequenceHelp then
+		sdm_SequenceHelp()
 	elseif command:sub(1,4):lower()=="run " then
 		sdm_RunScript(command:sub(5))
 	else print("SDM did not recognize the command \""..command.."\"")
@@ -33,7 +35,8 @@ end
 function sdm_GetSdmID(macroIndex)
 	local thisMacroText=GetMacroBody(macroIndex)
 	if thisMacroText and thisMacroText:sub(1,4)=="#sdm" then
-		return sdm_charsToNum(thisMacroText:sub(5,thisMacroText:find("\n")-1))
+		local nl = thisMacroText:find("\n") -- ShaggyAIO fix: a one-line "#sdm..." body used to error here
+		return sdm_charsToNum(thisMacroText:sub(5, nl and nl-1 or -1))
 	else
 		return nil
 	end
@@ -55,6 +58,7 @@ function sdm_SetUpMacro(mTab)
 		return
 	end
 	local text = mTab.text
+	if sdm_SetUpSequence then text = sdm_SetUpSequence(mTab) or text end -- ShaggyAIO: one-button sequences (Shaggy_SDMSequence.lua)
 	local perCharacter = mTab.character~=nil
 	local ID = mTab.ID
 	local icon = mTab.icon
@@ -67,21 +71,22 @@ function sdm_SetUpMacro(mTab)
 	if text:len()<=charLimit then
 		frameText = text
 	else
+		-- ShaggyAIO fix: the old loop skipped blank lines but still cut one line off the text per step,
+		-- so in long macros with blank lines some lines ended up in BOTH parts and ran twice.
 		frameText = ""
 		local linkText = "\n"..sdm_GetLinkText(nextFrameName)
-		for line in text:gmatch("[^\r\n]+") do
-			if line~="" then
-				if frameText~="" then --if this is not the first line of the frame, we need to add a carriage return before it.
-					line="\n"..line
-				end
-				if frameText:len()+line:len()+linkText:len() > charLimit then --adding this line would be too much, so just add the link and be done with it. (note that this line does NOT get removed from the master text)
-					frameText = frameText..linkText
-					break
-				end
-				frameText = frameText..line
+		local lines, used = {}, 0
+		for line in text:gmatch("[^\r\n]+") do lines[#lines+1] = line end
+		for i, line in ipairs(lines) do
+			if frameText~="" then line="\n"..line end
+			if frameText:len()+line:len()+linkText:len() > charLimit then --adding this line would be too much, so just add the link and be done with it.
+				frameText = frameText..linkText
+				break
 			end
-			text=text:sub((text:find("\n") or text:len())+1) --remove the line from the text
+			frameText = frameText..line
+			used = i
 		end
+		text = table.concat(lines, "\n", used+1)
 	end
 	sdm_SetUpMacroFrames(nextFrameName, text, 1)
 	if type=="b" then
@@ -181,7 +186,7 @@ function sdm_EndSending(text)
 	sdm_sending=nil
 	sdm_sendReceiveFrame_cancelSendButton:Disable()
 	if sdm_currentEdit then
-		sdm_sendReceiveFrame_sendButton:Enable()
+		if sdm_macros[sdm_currentEdit] and sdm_macros[sdm_currentEdit].type~="c" then sdm_sendReceiveFrame_sendButton:Enable() end
 	end
 	sdm_sendReceiveFrame_sendPartyRadio:Enable()
 	sdm_sendReceiveFrame_sendRaidRadio:Enable()
@@ -353,7 +358,7 @@ function sdm_CompareVersions(firstString, secondString) --returns 1 if the first
 				numbers[i]=strings[i]:sub(1, indexOfPeriod-1)
 				strings[i] = strings[i]:sub(indexOfPeriod+1)
 			end
-			numbers[i] = tonumber(numbers[i])
+			numbers[i] = tonumber(numbers[i]) or 0 -- ShaggyAIO fix: a non-number version from another player used to error
 		end
 		if numbers[1] > numbers[2] then
 			return 1
@@ -418,7 +423,9 @@ function sdm_FilterButtonClicked(self, _, _, on)
 end
 function sdm_SendButtonClicked()
 	local channel
-	local target
+	local target, realm
+	local mTab = sdm_macros[sdm_currentEdit]
+	if not mTab or mTab.type=="c" then return end -- ShaggyAIO fix: nothing (or a folder) selected
 	if sdm_sendReceiveFrame_sendPartyRadio:GetChecked() then
 		channel="PARTY"
 	elseif sdm_sendReceiveFrame_sendRaidRadio:GetChecked() then
@@ -446,7 +453,7 @@ function sdm_SendButtonClicked()
 	sdm_SendMacro(sdm_macros[sdm_currentEdit], channel, target)
 end
 function sdm_ReceiveButtonClicked()
-	local sender
+	local sender, realm
 	if sdm_sendReceiveFrame_receiveTargetRadio:GetChecked() then
 		if UnitIsPlayer("target") then
 			sender, realm = UnitName("target")
@@ -521,8 +528,10 @@ function sdm_SelectItem(newCurrentEdit)
 		end
 		sdm_mainFrame_editScrollFrame_text:SetText(sdm_macros[sdm_currentEdit].text or "")
 		sdm_mainFrame_saveButton:Disable()
-		if not sdm_sending then
+		if not sdm_sending and sdm_macros[sdm_currentEdit].type~="c" then -- ShaggyAIO fix: folders can't be sent
 			sdm_sendReceiveFrame_sendButton:Enable()
+		else
+			sdm_sendReceiveFrame_sendButton:Disable()
 		end
 		sdm_currentTitle:SetText(sdm_GetColor(sdm_macros[sdm_currentEdit].type, sdm_GetTitle(sdm_macros[sdm_currentEdit])))
 		sdm_currentTitle:Show()
@@ -688,11 +697,12 @@ function sdm_UpdateList()
 				listItem.icon:SetTexture("Interface\\Buttons\\UI-PlusButton-UP")
 			end
 		else
+			local texture -- ShaggyAIO fix: was a global; and a missing Blizzard macro broke the whole list
 			if mTab.icon==1 then
-				if mTab.type=="b" and sdm_UsedByThisChar(mTab) then
-					_,texture = GetMacroInfo(sdm_GetMacroIndex(mTab.ID))
-				else
-					texture = nil
+				local idx = mTab.type=="b" and sdm_UsedByThisChar(mTab) and sdm_GetMacroIndex(mTab.ID)
+				if idx then
+					local _
+					_,texture = GetMacroInfo(idx)
 				end
 			else
 				texture = GetMacroIconInfo(mTab.icon)
@@ -703,7 +713,7 @@ function sdm_UpdateList()
 			listItem.slotIcon:SetWidth(sdm_iconSize*64/36)
 			listItem.slotIcon:SetHeight(sdm_iconSize*64/36)
 			if mTab.type=="b" and sdm_UsedByThisChar(mTab) then
-				listItem:SetScript("OnDragStart", function() PickupMacro(sdm_GetMacroIndex(sdm_macros[this.index].ID)) end)
+				listItem:SetScript("OnDragStart", function(self) local idx = sdm_macros[self.index] and sdm_GetMacroIndex(sdm_macros[self.index].ID) if idx then PickupMacro(idx) end end)
 			else
 				listItem:SetScript("OnDragStart", nil)
 			end
@@ -939,7 +949,7 @@ function sdm_buttonTextCheckBoxClicked(checked)
 end
 function sdm_CollapseAllButtonClicked(self)
 	local allOpenOrClosed = self:GetChecked()==nil
-	for _,v in ipairs(sdm_macros) do
+	for _,v in pairs(sdm_macros) do -- ShaggyAIO fix: ipairs missed most folders
 		if v.type=="c" then
 			v.open = allOpenOrClosed
 		end
@@ -999,9 +1009,8 @@ function sdm_GetLink(mTab)
 	end
 end
 function sdm_PickupMacro(ID)
-	if sdm_macros[ID].type=="b" then
-		PickupMacro(sdm_GetMacroIndex(ID))
-	end
+	local idx = sdm_macros[ID] and sdm_macros[ID].type=="b" and sdm_GetMacroIndex(ID)
+	if idx then PickupMacro(idx) end
 end
 function sdm_Quit(append)
 	local scriptOnQuit = "sdm_mainFrame:Hide() sdm_changeIconFrame:Hide() sdm_newFolderFrame:Hide()"
@@ -1284,7 +1293,8 @@ function sdm_DefaultMacroFrameLoaded()
 		for i,v in pairs(sdm_macros) do
 			if v.type=="b" and sdm_UsedByThisChar(v) and ((globalTab and (not v.character)) or ((not globalTab) and v.character and v.character.name==sdm_thisChar.name and v.character.realm==sdm_thisChar.realm)) then
 				local index = sdm_GetMacroIndex(v.ID)
-				local prefix = "MacroButton"..index-MacroFrame.macroBase
+				local prefix = index and _G["MacroButton"..(index-MacroFrame.macroBase)] and "MacroButton"..(index-MacroFrame.macroBase) -- ShaggyAIO fix: missing macro broke the Blizzard macro window
+				if prefix then
 				if index == MacroFrame.selectedMacro then --The currently selected macro is a SDM macro.  Deselect it for now, then later select another one.
 					selectedIsSDM = index-MacroFrame.macroBase
 					_G[prefix]:SetChecked(nil)
@@ -1294,6 +1304,7 @@ function sdm_DefaultMacroFrameLoaded()
 				_G[prefix]:Disable()
 				_G[prefix.."Icon"]:SetTexture("Interface\\MacroFrame\\MacroFrame-Icon")
 				_G[prefix.."Name"]:SetText("SDM")
+				end
 			end
 		end
 		if selectedIsSDM then

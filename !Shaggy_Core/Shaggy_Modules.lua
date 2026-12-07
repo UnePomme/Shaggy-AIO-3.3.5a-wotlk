@@ -192,14 +192,23 @@ local watch = CreateFrame("Frame")
 watch:RegisterEvent("ADDON_LOADED")
 watch:RegisterEvent("PLAYER_LOGIN")
 watch:RegisterEvent("PLAYER_ENTERING_WORLD")
+local otherFrom   -- after the pack: other addons that load at login (WeakAuras, ...) are timed on their own
 watch:SetScript("OnEvent", function(self, event, addon)
 	if event == "ADDON_LOADED" then
+		if otherFrom and addon ~= "!Shaggy_Quests" and not timeline.login then
+			if not addon:find("^Blizzard_") and not addon:find("^!Shaggy") then
+				local s = Stat(addon)
+				s.load = s.load + (clock() - otherFrom)
+			end
+			otherFrom = clock()
+		end
 		if addon == "!Shaggy_Core" then
 			timeline.loaded = clock()
 			if fileStats then fileStats.stop() end
 			-- the quest pack loads right after: time its files, and own the Ace3 addons it makes
 			HookAce()
 			questsFrom, loadingQuests = clock(), true
+			otherFrom = clock()
 			local Ace = LibStub and LibStub("AceAddon-3.0", true)
 			aceBefore = {}
 			if Ace and Ace.addons then for name in pairs(Ace.addons) do aceBefore[name] = true end end
@@ -216,6 +225,7 @@ watch:SetScript("OnEvent", function(self, event, addon)
 			end
 			aceBefore = nil
 			HookAce()
+			otherFrom = clock()
 		end
 		return
 	end

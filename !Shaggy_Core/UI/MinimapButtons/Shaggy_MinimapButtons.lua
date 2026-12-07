@@ -19,6 +19,7 @@ local IGNORE = {
 
 local hidden = CreateFrame("Frame") hidden:Hide()
 local entries, byButton = {}, {}
+local seq = 0   -- order in which entries were first listed (last tie-break of the sort)
 local db
 
 local function DB()
@@ -63,12 +64,21 @@ local function LooksLikeButton(f)
 	return w >= 24 and w <= 40 and h >= 24 and h <= 40
 end
 
+-- clearer names for some addons' own buttons (key: the name squashed to lower-case letters and digits)
+local RENAME = {
+	questie = "Questie Tracker",
+	attunebroker = "Attune",
+	healbotmm = "HealBot",
+}
+
 local function Add(btn, ldbName, ldbObject, holder)
 	if byButton[btn] then return end
+	local name = ldbName or CleanName(btn:GetName() or "?")
+	name = RENAME[(name:lower():gsub("[^%a%d]", ""))] or name
 	local e = {
 		button = btn,
 		holder = holder,                 -- the frame that is tucked away (the button itself, or its holder)
-		name = ldbName or CleanName(btn:GetName() or "?"),
+		name = name,
 		icon = (ldbObject and ldbObject.icon) or IconOf(btn),
 		ldb = ldbObject,
 		parent = btn:GetParent(),
@@ -177,10 +187,10 @@ local SETTINGS = {
 	{ id = "Factionizer", name = "Factionizer", icon = "INV_Misc_Tabardpvp_01",
 		open = function() if FIZ_ToggleConfigWindow then FIZ_ToggleConfigWindow() return true end end },
 	{ id = "Overachiever", name = "Overachiever", slash = { "/overachiever", "/oa" }, icon = "Achievement_Quests_Completed_08" },
-	{ ui = true, id = "Questie", name = "Questie", slash = { "/questie" }, icon = "INV_Misc_Book_08", addon = "!Shaggy_Quests" },
+	{ ui = true, id = "Questie", name = "Questie Settings", slash = { "/questie" }, icon = "INV_Misc_Book_08", addon = "!Shaggy_Quests", always = true },
 }
 
-local function Squash(s) return (s or ""):lower():gsub("[^%a%d]", "") end
+local function Squash(s) return ((s or ""):lower():gsub("[^%a%d]", "")) end   -- one value (gsub also returns a count)
 
 -- the slash command an addon really registered, if any of ours match
 local function FindSlash(list)
@@ -191,7 +201,7 @@ local function FindSlash(list)
 			for i = 1, 9 do
 				local cmd = _G["SLASH_" .. key .. i]
 				if not cmd then break end
-				if cmd:lower() == want then return key, cmd end
+				if type(cmd) == "string" and cmd:lower() == want then return key, cmd end
 			end
 		end
 	end
@@ -423,8 +433,28 @@ local function OpenSettings(s)
 	ShowInfo(s)
 end
 
+local function RemoveEntry(e)
+	for i = #entries, 1, -1 do
+		if entries[i] == e then tremove(entries, i) end
+	end
+end
+
 local function AddSettingsEntries()
 	for _, s in ipairs(SETTINGS) do
+		-- an addon that starts after login (TSM, AtlasLoot, Questie...) gets its own button later: then its
+		-- settings entry goes, so it isn't listed twice
+		if s.entry and not s.always then
+			local names = { Squash(s.id), Squash(s.name) }
+			for _, m in ipairs(s.match or {}) do names[#names + 1] = m end
+			for _, e in ipairs(entries) do
+				if not e.settings and s.entry then
+					local en = Squash(e.name)
+					for _, n in ipairs(names) do
+						if n ~= "" and en:find(n, 1, true) then RemoveEntry(s.entry) s.entry = nil break end
+					end
+				end
+			end
+		end
 		if ModuleOn(s) and not s.entry then
 			-- skip it when the addon already has its own minimap button in the list
 			local have
@@ -468,14 +498,24 @@ local function Scan()
 	end
 	AddSettingsEntries()
 	-- addons with a real window or menu first (white), then those that only have our info window (grey)
+	-- same order every time: each entry gets one sort key (grey last, then name, then kind, then when it was
+	-- first listed). The old compare could leave the grey ones half-sorted and moving between openings.
 	for _, e in ipairs(entries) do
 		local st = e.settings
-		e.infoOnly = st and (st.actions or (not st.menu and not st.open and not FindSlash(st.slash) and not FindPanel(st))) and true or false
+		if st then
+			local ok, grey = pcall(function()
+				return (st.actions or (not st.menu and not st.open and not FindSlash(st.slash) and not FindPanel(st))) and true or false
+			end)
+			e.infoOnly = ok and grey or false
+		else
+			e.infoOnly = false
+		end
+		seq = seq + (e.seq and 0 or 1)
+		e.seq = e.seq or seq
+		e.sortKey = (e.infoOnly and "1" or "0") .. "\001" .. tostring(e.name):lower() .. "\001" .. (st and "1" or "0")
+			.. "\001" .. ("%06d"):format(e.seq)
 	end
-	table.sort(entries, function(a, b)
-		if a.infoOnly ~= b.infoOnly then return not a.infoOnly end
-		return a.name:lower() < b.name:lower()
-	end)
+	table.sort(entries, function(a, b) return a.sortKey < b.sortKey end)
 	for _, e in ipairs(entries) do
 		if db.collect then Tuck(e) else Untuck(e) end
 	end
@@ -588,6 +628,29 @@ local function ShowAbout()
 		local foot = about:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 		foot:SetPoint("BOTTOMLEFT", 22, 46)
 		foot:SetText("Grey = switched off. Turn modules on or off in the Shaggy Hub (/shub).")
+		-- where to report problems (WoW can't open links: a box to copy it from)
+		local rep = about:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+		rep:SetPoint("BOTTOMLEFT", 22, 22)
+		rep:SetText("Report issues:")
+		local url = Shaggy_GitHubURL or "https://github.com/UnePomme"
+		local eb = CreateFrame("EditBox", nil, about, "InputBoxTemplate")
+		eb:SetWidth(190) eb:SetHeight(20)
+		eb:SetPoint("LEFT", rep, "RIGHT", 10, 0)
+		eb:SetAutoFocus(false)
+		eb:SetFontObject("GameFontHighlightSmall")
+		eb:SetText(url)
+		eb:SetCursorPosition(0)
+		eb:SetScript("OnTextChanged", function(self) if self:GetText() ~= url then self:SetText(url) self:HighlightText() end end)
+		eb:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+		eb:SetScript("OnEditFocusLost", function(self) self:HighlightText(0, 0) end)
+		eb:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+		eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+		eb:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_TOP")
+			GameTooltip:AddLine("Click, then Ctrl+C to copy")
+			GameTooltip:Show()
+		end)
+		eb:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		local hub = CreateFrame("Button", nil, about, "UIPanelButtonTemplate")
 		hub:SetWidth(110) hub:SetHeight(22)
 		hub:SetPoint("BOTTOMRIGHT", -18, 16)

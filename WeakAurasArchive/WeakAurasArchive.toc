@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: Shaggy_WA Archive|cFF00FF00 v3.0.56|r
+## Version: 3.0.56
+## LoadOnDemand: 1
+## SavedVariables: WeakAurasArchive
+## Dependencies: WeakAuras
+
+WeakAurasArchive.lua
