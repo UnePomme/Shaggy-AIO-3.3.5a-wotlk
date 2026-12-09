@@ -25,3 +25,7 @@ Chat addon for ChromieAIO. All credit for the code goes to the original authors.
 - Sound, font and texture paths changed from `Prat-3.0\` to `!Shaggy_Core\Chat\Prat\`
   (`addon/addon.lua`, `fonts/fonts.lua`, `modules/CopyChat.lua`, `services/folderlocation.lua`).
 - Saved settings (Prat3DB, Prat3HighCPUPerCharDB) carried over.
+
+## ShaggyAIO change (3.0.64)
+- Tab channel switching while typing (`Shaggy_TabChat.lua`, new code by Shaggy): Tab / Shift-Tab on an empty chat box,
+  Ctrl-Tab with text. Uses Blizzard's ChatEdit_CustomTabPressed hook; Prat's name completion is unchanged.

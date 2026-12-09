@@ -1,9 +1,9 @@
 ## Interface: 30300
-## Title: Shaggy_Quests|cFF00FF00 v3.0.59|r
+## Title: Shaggy_Quests|cFF00FF00 v3.0.67|r
 ## Author: Questie by Aero/Logon/Muehe/TheCrux(BreakBB)/Drejjmit/Dyaxler/Schaka/Zoey/Everyone else | 3.3.5a port by widxwer | packaged by Shaggy
 ## X-Credits: See CREDITS.md
 ## Notes: Questie - quests, objectives and quest givers on your map and minimap (part of ShaggyAIO)
-## Version: 3.0.59
+## Version: 3.0.67
 ## X-Questie-Version: 9.5.1-shaggy6
 ## OptionalDeps: !Shaggy_Core, Ace3, CallbackHandler-1.0, HereBeDragons, LibDataBroker-1.1, LibDBIcon-1.0, LibSharedMedia-3.0, LibStub, LibUIDropDownMenu, !Swatter
 ## SavedVariables: QuestieConfig, TomTomDB, TomTomWaypoints

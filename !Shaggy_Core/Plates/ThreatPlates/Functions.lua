@@ -308,10 +308,12 @@ do
 										local S = db.tHPbarColor
 										return S.r, S.b, S.b
 									else
+										if Shaggy_TP_NoThreat and Shaggy_TP_NoThreat(unit) then local G = db.settings["dps"].threatcolor.LOW return G.r, G.g, G.b end
 										local T = db.settings["tank"].threatcolor[unit.threatSituation]
 										return T.r, T.g, T.b
 									end
 								else
+									if Shaggy_TP_NoThreat and Shaggy_TP_NoThreat(unit) then local G = db.settings["dps"].threatcolor.LOW return G.r, G.g, G.b end
 									local T = db.settings["tank"].threatcolor[unit.threatSituation]
 									return T.r, T.g, T.b
 								end
@@ -330,6 +332,11 @@ do
 				local R = db.settings.raidicon.hpMarked[unit.raidIcon]
 				return R.r, R.g, R.b
 			else
+				-- ShaggyAIO: tank colours - a mob you're not on the threat list of at all shows the "good" colour, not "low threat" red
+				if style == "tank" and Shaggy_TP_NoThreat and Shaggy_TP_NoThreat(unit) then
+					local G = db.settings["dps"].threatcolor.LOW
+					return G.r, G.g, G.b
+				end
 				local T = db.settings[style].threatcolor[unit.threatSituation]
 				return T.r, T.g, T.b
 			end

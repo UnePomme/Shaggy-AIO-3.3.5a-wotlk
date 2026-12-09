@@ -11,11 +11,11 @@ end
 
 
 local function showMenu(dropdownMenu, which, unit, name, userData, ...)
-    local f
+    local f, button -- ShaggyAIO fix: "button" was a global
 	for i=1, UIDROPDOWNMENU_MAXBUTTONS do
 		button = _G["DropDownList"..UIDROPDOWNMENU_MENU_LEVEL.."Button"..i];
 
-        f = registry[button.value]
+        f = button and registry[button.value]
 		-- Patch our handler function back in
 		if f then
 		    button.func = UnitPopupButtons[button.value].func

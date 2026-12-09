@@ -110,6 +110,7 @@ local function NewOrb(parent)
 	o.text = over:CreateFontString(nil, "OVERLAY")
 	o.text:SetFontObject(FontNumber)
 	o.text:SetTextColor(229/255, 178/255, 25/255, .9)
+	o.text:SetShadowColor(0, 0, 0, 1) o.text:SetShadowOffset(1, -1) -- readable on top of the liquid
 
 	f:SetScript("OnUpdate", function(_, elapsed) o:OnUpdate(elapsed) end)
 	return o
@@ -124,7 +125,7 @@ function Orb:SetSize(size)
 	self.back:SetWidth(ring) self.back:SetHeight(ring)
 	self.border:SetWidth(ring) self.border:SetHeight(ring)
 	self.text:ClearAllPoints()
-	self.text:SetPoint("BOTTOM", self.frame, "TOP", 0, size * .12)
+	self.text:SetPoint("TOP", self.frame, "TOP", 0, -size * .14) -- inside the orb, top middle
 	self:Draw(self.shown)
 end
 
@@ -407,9 +408,6 @@ local npcDefaults = { profile = Bartender4:Merge({
 	myDebuffs = false,   -- only the ones you cast
 	buffs = false,       -- buff icons too (after the debuffs)
 }, Bartender4.Bar.defaults) }
--- ShaggyAIO: keep the target bar up while riding a vehicle (the Bartender default hides bars with the vehicle UI).
--- Set after Merge, which can't copy a false value. Changeable in the bar's Visibility tab.
-npcDefaults.profile.visibility.vehicleui = false
 
 local NPCMod = Bartender4:NewModule("DiabloNPC")
 local NPCBar = setmetatable({}, { __index = Bar })
@@ -744,8 +742,6 @@ function NPCMod:SetupOptions()
 			},
 			-- the standard Bartender "Positioning" tab: anchor, exact X / Y, centre buttons, reset
 			position = Bartender4.Bar.prototype:GetOptionObject().table.position,
-			-- the standard Bartender "Visibility" tab: hide on vehicle / in combat / no target etc.
-			visibility = Bartender4.Bar.prototype:GetOptionObject().table.visibility,
 		}
 		self.disabledoptions = { general = { type = "group", name = "General Settings", cmdInline = true, order = 1, args = { enabled = enabled } } }
 		self.options = { order = 104, type = "group", name = "Diablo NPC Bar", desc = "Diablo-style target bar (DiabolicUI artwork)", childGroups = "tab" }
@@ -919,6 +915,7 @@ local function NewButton(bar, def)
 		GameTooltip:AddLine(def.name)
 		local d = type(def.desc) == "function" and def.desc() or def.desc
 		if d then GameTooltip:AddLine(d, 1, 1, 1, true) end
+		if self.freeSlots then GameTooltip:AddLine("Free bag slots: " .. self.freeSlots, 1, .82, 0) end
 		GameTooltip:Show()
 	end)
 	b:SetScript("OnLeave", function(self) self.icon:SetAlpha(.8) GameTooltip:Hide() end)
@@ -926,6 +923,31 @@ local function NewButton(bar, def)
 		def.click(self, mouse)
 		self:Refresh()
 	end)
+	if def.key == "bag" then
+		-- ShaggyAIO: free bag slots on the bag button (normal bags only - profession bags don't count)
+		b.count = b:CreateFontString(nil, "OVERLAY", "NumberFontNormalLarge")
+		b.count:SetPoint("BOTTOMRIGHT", -6, 6)
+		local font, size = b.count:GetFont()
+		if font then b.count:SetFont(font, size, "OUTLINE") end
+		local function Update()
+			local free = 0
+			for bag = 0, NUM_BAG_SLOTS or 4 do
+				local n, bagType = GetContainerNumFreeSlots(bag)
+				if n and (bagType == 0 or bagType == nil) then free = free + n end
+			end
+			b.freeSlots = free
+			b.count:SetText(free)
+			if free == 0 then b.count:SetTextColor(1, .15, .15)
+			elseif free <= 5 then b.count:SetTextColor(1, .82, 0)
+			else b.count:SetTextColor(1, 1, 1) end
+		end
+		local ev = CreateFrame("Frame", nil, b)
+		ev:RegisterEvent("BAG_UPDATE")
+		ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+		ev:SetScript("OnEvent", Update)
+		b:HookScript("OnShow", Update)
+		Update()
+	end
 	return b
 end
 

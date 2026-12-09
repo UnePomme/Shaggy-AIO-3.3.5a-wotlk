@@ -5,6 +5,63 @@ The version lives in !Shaggy_Core.toc (Title and ## Version lines) and in !Shagg
 Each new edit bumps the last number (3.0.1, 3.0.2, ...). Newest entries go at the top.
 
 
+3.0.67 - 2026-12-09
+------------------
+- Details!: no longer joins (and keeps re-joining) a public "Details" chat channel 30 s after login and
+  whenever you leave a group or instance. It leaves that channel if it's in it. The channel was only for swapping
+  plugin data with Details users outside your group; meters, group/raid sync and plugins in your group are
+  unchanged (Raid\Details\core\network.lua).
+
+
+3.0.66 - 2026-12-09
+------------------
+- Undid 3.0.65: Tab chat switching reads channels from GetChannelList again, as in 3.0.64
+  (Chat\Shaggy_TabChat.lua).
+
+
+3.0.65 - 2026-12-09
+------------------
+- Tab chat switching: your numbered channels (General, Trade, custom...) were missing from the cycle. Each channel
+  number is now looked up directly (Chat\Shaggy_TabChat.lua).
+
+
+3.0.64 - 2026-12-09
+------------------
+- Chat: Tab switches the chat channel while typing (like Overwatch). Box empty: Tab = next channel,
+  Shift-Tab = previous. With text typed, Tab still completes names; Ctrl-Tab switches and keeps the text.
+  Cycles Say, Party, Raid, Battleground, Guild, Officer, last whisper, then numbered channels - only the ones
+  you can use. New file Chat\Shaggy_TabChat.lua (part of the Prat module). Needs a full restart (toc changed).
+- New script export-repack.bat/.ps1 (ShaggyAIO folder): exports single addons to the Shaggy-RePack repo.
+
+
+3.0.63 - 2026-12-08
+------------------
+- Fix: "Set Focus" from the right-click menu on yourself / party / players gave "AddOn !Shaggy_Core attempted to call
+  a forbidden function (FocusUnit())". Prat's AltNames module put its "Set Main" entry into those menus, which taints
+  them; it now only goes into the chat-name menu (Chat\Prat\modules\AltNames.lua). Also made a leaked global
+  "button" local in Chat\Prat\services\unitpopupmenus.lua. Needs a full restart (toc changed).
+
+
+3.0.62 - 2026-12-08
+------------------
+- Diablo Orbs: the health and power numbers now sit inside the orbs, top middle (were above the orbs), with a shadow
+  so they read well on top of the liquid. Needs a full restart (toc changed).
+
+
+3.0.61 - 2026-12-07
+------------------
+- Diablo Menu bar (Bartender4): the Bags button shows how many bag slots are free (normal bags only; white,
+  yellow at 5 or fewer, red when full) and the number in its tooltip. Needs a full restart (toc changed).
+
+
+3.0.60 - 2026-12-07
+------------------
+- Threat Plates (tank mode): mobs you're not on the threat list of at all - e.g. someone else pulled them while you
+  fight something else - now show green (the DPS "low threat" colour) instead of tank "low threat" red.
+  New Plates\ThreatPlates\Shaggy_NoThreatColor.lua checks your target, focus, mouseover and party/raid targets
+  a few times a second in combat (mobs nobody targets keep the old colour). Needs a full restart (toc changed).
+
+
 3.0.59 - 2026-12-07
 ------------------
 - WIM's LibWho-2.0 (Chat\WIM\Libs\LibWho-2.0\LibWho-2.0.lua): "/who <zone>" errored with "table index is nil" (line 510)

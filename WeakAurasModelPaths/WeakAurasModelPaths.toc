@@ -1,7 +1,7 @@
 ## Interface: 30300
-## Title: Shaggy_WA Model Paths|cFF00FF00 v3.0.59|r
+## Title: Shaggy_WA Model Paths|cFF00FF00 v3.0.67|r
 ## Author: Mirrored and the WeakAuras Team
-## Version: 3.0.59
+## Version: 3.0.67
 ## X-WeakAuras-Version: 2.16.0-beta1
 ## Notes: Model paths for WeakAuras
 ## Notes-esES: Las rutas de archivos de modelos en 3D para WeakAuras

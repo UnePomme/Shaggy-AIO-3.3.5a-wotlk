@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: Shaggy_DBM Naxxramas|cFF00FF00 v3.0.59|r
-## Version: 3.0.59
+## Title: Shaggy_DBM Naxxramas|cFF00FF00 v3.0.67|r
+## Version: 3.0.67
 ## LoadOnDemand: 1
 ## RequiredDeps: DBM-Core
 ## SavedVariables: DBMNaxx_AllSavedVars

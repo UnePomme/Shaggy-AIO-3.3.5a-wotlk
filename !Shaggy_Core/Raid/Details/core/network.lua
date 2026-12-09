@@ -451,6 +451,16 @@ Shaggy_Module("Details", function(...)
 		if (not _details.realm_sync) then
 			return
 		end
+		-- ShaggyAIO: Details no longer joins the public "Details" chat channel. It was only used to swap plugin
+		-- data with Details users outside your group; group and raid syncing don't use it. Leaves the channel
+		-- if an earlier version had joined it, and still counts as connected so party/raid plugin messages work.
+		_details.schedule_chat_enter = nil
+		for room_index = 1, 10 do
+			local _, name = GetChannelName(room_index)
+			if (name == "Details") then LeaveChannelByName("Details") break end
+		end
+		_details.is_connected = true
+		do return end
 		
 		if (_details.schedule_chat_leave) then
 			_details:CancelTimer(_details.schedule_chat_leave)

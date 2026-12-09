@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## X-Min-Interface: 30300
 
-## Title: Shaggy_DBM|cFF00FF00 v3.0.59|r
+## Title: Shaggy_DBM|cFF00FF00 v3.0.67|r
 ## Notes: Deadly Boss Mods
 ## Dependencies: DBM-StatusBarTimers
 ## OptionalDeps: LibStub, CallbackHandler-1.0, LibSharedMedia-3.0, LibChatAnims, LibDBIcon-1.0, LibDeflate, LibSerialize, LibGroupTalents-1.0, LibTalentQuery-1.0, ElvUI
@@ -10,7 +10,7 @@
 ## LoadOnDemand: 1
 ## DefaultState: enabled
 ## Author: Barsoom, Bunny67, Zidras, DBM-Frostmourne contributors, original DBM team
-## Version: 3.0.59
+## Version: 3.0.67
 ## X-DBM-Version: 10.0.22
 ## X-Website: https://github.com/Zidras/DBM-Warmane/
 

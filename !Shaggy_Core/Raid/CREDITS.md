@@ -44,3 +44,7 @@ Each addon keeps the libraries it shipped with (Ace3, LibSharedMedia-3.0, LibGra
   Atlas 1.17.0 by **Dan Gilbert**, updated by **Lothaer**, with the Atlas team and contributors. GPL v2 (`LICENSE-Atlas-GPLv2.txt`).
   Changes: the data table is renamed `ShaggyAtlas_Maps` and its name lookups fall back to English. The Atlas window itself is not included;
   the maps and legend are drawn on the world map by `Shaggy_AtlasLootMap.lua`.
+
+## ShaggyAIO change (3.0.67)
+- Details!: no longer joins the public "Details" chat channel (`Details/core/network.lua`, `EnterChatChannel`). It leaves it if
+  already in it. Group/raid sync is unchanged.
