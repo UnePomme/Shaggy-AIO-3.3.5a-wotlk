@@ -98,6 +98,23 @@ function TransmogTip_Sync(done)
   end)
 end
 
+-- ShaggyAIO: the server prints "[item] has been added to your appearance collection." whenever it collects a look
+-- (loot, quest rewards, equipping). Add that item to the list straight away, so tooltips are right without a full
+-- ".transmog sync". The client has no transmog API to poll, so the server's messages are the only live source.
+ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function(self, event, msg, ...)
+  if type(msg) ~= "string" or not msg:find("appearance collection", 1, true) then return end
+  local id = tonumber(msg:match("|Hitem:(%d+)"))
+  if not id then
+    local name = msg:match("%[(.-)%]")
+    local link = name and select(2, GetItemInfo(name))
+    id = link and tonumber(link:match("item:(%d+)"))
+  end
+  if id and not TransmogTip_Has(id) then
+    TransmogTipList = TransmogTipList or {}
+    table.insert(TransmogTipList, id)
+  end
+end)
+
 GameTooltip:HookScript("OnTooltipSetItem", attachItemTooltip)
 ItemRefTooltip:HookScript("OnTooltipSetItem", attachItemTooltip)
 ItemRefShoppingTooltip1:HookScript("OnTooltipSetItem", attachItemTooltip)

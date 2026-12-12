@@ -158,6 +158,8 @@ local SETTINGS = {
 	{ ui = true, id = "Talented", name = "Talented", slash = { "/talented" }, icon = "Ability_Marksmanship" },
 	{ id = "Prat", name = "Prat", slash = { "/prat" }, icon = "INV_Misc_Note_06" },
 	{ ui = true, id = "WIM", name = "WIM", slash = { "/wim" }, icon = "INV_Letter_06" },
+	{ ui = true, id = "Translate", name = "ShaggyTranslate", slash = { "/stranslate" }, icon = "INV_Misc_Book_11",
+		open = function() if ShaggyTranslate_Toggle then ShaggyTranslate_Toggle() return true end end },
 	{ id = "TidyPlates", name = "Tidy Plates", slash = { "/tptp", "/tidyplates", "/tp" }, icon = "Spell_Nature_WispSplode" },
 	{ id = "PlateBuffs", name = "Plate Buffs", slash = { "/pb", "/platebuffs" }, icon = "Spell_Holy_WordFortitude" },
 	{ ui = true, id = "PallyPower", name = "PallyPower", slash = { "/pp", "/pallypower" }, icon = "Spell_Holy_GreaterBlessingofKings" },

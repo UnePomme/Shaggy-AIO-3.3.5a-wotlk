@@ -1,6 +1,6 @@
 ## Interface: 30300
-## Title: Shaggy_DBM PvP|cFF00FF00 v3.0.67|r
-## Version: 3.0.67
+## Title: Shaggy_DBM PvP|cFF00FF00 v3.0.94|r
+## Version: 3.0.94
 ## Author: Nitram/Tandanu/Arta
 ## LoadOnDemand: 1
 ## RequiredDeps: DBM-Core

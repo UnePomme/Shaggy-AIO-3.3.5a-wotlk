@@ -24,6 +24,7 @@ Shaggy_ModuleList = {
 	{ id = "Talented", name = "Talented", cat = "Quality of Life", kb = 638, desc = "Talent planner" },
 	{ id = "Prat", name = "Prat", cat = "Chat", kb = 1680, desc = "Chat window features" },
 	{ id = "WIM", name = "WIM", cat = "Chat", kb = 976, desc = "Whispers in their own windows" },
+	{ id = "Translate", name = "ShaggyTranslate", cat = "Chat", kb = 88, desc = "English / Spanish chat translation inside the game: Spanish chat shown translated, /spanish and /english to send (/stranslate)" },
 	{ id = "TidyPlates", name = "Tidy Plates + Threat Plates", cat = "Nameplates", kb = 1304, desc = "Nameplates with threat colours" },
 	{ id = "PlateBuffs", name = "Plate Buffs", cat = "Nameplates", kb = 722, desc = "Buffs and debuffs on nameplates" },
 	{ id = "PallyPower", name = "PallyPower", cat = "Class", kb = 636, desc = "Paladin blessings (paladins only)" },

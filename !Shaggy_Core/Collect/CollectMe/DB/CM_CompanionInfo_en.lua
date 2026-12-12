@@ -95,6 +95,7 @@ CollectMeCompanionInfo = {
   [40405] = "Gift for attendess of the 2007 Blizzard Worldwide Invitational, Chinese and Korean servers only",  -- Lucky
   [24988] = "Included in the Burning Crusade Collectors Edition",  -- Lurky
   [17708] = "Included in the WoW Classic Collectors Edition",  -- Mini Diablo
+  [78381] = "Included in the StarCraft II: Wings of Liberty Collectors Edition",  -- Mini Thor
   [53082] = "Gift for attendess of the 2008 Blizzard Worldwide Invitational",  -- Mini Tyrael
   [24696] = "Gift for attendees of the 2005 Blizzcon",  -- Murky
   [32298] = "Included in the Burning Crusade Collectors Edition",  -- Netherwhelp

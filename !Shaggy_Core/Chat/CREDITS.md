@@ -29,3 +29,11 @@ Chat addon for ChromieAIO. All credit for the code goes to the original authors.
 ## ShaggyAIO change (3.0.64)
 - Tab channel switching while typing (`Shaggy_TabChat.lua`, new code by Shaggy): Tab / Shift-Tab on an empty chat box,
   Ctrl-Tab with text. Uses Blizzard's ChatEdit_CustomTabPressed hook; Prat's name completion is unchanged.
+
+## ShaggyAIO addition (3.0.73)
+- ShaggyTranslate (`Shaggy_Translate.lua`, new code by Shaggy): turns on the chat log for the Shaggy Translate companion and sends
+  chat in another language through it. Translations by Google Translate, done by the companion program outside the game.
+- 3.0.74: talks to the companion through a small strip of coloured squares at the top-left of the screen (the 3.3.5a chat log
+  file is only written out rarely, so it could not be used).
+- 3.0.75: back to the chat log (the strip is gone); the addon now makes the game write the log out after each chat line.
+- 3.0.77: the chat log is not written while playing on this client, so the screen link is back, now as a line 1 pixel tall along the top edge.

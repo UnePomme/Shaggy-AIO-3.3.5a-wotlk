@@ -33,3 +33,9 @@ All of the real work belongs to their authors. Each one keeps its own folder and
 
 ## Libraries
 MogIt's bundled libraries (Ace3, LibBabble, LibDataBroker, LibDBIcon, LibAddonInfo, LibItemInfo, Libra) keep their own authors and licenses.
+
+## ShaggyAIO change (3.0.69)
+- CollectMe: Mini Thor (spell 78381) added to the companion list (StarCraft II collector's edition pet), so it no longer warns about it.
+
+## ShaggyAIO change (3.0.70)
+- transmogTip: reads the server's "has been added to your appearance collection" messages and adds those items to its list at once.

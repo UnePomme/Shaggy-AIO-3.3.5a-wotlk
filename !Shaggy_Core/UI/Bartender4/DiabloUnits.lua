@@ -166,7 +166,7 @@ end
 function Orb:OnUpdate(elapsed)
 	local goal, cur = self.value, self.shown
 	if cur ~= goal then
-		local step = (goal - cur) * min(elapsed / .2, 1)
+		local step = (goal - cur) * min(elapsed / .08, 1) -- ShaggyAIO: quicker catch-up (was .2)
 		if abs(goal - cur) < .002 then cur = goal else cur = cur + step end
 		self.shown = cur
 		self:Draw(cur)
@@ -235,8 +235,23 @@ function OrbsMod:OnEnable()
 		local ev = CreateFrame("Frame")
 		self.events = ev
 		ev:SetScript("OnEvent", function(_, event, unit) OrbsMod:OnEvent(event, unit) end)
+		-- ShaggyAIO: the client sends health/power events in bursts, so also read the values ~20 times a
+		-- second (like Blizzard's own player frame) and redraw only when a number changed
+		local wait, lastHP, lastPW, lastU = 0
+		ev.poll = function(_, elapsed)
+			wait = wait + elapsed
+			if wait < .05 then return end
+			wait = 0
+			local u = UnitToShow()
+			local hp, pw = UnitHealth(u), UnitPower(u)
+			if hp ~= lastHP or pw ~= lastPW or u ~= lastU then
+				lastHP, lastPW, lastU = hp, pw, u
+				OrbsMod:Update()
+			end
+		end
 	end
 	local ev = self.events
+	ev:SetScript("OnUpdate", ev.poll)
 	for _, e in ipairs({ "UNIT_HEALTH", "UNIT_MAXHEALTH", "UNIT_MANA", "UNIT_MAXMANA", "UNIT_RAGE", "UNIT_MAXRAGE",
 		"UNIT_ENERGY", "UNIT_MAXENERGY", "UNIT_FOCUS", "UNIT_MAXFOCUS", "UNIT_RUNIC_POWER", "UNIT_MAXRUNIC_POWER",
 		"UNIT_DISPLAYPOWER", "UNIT_ENTERED_VEHICLE", "UNIT_EXITED_VEHICLE", "PLAYER_ENTERING_WORLD",
@@ -254,7 +269,7 @@ function OrbsMod:ToggleOptions()
 end
 
 function OrbsMod:OnDisable()
-	if self.events then self.events:UnregisterAllEvents() end
+	if self.events then self.events:UnregisterAllEvents() self.events:SetScript("OnUpdate", nil) end
 	if self.health then self.health:Disable() self.power:Disable() end
 end
 
@@ -541,6 +556,10 @@ function NPCMod:OnEnable()
 		u:RegisterForClicks("AnyUp")
 		RegisterUnitWatch(u)
 		bar.unit = u
+		-- ShaggyAIO: right-click opens the same menu as Blizzard's target frame (whisper, invite, trade, set focus...)
+		u:SetAttribute("type2", "menu")
+		u.menu = function() ToggleDropDownMenu(1, nil, TargetFrameDropDown, "cursor") end
+		u.showmenu = u.menu
 
 		bar.back = u:CreateTexture(nil, "BACKGROUND")
 		bar.back:SetWidth(512) bar.back:SetHeight(128)

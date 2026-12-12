@@ -5,6 +5,226 @@ The version lives in !Shaggy_Core.toc (Title and ## Version lines) and in !Shagg
 Each new edit bumps the last number (3.0.1, 3.0.2, ...). Newest entries go at the top.
 
 
+3.0.94 - 2026-12-11
+------------------
+- ShaggyTranslate: "Chats to translate" with a Change... button in /stranslate: a list of say, yell, party, raid,
+  raid warning, battleground, guild, officer, whisper and every numbered channel you are in; click a line to
+  switch it on or off (the list stays open). Replaces the "Include numbered channels" tick box.
+- Standalone: new script export-translate.bat builds the ShaggyTranslate addon (the two files without the pack
+  wrapper, its own .toc, settings saved per character in ShaggyTranslateDB) into its own GitHub repo
+  (folder asked once, saved as line 4 of local-settings.txt). Inside the pack nothing changes.
+
+
+3.0.93 - 2026-12-11
+------------------
+- ShaggyTranslate is now the in-game phrasebook only (English <-> Spanish). Cut: the pixel bridge (the line at
+  the top edge), the companion program (ShaggyTranslate.bat / .ps1, Google Translate), the clipboard paste
+  step, the load key, /stranslate test / key / get, and the other send languages (/french, /german ...).
+  Kept in _cut\ShaggyTranslate-companion with a README-CUT.txt on how to bring it back
+  (cut-translate-companion.bat moves the companion files there).
+- /stranslate: "My language" (English or Spanish), "Translate the chat I receive", "Include numbered channels".
+  /spanish and /english post directly; /st translates into the language that is not yours.
+- Fix: "thanks" was read as a verb since 3.0.91 (came out as "agradece"); it is "gracias" again.
+
+
+3.0.92 - 2026-12-11
+------------------
+- Phrasebook: after /spanish posts a line, what you typed is shown to you under it as an ST line
+  ("ST [Guild] (en): ..." in the chat frame; "ST (en): ..." in the WIM window for whispers). Only you see it.
+
+
+3.0.91 - 2026-12-11
+------------------
+- Phrasebook: about 110 more words (addon / complemento, funcionar, probar, instalar, traductor, ventana,
+  pantalla, everyday nouns and adjectives). "work" is now funcionar first. A bare "funciona bien" reads as
+  "works well" instead of an order; only typical command verbs (espera, ven, invita ...) read as orders.
+  "is your addon working?" = esta tu complemento funcionando; "invita a mi amigo" = invite my friend.
+
+
+3.0.90 - 2026-12-11
+------------------
+- Phrasebook: translated whispers are also added to that person's WIM window, under their line (ST (es): ...).
+- Phrasebook words: me llamo / my name is, placer, ritmo, conversation; "subir de nivel" is read as one verb;
+  "me gusta hacer" = I like to do, "I like to level" = me gusta subir de nivel; let's + verb fixed.
+
+
+3.0.89 - 2026-12-11
+------------------
+- Phrasebook: /spanish hello now posts the translation straight to the channel it was typed in (say, party,
+  raid, guild, officer, yell, battleground, a whisper, a numbered channel, or a WIM whisper window). No second
+  Enter. If it can't tell where it was typed, the text is put in the chat box as before.
+  The companion path (other languages, or phrasebook unticked) is unchanged: beep, Ctrl+V, Enter.
+
+
+3.0.88 - 2026-12-11
+------------------
+- Fix: phrasebook /spanish left the chat box empty (the game cleared the text one frame after it was set).
+  The translation is now handed to the game's own "open chat with this text" call.
+
+
+3.0.87 - 2026-12-11
+------------------
+- ShaggyTranslate: offline phrasebook (new file Chat\Shaggy_Phrasebook.lua, written for the pack). English <->
+  Spanish only, no companion and no internet: word lists (about 200 nouns, 110 adjectives, 160 verbs, 110 whole
+  phrases, the slang glossary) plus a few grammar rules (articles and adjectives agree and move behind the noun,
+  plurals, present / past / going to / -ing, can / want to / have to, orders, not, me / you / it, ser / estar).
+  Rough on purpose. Tick "Offline phrasebook" in /stranslate:
+    /spanish need a tank for heroic   -> the Spanish is typed into the chat box, press Enter (no Ctrl+V)
+    Spanish chat you receive           -> printed translated in the chat frame ("ST [Guild] Name (es): ...")
+  Other languages still use the companion. The tables are built on first use (about 2 MB once in use).
+  New file in the .toc: needs a full game restart, not /reload.
+
+
+3.0.86 - 2026-12-11
+------------------
+- ShaggyTranslate: the first checkbox in /stranslate is now "Translate the chat I receive". Switched off, no
+  chat is shown to the companion (no line at the top edge while people talk); /spanish hello and the other
+  send commands keep working, and the line only shows for a moment when you send one.
+- Companion (no version change): translate-glossary.txt, a list of chat shorthand and WoW slang per language
+  (English and Spanish to start). Lines holding a listed word are translated again with the word written out.
+
+
+3.0.85 - 2026-12-11
+------------------
+- ShaggyTranslate: one command per send language:  /spanish hello there , /french, /german, /portuguese,
+  /italian, /dutch, /swedish, /danish, /norwegian, /english  (/st still works).
+- Fix: the ShaggyTranslate entry in the Shaggy Minimap Menu (and /stranslate) needed two clicks the first time:
+  the window was created already shown, so the first click closed it.
+
+
+3.0.84 - 2026-12-10
+------------------
+- ShaggyTranslate: sending in another language is now a command:  /st spanish hello there  (language name, the
+  start of it, or its code; or  /st hello  with a default language picked in /stranslate). Ordinary chat lines are
+  no longer caught at all, which ends the lines-going-out-wrong problems. Works from WIM windows (WIM passes its
+  slash commands on): type /st ... there, then Ctrl+V and Enter there.
+
+
+3.0.83 - 2026-12-10
+------------------
+- ShaggyTranslate: new option "Translate chat into" in the ShaggyTranslate window (/stranslate): the language
+  everything in the companion window is translated into (it was fixed to English in a settings file). The
+  choice travels with every chat line, so the companion follows it at once.
+- ShaggyTranslate.ps1: the companion is a normal small window again (minimize button, taskbar); the
+  see-through overlay is still there from the tray icon.
+- Loading translations into game chat (3.0.82) is now off by default, so the companion no longer puts incoming
+  translations on your clipboard. To use it: ChatLoad=1 in translate-settings.ini and /stranslate key CTRL-SHIFT-V.
+
+
+3.0.82 - 2026-12-10
+------------------
+- ShaggyTranslate: translations can be loaded into the game's chat frame on demand. Press the load key
+  (Ctrl+Shift+V; /stranslate key ALT-T to change, /stranslate key none to remove), then Ctrl+V: the companion keeps
+  the newest translations (up to 15) on the clipboard, and the addon prints them as
+  "ShaggyTranslate: [Guild] Name (es): text" in the channel's colour. Your own outgoing translation keeps the
+  clipboard until you have sent it. No keys are pressed for you.
+
+
+3.0.81 - 2026-12-10
+------------------
+- ShaggyTranslate: send languages are now only those the game's fonts can show (English, Spanish, Portuguese,
+  French, German, Italian, Dutch, Swedish, Danish, Norwegian); Russian, Chinese, Korean, Japanese, Polish and
+  Turkish are gone. After a translation, only a line you PASTE is sent as it is; a line you type is translated
+  (before, any next line within 60 s went out untranslated). Overlay lines show the source language: Name (es).
+
+
+3.0.80 - 2026-12-10
+------------------
+- ShaggyTranslate: the pasted translation was still being caught and translated again (the game's own
+  close-the-chat-box call after each sent line was cancelling the pass-through). Fixed.
+- ShaggyTranslate.ps1: debug captures are off unless Debug=1 in translate-settings.ini; old ones are removed.
+- ShaggyTranslate.ps1: translations now show in a see-through, click-through overlay over the game (park it above
+  the chat frame; tray icon > Move / resize overlay, then Lock overlay). Lines fade after 60 s.
+
+
+3.0.79 - 2026-12-10
+------------------
+- ShaggyTranslate: the 1-pixel line could not be read back (the game draws a single pixel row blended ~65% with
+  the scene behind it and smears it sideways). The line is now 3 pixels tall with 3-pixel cells (1140 wide), has a
+  second checksum byte, and the companion tries each of the top rows and small size/offset differences until
+  the checksums match.
+
+
+3.0.78 - 2026-12-10
+------------------
+- ShaggyTranslate: /stranslate test keeps a test line on screen for 20 s; the companion writes what it captures
+  to translate-debug.txt / translate-debug-NN.png (ShaggyAIO folder) so the link can be checked.
+
+
+3.0.77 - 2026-12-10
+------------------
+- ShaggyTranslate: the chat log is not written while you play (checked: untouched for a whole session, the
+  off/on trick of 3.0.75 does nothing), so the addon talks to the companion through the screen again - now a
+  line of coloured dots 1 pixel tall (800 wide) along the top edge, shown 0.15 s per chat line. The pasted
+  translation still goes out as it is. ShaggyTranslate.ps1 reads the line (and keeps its minimize button).
+
+
+3.0.76 - 2026-12-10
+------------------
+- ShaggyTranslate: the translation you paste and send is no longer caught and translated again. After a line is
+  sent for translating, the next line you send goes out as it is (for up to 60 s; Esc cancels that).
+  The help text in the window is no longer cut off (Chat\Shaggy_Translate.lua).
+
+
+3.0.75 - 2026-12-10
+------------------
+- ShaggyTranslate: the pixel strip is removed; back to the chat log (as in 3.0.73). New: 0.3 s after each chat
+  line the addon switches the chat log off and on again, so the game writes the line to the file right away
+  instead of at logout (Chat\Shaggy_Translate.lua). ShaggyTranslate.ps1 is the chat-log version again.
+
+
+3.0.74 - 2026-12-10
+------------------
+- ShaggyTranslate: the game's chat log file turned out to be written out only rarely (0 bytes after minutes of
+  chat), so the addon and the companion now talk through the screen: each chat line (and each line you send in
+  another language) shows for 0.15 s as a strip of coloured squares at the top-left corner, which the companion
+  reads ~20 times a second. Catches guild, party, raid, whispers (WIM too), say/yell and, optionally, numbered
+  channels. The chat-log setting is gone; new options: send chat to the companion, include numbered channels.
+- ShaggyTranslate.ps1 rewritten to read the strip (WoW in windowed or Maximized mode).
+
+
+3.0.73 - 2026-12-10
+------------------
+- New module ShaggyTranslate (Chat): the in-game half of Shaggy Translate. Turns on the chat log at login and
+  /reload. Window (Shaggy Minimap Menu or /stranslate) to pick the language your chat is sent in: your own language
+  sends as usual; another one sends your line to the companion, which translates it and copies it to the clipboard
+  (beep): press Ctrl+V and Enter. New file Chat\Shaggy_Translate.lua; listed in Shaggy_Hub and the minimap menu.
+- ShaggyTranslate.bat/.ps1 (ShaggyAIO folder): handles those send requests.
+  Needs a full restart (toc changed).
+
+
+3.0.72 - 2026-12-10
+------------------
+- Diablo NPC Bar: right-click opens the normal target menu (whisper, invite, trade, inspect, set focus, raid
+  target icons...) (UI\Bartender4\DiabloUnits.lua).
+
+
+3.0.71 - 2026-12-10
+------------------
+- HealBot: health and mana bars are read about 20 times a second, like the Diablo orbs, and HealBot is told
+  only when a number changed. New file Heal\HealBot\Shaggy_FastBars.lua (part of the HealBot module).
+  Needs a full restart (toc changed).
+
+
+3.0.70 - 2026-12-10
+------------------
+- transmogTip: when the server says an item "has been added to your appearance collection", that item is added
+  to the list right away, so its tooltip stops saying "New Appearance" without a full .transmog sync
+  (Collect\transmogTip\core.lua).
+
+
+3.0.69 - 2026-12-09
+------------------
+- CollectMe: added Mini Thor (spell 78381, StarCraft II collector's edition pet); no more "didn't have Companion"
+  warning for it (Collect\CollectMe\DB\CM_Companion.lua, CM_CompanionInfo_en.lua).
+
+
+3.0.68 - 2026-12-09
+------------------
+- Diablo Orbs: health and power are read about 20 times a second (not only when the game sends an event),
+  and the liquid catches up faster (0.08 s instead of 0.2 s) (UI\Bartender4\DiabloUnits.lua).
+
+
 3.0.67 - 2026-12-09
 ------------------
 - Details!: no longer joins (and keeps re-joining) a public "Details" chat channel 30 s after login and

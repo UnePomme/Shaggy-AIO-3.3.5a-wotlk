@@ -1,7 +1,7 @@
 ## Interface: 30300
-## Title: Shaggy_WA Options|cFF00FF00 v3.0.67|r
+## Title: Shaggy_WA Options|cFF00FF00 v3.0.94|r
 ## Author: The WeakAuras Team
-## Version: 3.0.67
+## Version: 3.0.94
 ## X-WeakAuras-Version: 4.0.0
 ## Notes: Options for WeakAuras
 ## Notes-esES: Opciones para WeakAuras
